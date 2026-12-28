@@ -4,7 +4,7 @@
 
 Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda generación de [demo-kit](https://github.com/mialmoga/demo-kit), que se conserva intacto como referencia.
 
-**Estado:** cabina de prueba. Motor, seis sabores, ocho instrumentos, progresiones, ecosistema de melodías y una página para tocarlos. Todavía no hay piano roll ni proyectos guardados.
+**Estado:** cabina de prueba. Motor, seis sabores, nueve instrumentos, progresiones, guitarrita acompañante, ecosistema de melodías y una página para tocarlos. Todavía no hay piano roll ni proyectos guardados.
 
 ## Abrirlo
 
@@ -22,11 +22,13 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/core/music.js` | Acordes, conducción de voces (de Demo Kit 1) y arreglo con semilla |
 | `src/core/eco.js` | Ecosistema de melodías: criaturas, evolución y partitura |
 | `src/core/acordes.js` | Mapa hexagonal y criadero de progresiones |
-| `src/instrumentos/esenciales.js` | Los ocho instrumentos |
+| `src/instrumentos/esenciales.js` | Los ocho esenciales |
+| `src/instrumentos/guitarra.js` | La guitarrita: patrones, intérpretes, acordes en el diapasón y sonido |
 | `src/ui/player.js` | Caché de notas y mezclador en vivo |
 | `src/ui/app.js` | La página de prueba |
 | `src/ui/eco-ui.js` | El mapa, la partitura y las cosechas |
 | `src/ui/acordes-ui.js` | El mapa de acordes en pantalla |
+| `src/ui/guitarra-ui.js` | Estilos y patrón escrito de la guitarrita |
 | `referencia/dk1.js` | Kit Ultimate, solo para el botón «DK 1» |
 
 Tres ideas sostienen el diseño:
@@ -51,7 +53,7 @@ Una pista puede llevar un sabor distinto al del proyecto.
 
 ## Ecosistema
 
-Nació del prototipo «Ecología de melodías» de Brujo. Cada criatura es una frase corta con un papel: bajo, colchón, cuerda, pluck, melodía o ritmo.
+Nació del prototipo «Ecología de melodías» de Brujo. Cada criatura es una frase corta con un papel: bajo, colchón, cuerda, pluck, melodía, guitarrita o ritmo.
 
 - **Vive** si cabe en el acorde, combina con sus vecinas, entra en los huecos que dejan y respira. Compite solo con las de su papel.
 - **El terreno** es la progresión escrita. El bajo sigue la raíz de cada acorde; las demás se acomodan a la escala.
@@ -69,6 +71,12 @@ Cada hexágono es una nota: a la derecha está su quinta y arriba a la derecha s
 El **criadero** evoluciona progresiones completas de 4 u 8 acordes. Viven las que se mueven con naturalidad, comparten notas, tienen casa y dan ganas de volver. «Aventura» deja entrar acordes de fuera de la escala. Las que marcas con ♥ tiran de la evolución hacia ellas, y las que descartas la alejan. La elegida se vuelve el terreno del ecosistema de melodías.
 
 La red de notas es la de Euler (Tonnetz). La idea de componer sobre hexágonos llegó por el trabajo de Áureo Puerta Carreño, «El Patrón Secreto de la Música».
+
+## Guitarrita
+
+Acompaña la progresión con un intérprete y un patrón de mano derecha. Cada golpe (rasgueo, cuerda, muteo, tapa) es una nota que se calcula una vez. La notación escrita es la de Demo Kit 1: `6- 3- 2- 1-`, `D D- U- U-`, `@bossa`, y `;` para cambiar de patrón en cada acorde. También vive en el ecosistema, donde inventa sus propios patrones.
+
+Los patrones de bossa se midieron contra [GuitarSet](https://doi.org/10.5281/zenodo.3371780) (Xi, Bittner, Pauwels, Ye y Bello, ISMIR 2018; CC BY 4.0).
 
 Para escribir un plugin: [docs/PLUGINS.md](docs/PLUGINS.md). Lo que sigue: [PENDIENTES.md](PENDIENTES.md).
 

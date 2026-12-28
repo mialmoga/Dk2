@@ -8,12 +8,17 @@ const PAPELES = {
   cuerda:  { nombre: 'Cuerda',  color: '#e8c06a', inst: ['cuerda'],           paso: 2, base: 45, alto: 19, dens: .62, max: 5,  cupo: 10, salto: 6, tonos: 4 },
   pluck:   { nombre: 'Pluck',   color: '#63e0c0', inst: ['pluck'],            paso: 1, base: 67, alto: 17, dens: .55, max: 1,  cupo: 10, salto: 5, tonos: 4 },
   melodia: { nombre: 'Melodía', color: '#f584d4', inst: ['campana'],          paso: 2, base: 69, alto: 17, dens: .4,  max: 4,  cupo: 12, salto: 4, tonos: 4 },
+  guitarra:{ nombre: 'Guitarrita', color: '#ff7d7d', inst: ['guitarra'],      paso: 2, golpes: [0, 0, 1, 2, 3, 3, 4, 5, 6, 7, 8, 9], mano: true, dens: .58, max: 8, cupo: 7 },
   ritmo:   { nombre: 'Ritmo',   color: '#c9d2e8', inst: ['bateria'],          paso: 1, golpes: [0, 1, 2, 3, 3, 4, 6, 7], dens: .62, max: 1, cupo: 9 } };
 const GENES = 16, VECINO = .19;
 // qué tan bien suenan dos notas a la vez, por distancia en semitonos (tabla del prototipo; el unísono rinde poco para evitar clones)
 const CONSUENA = [.15, -1, -.35, .7, .8, .6, -.8, 1, .6, .7, 0, -.6];
 // dónde le queda a cada golpe dentro del compás (tic 0–15)
 const GUSTO = { 0: t => ({ 0: 1, 8: .6, 10: .55, 6: .35, 14: .2 })[t] ?? (t === 4 || t === 12 ? -.9 : -.45), 1: t => t === 4 || t === 12 ? 1 : t === 15 || t === 7 ? .05 : -.6, 2: t => t === 4 || t === 12 ? .75 : -.6, 3: t => t % 2 ? .22 : .5, 4: t => t === 14 || t === 6 ? .6 : t % 4 === 2 ? .45 : -.4, 6: t => t > 12 ? .3 : -.5, 7: t => t % 2 || t === 6 ? .38 : -.15 };
+
+// golpes de la criatura guitarrista y dónde le quedan (i = corchea dentro del compás, 0–7)
+const TOQUES = ['B', 'B5', 'D', 'U', 'C', 'S', 'M', 'X', 'N3', 'N21'];
+const GUSTO_G = [i => ({ 0: 1, 4: .55 })[i] ?? -.4, i => ({ 4: .8, 0: .1 })[i] ?? -.35, i => i % 2 ? -.35 : i ? .5 : .8, i => i % 2 ? .6 : -.5, i => i === 2 || i === 6 ? .65 : i % 2 ? .25 : -.2, i => i % 2 ? .3 : .25, i => i === 2 || i === 6 ? .5 : i % 2 ? .3 : -.5, i => i === 2 || i === 6 ? .3 : -.4, i => i % 2 ? .45 : .15, i => i % 2 ? .35 : .3];
 
 // El terreno: la progresión escrita, con la escala que le toca a cada acorde
 function crearTerreno(texto) {
@@ -38,7 +43,7 @@ class Ecosistema {
   // de genes a notas reales sobre el terreno: [{t, m, l}] y qué suena en cada tic
   lee(o) {
     const T = this.terreno; if (o.leido === T.id) return o; const P = PAPELES[o.papel], N = T.tics, ev = [], son = new Int16Array(N).fill(-1);
-    for (let t = 0; t < N; t += P.paso) { const g = o.n[(t / P.paso) % GENES]; if (g < 0) continue; if (P.golpes) { ev.push({ t, m: g, l: 1 }); son[t] = g; continue; }
+    for (let t = 0; t < N; t += P.paso) { const g = o.n[(t / P.paso) % GENES]; if (g < 0) continue; if (P.golpes) { let l = P.paso; if (P.mano) while (l < 16 && t + l < N && T.de[t + l] === T.de[t]) l += P.paso; ev.push({ t, m: g, l }); son[t] = g; continue; }
       const a = T.A[T.de[t]], b = P.raiz ? P.base + ((a.root - P.base) % 12 + 12) % 12 - (g > 7 ? 12 : 0) : P.base; let l = P.paso; while (l < P.max && t + l < N && o.n[((t + l) / P.paso) % GENES] < 0 && T.de[t + l] === T.de[t]) l += P.paso;
       const m = a.cerca[b + g]; ev.push({ t, m, l }); for (let k = 0; k < l && t + k < N; k++) son[t + k] = m; }
     o.ev = ev; o.son = son; o.ini = new Uint8Array(N); for (const e of ev) o.ini[e.t] = 1; o.leido = T.id; return o;
@@ -49,6 +54,7 @@ class Ecosistema {
     const P = PAPELES[o.papel], T = this.terreno, n = o.n; let k = 0, rep = 0, mitad = 0; for (let i = 0; i < GENES; i++) if (n[i] >= 0) k++; if (!k) return -1.5;
     const d = k / GENES, aire = 1 - Math.min(1.6, Math.abs(d - P.dens) / (P.dens * .55)); let s = .3 * aire;
     for (let i = 0; i < 8; i++) { if (n[i] >= 0 || n[i + 8] >= 0) { mitad++; if (n[i] === n[i + 8]) rep++; } } rep = mitad ? rep / mitad : 0; s += .16 * (1 - Math.abs(rep - .6) / .6);      // que se recuerde, sin ser un disco rayado
+    if (P.mano) { let g = 0; const dis = new Set(); for (let i = 0; i < GENES; i++) if (n[i] >= 0) { g += GUSTO_G[n[i]](i % 8); dis.add(n[i]); } return s + g / k + (n[0] === 0 || n[0] === 2 ? .3 : -.2) - .1 * Math.max(0, 3 - dis.size) - .1 * Math.max(0, dis.size - 5); }
     if (P.golpes) { let g = 0; for (let i = 0; i < GENES; i++) if (n[i] >= 0) g += GUSTO[n[i]](i); return s + g / k + (n[0] === 0 ? .15 : 0); }
     let ac = 0, w = 0, sal = 0, ns = 0, pv = null; const dist = new Set();
     for (const e of o.ev) { const p = e.t % 16, f = p === 0 ? 1 : p === 8 ? .75 : p % 4 === 0 ? .5 : .2, ton = T.A[T.de[e.t]].tono[e.m]; ac += f * (ton ? 1 : p % 4 === 0 ? -.8 : 0); w += f; if (pv != null) { const x = Math.abs(e.m - pv); sal += x > P.salto ? Math.min(2, (x - P.salto) / 5) : 0; ns++; } pv = e.m; dist.add(e.m); }
@@ -56,6 +62,7 @@ class Ecosistema {
   }
   par(o, b) {   // cómo se llevan dos vecinas
     const T = this.terreno, A = PAPELES[o.papel], B = PAPELES[b.papel]; let s = 0, k = 0, junto = 0, tot = 0;
+    if (A.mano || B.mano) { for (let t = 0; t < T.tics; t++) if (o.ini[t]) { tot++; if (b.ini[t]) junto++; } if (!tot) return { v: 0, c: null }; const f = junto / tot, rit = A.golpes && !A.mano || B.golpes && !B.mano; return { v: o.papel === b.papel ? .1 - .2 * f : rit ? .22 * f : .26 * (1 - f), c: null }; }      // la guitarra se amarra al ritmo y le deja huecos a las demás
     if (A.golpes || B.golpes) { if (A.golpes && B.golpes) { for (let t = 0; t < 16; t++) if (o.son[t] >= 0) { tot++; if (o.son[t] === b.son[t]) junto++; } return { v: tot ? .15 - .5 * junto / tot : 0, c: null }; }
       const r = A.golpes ? o : b, m = A.golpes ? b : o; for (let t = 0; t < T.tics; t++) if (m.ini[t]) { tot++; if (r.son[t] === 0 || r.son[t] === 1) junto++; } return { v: tot ? (m.papel === 'bajo' ? .5 : .1) * junto / tot : 0, c: null }; }
     for (let t = 0; t < T.tics; t++) { if (o.ini[t]) { tot++; if (b.ini[t]) junto++; } const x = o.son[t], y = b.son[t]; if (x < 0 || y < 0) continue; if (!o.ini[t] && !b.ini[t]) continue; const d = Math.abs(x - y); let v = CONSUENA[d % 12]; if (d < 3 && o.papel !== b.papel) v -= .3; s += v; k++; }
@@ -92,8 +99,9 @@ class Ecosistema {
   // quién suena: por papel, la más cercana al oído; si ya sonaba y sigue dentro, se queda (para que la música no brinque)
   oye(oido) { const v = {}; for (const o of this.orgs) { const d = Math.hypot(o.x - oido.x, o.y - oido.y); if (d > oido.r) { o.suena = false; continue; } const q = d - (o.suena ? .1 : 0) - (o.fijo ? .05 : 0); if (!v[o.papel] || q < v[o.papel].q) v[o.papel] = { o, q }; } for (const o of this.orgs) o.suena = false; const L = Object.values(v).map(x => x.o); for (const o of L) o.suena = true; return L; }
   // criaturas → pistas de notas (pulsos), listas para tocar, cosechar o exportar
-  partitura(L) {
+  partitura(L, manos) {
     const T = this.terreno, S = {}; for (const o of L) { this.lee(o); const P = PAPELES[o.papel], A = S[o.inst] = S[o.inst] || [];
+      if (P.mano) { const pf = PERF[MANOS[(manos || {}).mano] || 'infante']; for (const e of o.ev) { const i = e.t % 16; A.push(nota1(e.t / 4 + (e.t % 4 ? .012 : 0), golpe(TOQUES[e.m], voicingChord(T.A[T.de[e.t]], 6), i === 0 ? 1 : i % 4 === 0 ? .85 : .68, pf, e.l / 4, .5))); } continue; }
       for (const e of o.ev) { const p = e.t % 16, v = P.golpes ? (e.m === 3 ? (p % 4 ? .55 : .8) : p % 8 === 0 || p === 4 || p === 12 ? 1 : .75) : p % 8 === 0 ? 1 : p % 4 === 0 ? .85 : .68, b = e.t / 4, l = P.golpes ? .25 : redondea(e.l / 4 * (o.papel === 'cama' ? .98 : .92));
         A.push({ b, l, m: e.m, v }); if (P.acorde) { const a = T.A[T.de[e.t]]; let k = 0; for (let m = e.m - 3; m > e.m - 20 && k < 3; m--) if (a.tono[m]) { A.push({ b, l, m, v: v * .85 }); k++; m -= 2; } } } }
     for (const k in S) S[k].sort((a, b) => a.b - b.b || a.m - b.m); return S;

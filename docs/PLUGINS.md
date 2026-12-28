@@ -30,7 +30,7 @@ Los controles marcados con ƒ aceptan un número o una función del tiempo en se
 |---|---|
 | `dk.osc` | `onda` (sierra, cuadrada, triangulo, seno), `f` ƒ, `voces`, `abre` (cents), `ancho`, `pulso` ƒ, `fase`, `fm` (señal), `fmCant` ƒ |
 | `dk.ruido` | `estereo` 0–1, `color` (blanco, rosa) |
-| `dk.cuerda` | `f`, `dura`, `brillo`, `pua` |
+| `dk.cuerda` | `f`, `dura`, `brillo`, `pua`; para sumar varias en una nota: `en` (señal), `desde` (s), `nivel`, `pan`, `yema`, `una` |
 | `dk.modos` | `f`, `parciales: [[razón, nivel, segundos]]`, `ancho` |
 | `dk.metal` | `f` (multiplicador) |
 
@@ -44,6 +44,12 @@ Los controles marcados con ƒ aceptan un número o una función del tiempo en se
 | `dk.mezcla(a, b, g)` | suma `b` dentro de `a` |
 
 También: `dk.copia(s)`, `dk.estereo(s)`, `dk.rnd()` y `dk.sabor`.
+
+## Opciones útiles
+
+- Un parámetro con `opts: ['Uno', 'Dos']` sale como lista y vale 0, 1, 2…
+- `usaPulso: false` si `play` no usa `n.pulso`: así cambiar el tempo no recalcula nada.
+- `fijo: 2.6` calcula siempre esos segundos y corta al tocar: ideal para cuerdas y golpes.
 
 ## Reglas
 

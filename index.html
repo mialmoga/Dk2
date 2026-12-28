@@ -72,6 +72,11 @@ details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px"><label class="c">Aventura<output id="oav"></output><input type="range" id="aav" min="0" max="1" step=".01"></label><label class="c">Acordes<output id="ola"></output><input type="range" id="alar" min="4" max="8" step="4"></label></div>
 <div class="fila"><button id="evo">Dejar evolucionar</button><button id="acaos">Nueva camada</button></div>
 <div id="crias"></div><p id="agus" style="font-size:14px"></p></div></div></section>
+<section id="guit"><div class="fila"><h2 class="crece">Guitarrita</h2><button id="gon" aria-pressed="false">Acompañar</button><button id="gsolo">Oírla sola</button></div>
+<p id="ginfo" style="margin-top:8px">Acompaña los acordes que tengas puestos, con el estilo que elijas.</p>
+<div class="fila" id="gest" style="margin-top:10px"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin-top:10px;align-items:end"><label class="c">Mano derecha<select id="gpat" style="grid-column:1/-1;width:100%"></select></label><label class="c">Humanización<output id="ohum"></output><input type="range" id="ghum" min="0" max="1" step=".05"></label><label class="c">Cambio de acorde<output id="oret"></output><input type="range" id="gret" min="-1" max="1" step=".05"></label></div>
+<div id="gesc" hidden style="margin-top:8px"><input type="text" id="gtxt" aria-label="Patrón escrito" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="6- 3- 2- 1- 2- 3- 2- 3-"><p id="gchk" style="font-size:14px;margin-top:4px"></p><p style="font-size:14px">Cuerdas 1 a 6 (6 es la grave). D U rasgueo, C corto, B bajo, M muteo, X golpe en la tapa. «-» mitad, «+» doble, «.» silencio, «;» otro patrón para el siguiente acorde.</p></div></section>
 <style>
 #rejilla{display:grid;gap:0 14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#rejilla{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;color:var(--m)}label.c input{grid-column:1/-1}label.c output{color:var(--t);font-variant-numeric:tabular-nums}
@@ -106,6 +111,7 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 <script src="src/core/flavors.js"></script>
 <script src="src/core/engine.js"></script>
 <script src="src/instrumentos/esenciales.js"></script>
+<script src="src/instrumentos/guitarra.js"></script>
 <script src="referencia/dk1.js"></script>
 <!--/NUCLEO-->
 <script src="src/core/music.js"></script>
@@ -115,4 +121,5 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 <script src="src/ui/app.js"></script>
 <script src="src/ui/eco-ui.js"></script>
 <script src="src/ui/acordes-ui.js"></script>
+<script src="src/ui/guitarra-ui.js"></script>
 </body></html>

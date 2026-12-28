@@ -8,6 +8,7 @@ for (let i = 0; i < 4097; i++) SINE[i] = Math.sin(TAU * i / 4096);
 const sin1 = p => { p -= Math.floor(p); const x = p * 4096, i = x | 0; return SINE[i] + (SINE[i + 1] - SINE[i]) * (x - i); };
 const val = (v, t) => typeof v === 'function' ? v(t) : v;
 const lim = (x, a, b) => x < a ? a : x > b ? b : x;
+const redondea = x => Math.round(x * 1e6) / 1e6;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 const suave = x => x < -3 ? -1 : x > 3 ? 1 : x * (27 + x * x) / (27 + 9 * x * x);        // tanh barata
 const blep = (p, h) => p < h ? (p /= h, p + p - p * p - 1) : p > 1 - h ? (p = (p - 1) / h, p * p + p + p + 1) : 0;
@@ -86,13 +87,14 @@ function crearDK(sr, seg, F, seed) {
   }
 
   // ── cuerda pulsada (Karplus-Strong) ── f · dura (s hasta apagarse) · brillo 0–1 · pua (posición 0.05–0.5)
+  // Para varias cuerdas en una nota: desde (s en que entra) · nivel · pan · en (señal estéreo donde se suma) · yema (0 uña – 1 carne) · una (soplo de la uña)
   function cuerda(o) {
-    const s = nueva(false), x = s.L, f = o.f, br = lim(o.brillo == null ? .6 : o.brillo, 0, 1), b = .5 - .42 * br, T = sr / f - b, N = Math.max(2, Math.floor(T - .3)), fr = T - N, ap = (1 - fr) / (1 + fr), g = Math.pow(10, -3 / (f * (o.dura || 2)));
-    const buf = new Float32Array(N), pos = Math.max(1, Math.round(N * (o.pua || .2))), cr = []; let y = 0, k = .12 + .8 * br;
-    for (let i = 0; i < N; i++) { y += k * ((rnd() * 2 - 1) - y); cr[i] = y; } let m = 0; for (const v of cr) m += v / N;
-    for (let i = 0; i < N; i++) buf[i] = (cr[i] - m) - .85 * (cr[(i - pos + N) % N] - m);
-    let j = 0, z = 0, ax = 0, ay = 0;
-    for (let i = 0; i < n; i++) { const u = buf[j], v = g * ((1 - b) * u + b * z); z = u; const w = ap * v + ax - ap * ay; ax = v; ay = w; buf[j] = w; if (++j >= N) j = 0; x[i] = u; }
+    const s = o.en || nueva(false), f = o.f, br = lim(o.brillo == null ? .6 : o.brillo, 0, 1), b = .5 - .42 * br, T = sr / f - b, N = Math.max(2, Math.floor(T - .3)), fr = T - N, ap = (1 - fr) / (1 + fr), g = Math.pow(10, -3 / (f * (o.dura || 2)));
+    const buf = new Float32Array(N), pos = Math.max(1, Math.round(N * (o.pua || .2))), cr = new Float32Array(N), k = o.yema == null ? .12 + .8 * br : 1 - .93 * o.yema; let y = 0; for (let i = 0; i < N; i++) { y += k * ((rnd() * 2 - 1) - y); cr[i] = y; } let m = 0; for (const v of cr) m += v / N;
+    let e = 0; for (let i = 0; i < N; i++) { buf[i] = (cr[i] - m) - .85 * (cr[(i - pos + N) % N] - m); e += buf[i] * buf[i]; } if (o.yema != null) { const q = .5 / Math.sqrt(e / N + 1e-12); for (let i = 0; i < N; i++) buf[i] *= q; }
+    const i0 = Math.round((o.desde || 0) * sr), nv = o.nivel == null ? 1 : o.nivel, th = ((o.pan || 0) + 1) * Math.PI / 4, gl = s.R ? Math.cos(th) * 1.4142 * nv : nv, gr = Math.sin(th) * 1.4142 * nv, L = s.L, R = s.R; let j = 0, z = 0, ax = 0, ay = 0;
+    for (let i = i0; i < n; i++) { const u = buf[j], v = g * ((1 - b) * u + b * z); z = u; const w = ap * v + ax - ap * ay; ax = v; ay = w; buf[j] = w; if (++j >= N) j = 0; L[i] += u * gl; if (R) R[i] += u * gr; }
+    if (o.una > 0) { let c0 = 0; const nu = Math.min(n - i0, Math.round(.012 * sr)); for (let i = 0; i < nu; i++) { const c = rnd() * 2 - 1, v = (c - c0) * o.una * .35 * Math.exp(-i / (.0025 * sr)); c0 = c; L[i0 + i] += v * gl; if (R) R[i0 + i] += v * gr; } }
     return s;
   }
 

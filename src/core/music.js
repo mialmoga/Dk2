@@ -44,7 +44,6 @@ function voiceChord(c,prev,mode,noRoot){
   return {ms,mean:mc};
 }
 
-const redondea = x => Math.round(x * 1e6) / 1e6;
 // «Am9 | Dm7 G7 | Cmaj7» → [{b (pulso), l, root, ivs, …}] para tantos compases de 4/4
 function progresion(texto, compases) {
   const malos = [], T = String(texto).split('|').map(x => x.trim().split(/\s+/).filter(Boolean)).filter(x => x.length), out = []; if (!T.length) return { acordes: [], malos };

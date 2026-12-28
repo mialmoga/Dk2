@@ -2,7 +2,7 @@
 {
 const { P, R, $, nuevo, dice } = CAB, LSM = 'demokit2-mundo', LSC = 'demokit2-cosechas', lee = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (x) { return null; } }, escribe = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (x) { return false; } };
 let E = null, T = null, oido = { x: .5, y: .5, r: .25 }, viva = true, vel = 40, sel = null, trazando = false, trazo = null, firma = '', cosechas = (lee(LSC) || []).filter(c => c && c.S && c.compases), activa = -1, tapa = 0;
-const NOM = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'], GOL = ['Bombo', 'Caja', 'Palma', 'Hat', 'Abierto', 'Crash', 'Tom', 'Rim'];
+const NOM = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'], TOQ = ['Bajo', 'Quinta', 'Abajo', 'Arriba', 'Corto', 'Seco', 'Muteo', 'Tapa', 'Cuerda 3', 'Cuerdas 1-2'], GOL = ['Bombo', 'Caja', 'Palma', 'Hat', 'Abierto', 'Crash', 'Tom', 'Rim'];
 const porSeg = () => .2 * Math.pow(100, vel / 100);
 
 CAB.eco = {
@@ -14,7 +14,7 @@ function nace() { if (E) return; CAB.eco.terreno(); if (!T) return; E = new Ecos
 function pintaModo() { $('marr').classList.toggle('on', P.modo === 'arreglo'); $('meco').classList.toggle('on', P.modo === 'eco'); $('marr').setAttribute('aria-pressed', P.modo === 'arreglo'); $('meco').setAttribute('aria-pressed', P.modo === 'eco'); $('cosechar').hidden = P.modo === 'cosecha'; $('borra').hidden = P.modo !== 'cosecha'; if (P.modo !== 'cosecha') activa = -1; $('partit').textContent = P.modo === 'cosecha' ? 'Cosecha ' + cosechas[activa].n : 'Partitura'; pintaCosechas(); }
 
 // lo que se oye cambió → partitura nueva; el sonido entra en cuanto está listo
-let tm; function refresca(calmado, todo) { if (!E || P.modo !== 'eco') return; const L = E.oye(oido), f = T.id + L.map(o => o.id).sort().join(); if (f === firma && !todo) return; firma = f; CAB.pon(E.partitura(L), T.compases); if (!R.toca) return; clearTimeout(tm); tm = setTimeout(() => { if (R.toca) (todo ? R.cambia(CAB.foto(), CAB.avance('Escuchando la zona…')) : R.renueva(CAB.foto())).catch(() => {}); }, calmado ? 350 : 120); }
+let tm; function refresca(calmado, todo) { if (!E || P.modo !== 'eco') return; const L = E.oye(oido), f = T.id + L.map(o => o.id).sort().join(); if (f === firma && !todo) return; firma = f; CAB.pon(E.partitura(L, P.pistas.find(t => t.inst === 'guitarra').p), T.compases); if (!R.toca) return; clearTimeout(tm); tm = setTimeout(() => { if (R.toca) (todo ? R.cambia(CAB.foto(), CAB.avance('Escuchando la zona…')) : R.renueva(CAB.foto())).catch(() => {}); }, calmado ? 350 : 120); }
 
 $('marr').onclick = () => { if (P.modo !== 'arreglo') { CAB.eco.modo('arreglo'); CAB.guarda(); } }; $('meco').onclick = () => { if (P.modo !== 'eco') { CAB.eco.modo('eco'); CAB.guarda(); if (!R.toca) dice('Dale a Tocar y arrastra el círculo por el mapa.'); } };
 $('vida').onclick = () => { viva = !viva; $('vida').textContent = viva ? 'Pausar vida' : 'Seguir vida'; };
@@ -27,7 +27,7 @@ $('vmundo').onclick = () => { const g = lee(LSM); if (!g) { dice('Todavía no ha
 
 // una criatura elegida
 function elige(o) { sel = o; $('fbot').hidden = !o; if (!o) { $('fnom').textContent = 'Toca una criatura'; $('fnot').textContent = 'Puedes alimentarla, protegerla o quitarla.'; return; } ficha(); }
-function ficha() { if (!sel) return; if (!E.orgs.includes(sel)) { elige(null); return; } const Q = PAPELES[sel.papel]; $('fnom').textContent = Q.nombre + ' · ' + INSTR[sel.inst].nombre + (sel.suena ? ' · sonando' : ''); $('fnot').textContent = [...new Set(sel.ev.slice(0, 12).map(e => Q.golpes ? GOL[e.m] : NOM[e.m % 12]))].join(' ') + ' · edad ' + sel.edad + ', energía ' + Math.round(sel.e / 2.2 * 100) + ' %'; $('prot').textContent = sel.fijo ? 'Soltar' : 'Proteger'; }
+function ficha() { if (!sel) return; if (!E.orgs.includes(sel)) { elige(null); return; } const Q = PAPELES[sel.papel]; $('fnom').textContent = Q.nombre + ' · ' + INSTR[sel.inst].nombre + (sel.suena ? ' · sonando' : ''); $('fnot').textContent = [...new Set(sel.ev.slice(0, 12).map(e => Q.mano ? TOQ[e.m] : Q.golpes ? GOL[e.m] : NOM[e.m % 12]))].join(' ') + ' · edad ' + sel.edad + ', energía ' + Math.round(sel.e / 2.2 * 100) + ' %'; $('prot').textContent = sel.fijo ? 'Soltar' : 'Proteger'; }
 $('come').onclick = () => { if (!sel) return; sel.e = 2.2; sel.mimo = 25; E.orgs.push(E.junto(sel, E.hijo(sel, sel)), E.junto(sel, E.hijo(sel, sel.pareja || sel))); for (const o of E.orgs) E.lee(o); ficha(); dice('Alimentada: tuvo dos crías cerca.'); };
 $('prot').onclick = () => { if (!sel) return; sel.fijo = !sel.fijo; ficha(); }; $('fuera').onclick = () => { if (!sel) return; E.orgs = E.orgs.filter(o => o !== sel); elige(null); firma = ''; refresca(false); };
 
@@ -41,9 +41,9 @@ $('borra').onclick = () => { if (activa < 0) return; cosechas.splice(activa, 1);
 if (window.top === window) { $('bmidi').hidden = false; $('bmidi').onclick = () => { const a = nuevo('a', { href: URL.createObjectURL(new Blob([midi(CAB.foto())], { type: 'audio/midi' })), download: 'demokit2_' + (activa >= 0 ? 'cosecha' + cosechas[activa].n : P.modo) + '.mid' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); dice('MIDI listo.'); }; }
 
 // ── partitura ──
-const cn = $('notas'), gn = cn.getContext('2d'), COL = { campana: PAPELES.melodia.color, pluck: PAPELES.pluck.color, cuerda: PAPELES.cuerda.color, pad: PAPELES.cama.color, supersaw: '#a9b9ff', bajo808: PAPELES.bajo.color, reese: '#ffb18c', bateria: PAPELES.ritmo.color };
+const cn = $('notas'), gn = cn.getContext('2d'), COL = { campana: PAPELES.melodia.color, pluck: PAPELES.pluck.color, cuerda: PAPELES.cuerda.color, pad: PAPELES.cama.color, supersaw: '#a9b9ff', bajo808: PAPELES.bajo.color, reese: '#ffb18c', bateria: PAPELES.ritmo.color, guitarra: PAPELES.guitarra.color };
 const ajusta = (c, g) => { const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [w, h]; };
-let anchoR = 0; function pintaRollo() { const [w, h] = ajusta(cn, gn); if (!w) return; anchoR = w; const B = P.compases * 4, alto = 34, hp = (h - alto - 6) / 60; gn.fillStyle = 'rgba(255,255,255,.09)'; for (let c = 1; c < P.compases; c++) gn.fillRect(c / P.compases * w, 0, 1, h); for (const t of P.pistas) { gn.fillStyle = COL[t.inst] || '#fff'; gn.globalAlpha = .9; const per = INSTR[t.inst].golpe; for (const n of P.notas[t.id] || []) { const x = n.b / B * w; if (per) gn.fillRect(x, h - alto + (7 - n.m) * 4, 2, 3); else gn.fillRect(x, (86 - lim(n.m, 28, 87)) * hp + 3, Math.max(2, n.l / B * w - 1), Math.max(2, hp)); } } gn.globalAlpha = 1; }
+let anchoR = 0; function pintaRollo() { const [w, h] = ajusta(cn, gn); if (!w) return; anchoR = w; const B = P.compases * 4, alto = 34, hp = (h - alto - 6) / 60; gn.fillStyle = 'rgba(255,255,255,.09)'; for (let c = 1; c < P.compases; c++) gn.fillRect(c / P.compases * w, 0, 1, h); for (const t of P.pistas) { gn.fillStyle = COL[t.inst] || '#fff'; gn.globalAlpha = .9; const per = INSTR[t.inst].golpe; for (const n of P.notas[t.id] || []) { const x = n.b / B * w; if (per) gn.fillRect(x, h - alto + (7 - n.m) * 4, 2, 3); else for (const m of n.x ? n.x.n : [n.m]) gn.fillRect(x, (86 - lim(m, 28, 87)) * hp + 3, Math.max(2, n.l / B * w - 1), Math.max(2, hp)); } } gn.globalAlpha = 1; }
 
 // ── mapa ──
 const mu = $('mundo'), g = mu.getContext('2d'), punto = e => { const b = mu.getBoundingClientRect(); return { x: lim((e.clientX - b.left) / b.width, 0, 1), y: lim((e.clientY - b.top) / b.height, 0, 1) }; }; let toque = null;

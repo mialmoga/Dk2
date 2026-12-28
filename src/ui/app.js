@@ -2,7 +2,7 @@
 {
 const $ = i => document.getElementById(i), nuevo = (t, a, ...h) => { const e = document.createElement(t); for (const k in a || {}) k.startsWith('on') ? e.addEventListener(k.slice(2), a[k]) : k === 'texto' ? e.textContent = a[k] : k === 'clase' ? e.className = a[k] : e.setAttribute(k, a[k]); e.append(...h); return e; };
 const DK1 = { nombre: 'DK 1', color: '#8a93ad', desc: 'Referencia: el kit Ultimate de antes, a igual volumen. Los controles no lo mueven, y en vez de Cuerda suena su pluck.' }, sab = k => SABORES[k] || DK1;
-const VOL = { supersaw: .62, pad: .5, reese: .85, bajo808: 1, campana: .5, pluck: .34, cuerda: .55, bateria: .95 }, SALA = { supersaw: .22, pad: .35, campana: .4, pluck: .25, cuerda: .25, bateria: .06 }, PAN = { pluck: .22, cuerda: -.18 };
+const VOL = { supersaw: .62, pad: .5, reese: .85, bajo808: 1, campana: .5, pluck: .34, cuerda: .55, bateria: .95, guitarra: .8 }, SALA = { supersaw: .22, pad: .35, campana: .4, pluck: .25, cuerda: .25, bateria: .06, guitarra: .2 }, PAN = { pluck: .22, cuerda: -.18, guitarra: -.08 };
 const P = { modo: 'arreglo', sabor: 'cristal', bpm: 112, bombea: .6, compases: 16, prog: 'Am9 | Fmaj7 | C | G6', sem: 1, pistas: ORDEN.map(id => ({ id, inst: id, p: porDefecto(INSTR[id]), vol: VOL[id], sala: SALA[id] || 0, pan: PAN[id] || 0, mudo: false, solo: false, sabor: null })), notas: {} }, R = new Reproductor(), LS = 'demokit2-v1';
 let sel = P.pistas[0], oct = 60;
 try { const g = JSON.parse(localStorage.getItem(LS) || 'null'); if (g) { for (const k of ['bpm', 'bombea', 'sem']) if (Number.isFinite(g[k])) P[k] = g[k]; if (typeof g.prog === 'string') P.prog = g.prog; if (SABORES[g.sabor]) P.sabor = g.sabor; if (g.modo === 'eco') P.quiere = 'eco'; for (const t of P.pistas) { const x = g.pistas && g.pistas[t.id]; if (x) { for (const k in t.p) if (Number.isFinite(x.p[k])) t.p[k] = x.p[k]; for (const k of ['vol', 'sala', 'pan']) if (Number.isFinite(x[k])) t[k] = x[k]; if (SABORES[x.sabor]) t.sabor = x.sabor; } } } } catch (x) {}
@@ -10,9 +10,9 @@ let tg; const guarda = () => { clearTimeout(tg); tg = setTimeout(() => { try { l
 const dice = t => { $('estado').textContent = t; };
 R.fallo = (t, x) => dice(INSTR[t.inst].nombre + ' falló: ' + x.message);
 const CAB = window.CAB = { P, R, $, nuevo, dice, eco: null, modo: null };
-function compone() { const a = arregla(P.prog, P.sem); if (a.malos.length) dice('No entiendo «' + [...new Set(a.malos)].join('», «') + '». Prueba con algo como Am7 | Dm7 G7 | Cmaj7.'); const hay = Object.values(a.pistas).some(x => x.length); if (!hay || a.malos.length) return false; if (CAB.eco && CAB.eco.terreno() && P.modo === 'eco') return true; pon(a.pistas, 16); return true; }
+function compone() { const a = arregla(P.prog, P.sem); if (a.malos.length) dice('No entiendo «' + [...new Set(a.malos)].join('», «') + '». Prueba con algo como Am7 | Dm7 G7 | Cmaj7.'); { const t = crearTerreno(P.prog); CAB.ton = t && new Set([0, 2, 4, 5, 7, 9, 11].map(x => (x + t.ton) % 12)); } const hay = Object.values(a.pistas).some(x => x.length); if (!hay || a.malos.length) return false; if (CAB.eco && CAB.eco.terreno() && P.modo === 'eco') return true; pon(a.pistas, 16); return true; }
 // reparte una partitura {instrumento: notas} entre las pistas
-function pon(S, compases) { P.compases = compases; for (const t of P.pistas) P.notas[t.id] = (t.deMelodia ? S.campana : S[t.id]) || []; if (CAB.eco) CAB.eco.rollo(); }
+function pon(S, compases) { P.compases = compases; for (const t of P.pistas) P.notas[t.id] = (t.deMelodia ? S.campana : S[t.id]) || []; if (CAB.guitarra) CAB.guitarra(compases); if (CAB.eco) CAB.eco.rollo(); }
 const foto = () => Object.assign({}, P, { notas: Object.assign({}, P.notas), pistas: P.pistas });      // el reproductor conserva la partitura con la que empezó
 const avance = txt => { const t0 = performance.now(); return (h, n) => { if (h < n && performance.now() - t0 > 250) dice(txt + ' ' + Math.round(100 * h / n) + ' %'); if (h === n && n) dice(sab(P.sabor).nombre + ': ' + n + ' sonidos distintos, listos en ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s.'); }; };
 async function actualiza(txt) { guarda(); if (!R.toca) return; try { await R.cambia(foto(), avance(txt)); R.gs = P.sabor; } catch (x) { dice('Error: ' + x.message); } }
@@ -25,8 +25,9 @@ function pintaPistas() { $('pistas').replaceChildren(...P.pistas.map(t => { cons
 const mezcla = () => { guarda(); if (R.grafo) R.grafo.mueve(P); };
 
 let tr; const perilla = (nom, d, v, cambia) => { const o = nuevo('output', {}), f = x => d.max - d.min > 20 ? Math.round(x) : (+x).toFixed(2), i = nuevo('input', { type: 'range', min: d.min, max: d.max, step: d.paso || (d.max - d.min) / 200, oninput: e => { o.textContent = f(e.target.value); cambia(+e.target.value); } }); i.value = v; o.textContent = f(v); return nuevo('label', { clase: 'c' }, nom, o, i); };
+const elige = (d, v, cambia) => { const s = nuevo('select', { style: 'grid-column:1/-1;width:100%', onchange: e => cambia(+e.target.value) }, ...d.opts.map((o, i) => nuevo('option', { value: i, texto: o }))); s.value = Math.round(v); return nuevo('label', { clase: 'c' }, d.nombre, s); };      // parámetro de lista
 function pintaInst() { const I = INSTR[sel.inst]; $('inom').textContent = I.nombre;
-  $('controles').replaceChildren(...I.params.map(d => perilla(d.nombre, d, sel.p[d.k], v => { sel.p[d.k] = v; clearTimeout(tr); tr = setTimeout(() => { guarda(); if (R.toca) R.retoca(foto()); precalienta(); }, 140); })), perilla('Sala', { min: 0, max: 1 }, sel.sala, v => { sel.sala = v; mezcla(); }), perilla('Paneo', { min: -1, max: 1 }, sel.pan, v => { sel.pan = v; mezcla(); }));
+  $('controles').replaceChildren(...I.params.map(d => (d.opts ? (f => elige(d, sel.p[d.k], f)) : (f => perilla(d.nombre, d, sel.p[d.k], f)))(v => { sel.p[d.k] = v; if (d.opts && CAB.alElegir) CAB.alElegir(sel, d.k); clearTimeout(tr); tr = setTimeout(() => { guarda(); if (R.toca) R.retoca(foto()); precalienta(); }, 140); })), perilla('Sala', { min: 0, max: 1 }, sel.sala, v => { sel.sala = v; mezcla(); }), perilla('Paneo', { min: -1, max: 1 }, sel.pan, v => { sel.pan = v; mezcla(); }));
   $('propio').replaceChildren(nuevo('option', { value: '', texto: 'El mismo del proyecto' }), ...Object.keys(SABORES).map(k => nuevo('option', { value: k, texto: SABORES[k].nombre }))); $('propio').value = sel.sabor || ''; $('octs').hidden = !!I.golpe; oct = I.golpe ? oct : lim(Math.floor((I.ref || 60) / 12) * 12, 24, 84); teclado(); precalienta(); }
 $('propio').onchange = e => { sel.sabor = e.target.value || null; R.gs = null; actualiza('Preparando…'); precalienta(); };
 $('basal').onclick = () => { sel.p = porDefecto(INSTR[sel.inst]); sel.sala = SALA[sel.id] || 0; sel.pan = PAN[sel.id] || 0; pintaInst(); mezcla(); if (R.toca) R.retoca(foto()); };
@@ -36,7 +37,9 @@ const dedos = new Map(), teclasPc = 'zsxdcvgbhnjmq2w3er5t6y7u';
 function teclado() { const T = $('teclas'), I = INSTR[sel.inst]; T.className = I.golpe ? 'pads' : ''; if (I.golpe) { T.replaceChildren(...I.carriles.map((n, i) => nuevo('div', { 'data-m': i, texto: n }))); return; }
   const N = innerWidth < 700 ? 10 : 15, h = []; let b = 0; for (let m = 0; b < N; m++) { const neg = [1, 3, 6, 8, 10].includes(m % 12), w = 100 / N; h.push(nuevo('div', { clase: neg ? 'n' : 'b', 'data-m': oct + m, style: neg ? `left:${b * w - w * .31}%;width:${w * .62}%` : `left:${b * w}%;width:${w}%`, texto: m % 12 === 0 ? 'Do' + (oct / 12 - 1 + Math.floor(m / 12)) : '' })); if (!neg) b++; } T.replaceChildren(...h); }
 const marca = (m, on) => { const e = $('teclas').querySelector(`[data-m="${m}"]`); if (e) e.classList.toggle('p', on); };
-function baja(id, m) { if (!P.pistas.includes(sel)) return; const t = sel, d = { m, t }; dedos.set(id, d); marca(m, true); d.h = R.tecla(P, t, m, 1).catch(x => { dice(INSTR[t.inst].nombre + ' falló: ' + x.message); }); }
+// en la guitarra, cada tecla rasguea el acorde de esa raíz que cabe en el tono
+const xDe = (t, m) => { if (t.inst !== 'guitarra') return; const T = CAB.ton; return { g: 'R', n: voicingChord({ root: m % 12, bass: null, ivs: [0, T && !T.has((m + 4) % 12) && T.has((m + 3) % 12) ? 3 : 4, 7] }, 6) }; };
+function baja(id, m) { if (!P.pistas.includes(sel)) return; const t = sel, d = { m, t }; dedos.set(id, d); marca(m, true); d.h = R.tecla(P, t, m, 1, xDe(t, m)).catch(x => { dice(INSTR[t.inst].nombre + ' falló: ' + x.message); }); }
 function alza(id) { const d = dedos.get(id); if (!d) return; dedos.delete(id); marca(d.m, false); d.h.then(h => R.suelta(h, d.t)); }
 const bajoDedo = e => { const x = document.elementFromPoint(e.clientX, e.clientY); return x && x.dataset.m != null && $('teclas').contains(x) ? +x.dataset.m : null; };
 $('teclas').addEventListener('pointerdown', e => { e.preventDefault(); const m = bajoDedo(e); if (m != null) { try { e.target.releasePointerCapture(e.pointerId); } catch (x) {} baja(e.pointerId, m); } });
@@ -46,11 +49,11 @@ addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.a
 addEventListener('keyup', e => alza('k' + e.key.toLowerCase()));
 for (const [b, s] of [['obaja', -12], ['osube', 12]]) $(b).onclick = () => { oct = lim(oct + s, 12, 96); teclado(); precalienta(); };
 // deja listas las teclas visibles para que respondan al toque
-let tp; function precalienta() { if (!R.ctx) return; clearTimeout(tp); tp = setTimeout(() => { const I = INSTR[sel.inst]; R.fijas = new Set(); for (const e of $('teclas').children) { const q = R.pedido(P, sel, { m: +e.dataset.m, l: 3 * P.bpm / 60, v: 1 }, 0); R.fijas.add(q.k); R.trae(q, 1e3); } if (!R.toca) R.sala(P.sabor); }, 60); }
+let tp; function precalienta() { if (!R.ctx) return; clearTimeout(tp); tp = setTimeout(() => { const I = INSTR[sel.inst]; R.fijas = new Set(); for (const e of $('teclas').children) { const q = R.pedido(P, sel, { m: +e.dataset.m, l: 3 * P.bpm / 60, v: 1, x: xDe(sel, +e.dataset.m) }, 0); R.fijas.add(q.k); R.trae(q, 1e3); } if (!R.toca) R.sala(P.sabor); }, 60); }
 
 // cambia los acordes desde cualquier lado (botones, texto o mapa)
 CAB.acordes = t => { P.prog = $('prog').value = t; if (P.modo === 'cosecha') CAB.eco.modo('arreglo', true); if (compone()) { actualiza('Arreglando…'); return true; } return false; };
-const PROGS = [['Nostalgia', 'Am9 | Fmaj7 | C | G6'], ['Jazz', 'Dm9 | G13 | Cmaj9 | A7'], ['Andaluza', 'Am | G | F | E7'], ['Bossa', 'Cmaj9 | C#dim7 | Dm9 | G13'], ['Neblina', 'Cm9 | Abmaj7 | Fm9 | Gm7']];
+const PROGS = [['Nostalgia', 'Am9 | Fmaj7 | C | G6'], ['Jazz', 'Dm9 | G13 | Cmaj9 | A7'], ['Andaluza', 'Am | G | F | E7'], ['Bossa', 'Cmaj9 | C#dim7 | Dm9 | G13'], ['Neblina', 'Cm9 | Abmaj7 | Fm9 | Gm7'], ['Pop', 'C | G | Am | F'], ['Ranchera', 'G | C | D7 | G'], ['Quintas', 'Cmaj7 | Fmaj7 | Bm7b5 | Em7 | Am7 | Dm7 | G7 | Cmaj7']];
 $('progs').append(...PROGS.map(([n, t]) => nuevo('button', { texto: n, onclick: () => { P.prog = $('prog').value = t; if (P.modo === 'cosecha') CAB.eco.modo('arreglo', true); if (compone()) actualiza('Arreglando…'); } })));
 $('prog').value = P.prog; let te; $('prog').oninput = e => { P.prog = e.target.value; clearTimeout(te); te = setTimeout(() => { if (P.modo === 'cosecha') CAB.eco.modo('arreglo', true); if (compone()) { if (!R.toca) dice('Acordes listos.'); actualiza('Arreglando…'); } }, 600); };
 $('otra').onclick = () => { if (P.modo !== 'arreglo') CAB.eco.modo('arreglo', true); P.sem = P.sem % 9999 + 1; if (compone()) { if (!R.toca) dice('Versión ' + P.sem + ' lista.'); actualiza('Versión ' + P.sem + '…'); } };
@@ -75,6 +78,6 @@ const vo = CAB.ve(cv); let tick = 0; function pinta() { requestAnimationFrame(pi
   g.globalAlpha = 1; g.strokeStyle = c; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); let z = 0; if (A) while (z < 1000 && !(A[z] <= 0 && A[z + 1] > 0)) z++; const esc = P.sabor === 'cartucho'; for (let x = 0; x <= W; x += 2) { let v = A ? A[(z % 1000) + Math.floor(x / W * 1000)] : .28 * Math.sin(x / W * 19) * Math.sin(x / W * Math.PI); if (esc) v = Math.round(v * 12) / 12; const y = H / 2 - v * H * .52; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
   if (R.toca) { g.globalAlpha = .8; g.fillStyle = c; g.fillRect(0, H - 4, W * R.pulso() / (P.compases * 4), 4); g.globalAlpha = 1; } }
 addEventListener('resize', () => { if (!INSTR[sel.inst].golpe) teclado(); });
-Object.assign(CAB, { foto, pon, compone, actualiza, guarda, avance, color: () => sab(P.sabor).color });
+Object.assign(CAB, { pintaInst, pintaPistas, mezcla, elige: t => { sel = t; pintaPistas(); pintaInst(); }, foto, pon, compone, actualiza, guarda, avance, color: () => sab(P.sabor).color });
 compone(); pintaSabor(); pintaPistas(); pintaInst(); pinta(); window.__dk2 = CAB;
 }
