@@ -86,6 +86,12 @@ function proyecto() { const S = EST.S, h = $('hproy'), sube = h.scrollTop, campo
 $('earchivo').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await EST.abreProyecto(JSON.parse(await f.text()), 'Abriste ' + f.name + '.'); proyecto(); } catch (x) { EST.dice('No pude abrir «' + f.name + '»: ' + (x instanceof SyntaxError ? 'no es un archivo de proyecto.' : x.message + '.')); } };
 $('pnom').onclick = () => EST.hoja('proyecto');
 
+// ── el logo es el botón de pantalla completa, como en Demo Kit 1 ──
+{ const b = $('logo'), D = document, E = D.documentElement, pide = E.requestFullscreen || E.webkitRequestFullscreen, sal = D.exitFullscreen || D.webkitExitFullscreen, esta = () => !!(D.fullscreenElement || D.webkitFullscreenElement);
+  if (!pide || !(D.fullscreenEnabled || D.webkitFullscreenEnabled)) { b.disabled = true; b.title = 'Demo Kit 2'; b.setAttribute('aria-label', 'Demo Kit 2'); }
+  else { b.onclick = async () => { b.blur(); try { await (esta() ? sal.call(D) : pide.call(E)); } catch (x) { CAB.dice('Este navegador no dejó abrir la pantalla completa.'); } };
+    const pon = () => { b.title = esta() ? 'Salir de pantalla completa' : 'Pantalla completa'; b.setAttribute('aria-label', b.title); }; D.addEventListener('fullscreenchange', pon); D.addEventListener('webkitfullscreenchange', pon); } }
+
 // ── vistas y pieles ──
 let entrando = null; async function entra() { if (EST.S) return; let S = null; try { const id = localStorage.getItem('demokit2-ultimo'), o = id && await EST.BD.lee(id); if (o) { await EST.abreProyecto(o.S); return; } } catch (x) {} if (!S) abre(EST.desdeCabina(CAB.foto(), 'Mi primera rola'), 'Empezamos con lo que tenías en la cabina.'); }
 CAB.ver = async v => { if (CAB.vista === v) return; CAB.para(); CAB.vista = v; const est = v === 'estudio'; document.body.classList.toggle('est', est); $('estudio').hidden = !est; $('vcab').classList.toggle('on', !est); $('vest').classList.toggle('on', est); $('vcab').setAttribute('aria-pressed', !est); $('vest').setAttribute('aria-pressed', est); try { localStorage.setItem('demokit2-vista', v); } catch (x) {} if (est) { R.fijas = new Set(); window.scrollTo(0, 0); await (entrando = entrando || entra()); entrando = null; EST.repinta(); RO.mide(); EST.despierta(); } else { document.documentElement.style.setProperty('--s', CAB.color()); CAB.precalienta(); CAB.eco.rollo(); } };

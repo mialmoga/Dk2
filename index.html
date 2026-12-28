@@ -23,7 +23,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--a);backgrou
 <style>
 header{position:sticky;top:0;z-index:5;background:rgba(7,9,19,.86);border-bottom:1px solid var(--l)}
 header>div{max-width:1180px;margin:auto;padding:8px 16px;display:flex;gap:12px;align-items:center}
-header img{width:auto;height:30px}h1{font-size:19px;margin:0;flex:1;white-space:nowrap}@media(max-width:420px){header>div{gap:9px}#wav{padding:8px 11px}}
+header img{width:auto;height:30px;display:block}#logo,#logo:hover,#logo:disabled{background:none;border:0;box-shadow:none;padding:7px 6px;margin:0 -6px;min-width:0;min-height:44px;flex:none;opacity:1}#logo:disabled{cursor:default}h1{font-size:19px;margin:0;flex:1;white-space:nowrap}@media(max-width:420px){header>div{gap:9px}#wav{padding:8px 11px}}
 #play{font-weight:700;background:var(--a);color:#07101a;border:0}#play[disabled]{opacity:.65}
 #onda{display:block;width:100%;height:clamp(150px,30vh,260px);border-radius:18px;border:1px solid var(--l);background:rgba(4,6,14,.7);margin-top:14px}
 #estado{min-height:24px;margin-top:6px;font-size:14px}
@@ -31,7 +31,7 @@ header img{width:auto;height:30px}h1{font-size:19px;margin:0;flex:1;white-space:
 #sabores button{display:grid;gap:6px;padding:8px;text-align:left;font-weight:600;font-size:15px}#sabores i{display:block;height:7px;border-radius:4px;background:var(--c)}
 #sabores button.on{background:color-mix(in srgb,var(--c) 24%,transparent);border-color:var(--c)}
 </style>
-<header><div><img src="assets/logo.svg" alt=""><h1>Demo Kit 2</h1><div id="vistas" role="group" aria-label="Vista"><button id="vcab" class="on" aria-pressed="true">Cabina</button><button id="vest" aria-pressed="false">Estudio</button></div><button id="piel" title="Cambiar de piel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></button><button id="play">Tocar</button></div></header>
+<header><div><button id="logo" title="Pantalla completa" aria-label="Pantalla completa"><img src="assets/logo.svg" alt=""></button><h1>Demo Kit 2</h1><div id="vistas" role="group" aria-label="Vista"><button id="vcab" class="on" aria-pressed="true">Cabina</button><button id="vest" aria-pressed="false">Estudio</button></div><button id="piel" title="Cambiar de piel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></button><button id="play">Tocar</button></div></header>
 <main>
 <canvas id="onda" aria-hidden="true"></canvas>
 <p id="estado" role="status">Dale a Tocar y cambia de sabor mientras suena.</p>

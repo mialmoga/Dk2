@@ -54,6 +54,7 @@ Se entra con el botón de arriba, o con «Abrir en el estudio» para llevarse el
 | Dos dedos | Mueven y acercan, con cualquier herramienta |
 | Tocar los números de compás | Pone el cursor; arrastrar ahí marca un bucle |
 | Tocar la Onda | Cambia entre onda y espectro |
+| Tocar el logo | Pantalla completa, también en la Cabina |
 
 En PC: `espacio` toca, `1`–`4` cambian de herramienta, `Ctrl`+`Z`/`Y`/`A`/`C`/`X`/`V`/`D`, `Supr` y flechas; la rueda desplaza, con `Shift` va de lado y con `Ctrl` acerca.
 
