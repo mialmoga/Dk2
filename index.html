@@ -57,7 +57,7 @@ details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min
 <details><summary>Sembrar mi melodía</summary><p style="font-size:14px">Ocho pulsos. Nacen cuatro criaturas dentro del círculo, con borde blanco, y se acomodan a la escala.</p><div class="g4" id="sem" style="margin-top:8px"></div><div class="fila" style="margin-top:8px"><button id="sembrar">Sembrar</button></div><p id="tuya" style="font-size:14px"></p></details>
 <div class="fila"><button id="gmundo">Guardar mundo</button><button id="vmundo">Volver al guardado</button></div>
 </div></div></section>
-<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="aestudio">Abrir en el estudio</button><button id="bmidi" hidden>MIDI</button><button id="wav" hidden>WAV</button><button id="borra" hidden>Borrar cosecha</button></div>
+<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="aestudio">Abrir en el estudio</button><button id="aseccion">Agregar a mi rola</button><button id="bmidi" hidden>MIDI</button><button id="wav" hidden>WAV</button><button id="borra" hidden>Borrar cosecha</button></div>
 <div id="rollo"><canvas id="notas"></canvas><div id="cabezal"></div></div><div class="fila" id="cosechas" style="margin-top:8px"></div></section>
 <style>
 #acaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#acaja{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}}
@@ -109,25 +109,32 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 </main>
 <div id="estudio" hidden>
 <div id="eonda"><canvas id="visor" aria-label="Visor de onda. Tócalo para ver el espectro"></canvas><button id="pnom" title="Abrir el panel del proyecto"></button><span id="ppos"></span></div>
+<div class="tira" id="esecs" role="group" aria-label="Secciones de la rola"></div>
 <div class="tira" id="etira"></div>
 <div class="tira" id="eherr"></div>
+<div class="tira" id="eletra" hidden></div>
 <div id="erollo"><canvas id="rA"></canvas><canvas id="rB"></canvas><canvas id="rC" aria-label="Piano roll"></canvas><div id="rcab" hidden></div><div class="tira" id="ebarra" hidden></div></div>
 <canvas id="rF" hidden aria-label="Fuerza de cada nota"></canvas>
+<div id="ecurva" hidden><div class="tira" id="ubar"></div><div id="ucaja"><canvas id="rU" aria-label="Curva del control elegido"></canvas><div id="rcab2" hidden></div></div></div>
 <nav id="enav"></nav>
-<div class="hoja" id="hpistas"></div><div class="hoja" id="hsonido"></div><div class="hoja" id="hproy"></div>
+<div class="hoja" id="hsec"></div><div class="hoja" id="hpistas"></div><div class="hoja" id="hsonido"></div><div class="hoja" id="hproy"></div>
 <div id="edice" role="status"></div><input type="file" id="earchivo" accept=".json,application/json" hidden>
 </div>
 <!--NUCLEO-->
 <script src="src/core/dsp.js"></script>
 <script src="src/core/flavors.js"></script>
 <script src="src/core/engine.js"></script>
+<script src="src/core/voz.js"></script>
 <script src="src/instrumentos/esenciales.js"></script>
 <script src="src/instrumentos/guitarra.js"></script>
+<script src="src/instrumentos/transicion.js"></script>
+<script src="src/instrumentos/voz.js"></script>
 <script src="referencia/dk1.js"></script>
 <!--/NUCLEO-->
 <script src="src/core/music.js"></script>
 <script src="src/core/eco.js"></script>
 <script src="src/core/acordes.js"></script>
+<script src="src/core/efectos.js"></script>
 <script src="src/ui/player.js"></script>
 <script src="src/ui/app.js"></script>
 <script src="src/ui/eco-ui.js"></script>
@@ -136,5 +143,8 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 <script src="src/estudio/proyecto.js"></script>
 <script src="src/estudio/visores.js"></script>
 <script src="src/estudio/rollo.js"></script>
+<script src="src/estudio/curvas.js"></script>
+<script src="src/estudio/letra.js"></script>
+<script src="src/estudio/secciones.js"></script>
 <script src="src/estudio/estudio.js"></script>
 </body></html>

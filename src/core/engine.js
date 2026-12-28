@@ -14,7 +14,7 @@ function hash(s) { let a = 0x811c9dc5; for (let i = 0; i < s.length; i++) { a ^=
 function sintetiza(j, sr) {
   const I = INSTR[j.inst]; if (!I) throw new Error('No existe el instrumento ' + j.inst); if (j.sabor === 'dk1' && LEGADO.tiene(j.inst)) return LEGADO.render(j, sr);   // un plugin nuevo no existe en DK 1: suena en Cristal
   const F = SABORES[j.sabor] || SABORES.cristal, p = Object.assign(porDefecto(I), j.p), cola = (typeof I.cola === 'function' ? I.cola(p, j) : I.cola || .3) * Math.max(F.env.r, F.env.d, 1);
-  const dk = crearDK(sr, Math.min(14, (I.golpe ? 0 : j.largo) + cola + .02), F, hash([j.inst, j.m, j.toma].join('|') + (j.x ? JSON.stringify(j.x) : '')));
+  const dk = crearDK(sr, Math.min(I.frases ? 60 : 14, (I.golpe ? 0 : j.largo) + cola + .02), F, hash([j.inst, j.m, j.toma].join('|') + (j.x ? JSON.stringify(j.x) : '')));
   const s = I.play(dk, { m: j.m, f: mtof(j.m), largo: j.largo, vel: j.vel == null ? 1 : j.vel, pulso: j.pulso || .5, de: j.de, x: j.x }, p);
   if (!s || !s.L) throw new Error(I.nombre + ': play() debe devolver una señal');
   const X = F.fin; for (const x of s.R ? [s.L, s.R] : [s.L]) { if (X.bits || X.retiene) { let pk = 0; for (const v of x) if (v > pk) pk = v; else if (-v > pk) pk = -v; const q = Math.pow(2, X.bits - 1) / (pk || 1), H = X.retiene || 1; let v = 0; for (let i = 0; i < x.length; i++) { if (i % H === 0) v = Math.round(x[i] * q) / q; x[i] = v; } }

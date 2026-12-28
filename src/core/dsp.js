@@ -3,8 +3,8 @@
 // Un control puede ser un número o una función del tiempo en segundos: cut: t => 400 + 3000*Math.exp(-t*6)
 // El SABOR (flavors.js) vive aquí adentro: osciladores, filtros, saturación, envolventes y ruido cambian de comportamiento,
 // así que cualquier plugin hecho con estas piezas cambia de sonido sin saberlo.
-const BL = 32, TAU = Math.PI * 2, SINE = new Float32Array(4097);
-for (let i = 0; i < 4097; i++) SINE[i] = Math.sin(TAU * i / 4096);
+const BL = 32, TAU = Math.PI * 2, SINE = new Float32Array(4098);      // un punto de más: una fase negativa minúscula redondea a 1 exacto
+for (let i = 0; i < 4098; i++) SINE[i] = Math.sin(TAU * i / 4096);
 const sin1 = p => { p -= Math.floor(p); const x = p * 4096, i = x | 0; return SINE[i] + (SINE[i + 1] - SINE[i]) * (x - i); };
 const val = (v, t) => typeof v === 'function' ? v(t) : v;
 const lim = (x, a, b) => x < a ? a : x > b ? b : x;

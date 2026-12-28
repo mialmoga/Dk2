@@ -8,6 +8,7 @@ const porSeg = () => .2 * Math.pow(100, vel / 100);
 CAB.eco = {
   terreno() { const n = crearTerreno(P.prog); if (!n) return !!T; if (!T || n.id !== T.id) { T = n; if (E) { E.cambiaTerreno(T); firma = ''; refresca(false); } } return true; },
   modo(m, callado) { P.modo = m; $('eco').hidden = m !== 'eco'; pintaModo(); if (m === 'eco') nace(); if (callado) return; if (m === 'arreglo') { CAB.compone(); CAB.actualiza('Arreglando…'); } else if (m === 'eco') { firma = ''; refresca(false, true); } },
+  cosechas: () => cosechas,
   refresca(f) { if (f) firma = ''; if (P.modo === 'eco') refresca(false, true); else if (P.modo === 'cosecha' && cosechas[activa]) CAB.pon(cosechas[activa].S, cosechas[activa].compases); },
   rollo() { pintaRollo(); } };
 function nace() { if (E) return; CAB.eco.terreno(); if (!T) return; E = new Ecosistema(1 + Math.floor(Math.random() * 9999), T); for (let i = 0; i < 120; i++) E.generacion(); }        // al abrir ya trae historia, para que lo primero que oigas esté habitado

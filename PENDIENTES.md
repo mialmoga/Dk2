@@ -7,9 +7,10 @@
 4. **Ecosistema, segunda vuelta** (primera hecha el 28 dic): regiones para verso y coro, volumen por cercanía, que un plugin pueda ser una especie.
 
 5. ✅ **Estudio, primera entrega** (28 dic): piano roll, proyectos, deshacer, bucle, mezcla, dos pieles y visores. Falta probarlo en un teléfono real.
-6. **Secciones**: encadenar cosechas como intro, verso y coro.
-7. **Efectos por pista y automatización**, en vivo.
-8. **Abrir proyectos `.demokit.json`** de Demo Kit 1 (sonarán distinto).
+6. ✅ **Secciones** (28 dic): orden de la rola, vueltas compartidas, quién toca en cada una, transiciones, marcas en WAV y MIDI. Falta: tempo y compás distintos por sección.
+7. ✅ **Efectos y curvas** (28 dic): cinco efectos por pista y en la rola completa, curvas por sección, entrada y salida suave. Falta: curvas para las perillas propias de cada instrumento y grabar el movimiento de una perilla mientras suena.
+8. ✅ **Voz, primera entrega** (28 dic): Autómata Vocal nuevo con letra sobre las notas, cantantes, armonías, élfico, modos Hablar y Rapear, ánimo con curvas y ADN por nombre. Falta: claridad al rapear y en voces muy agudas, y una melodía sugerida para la letra.
+9. **Abrir proyectos `.demokit.json`** de Demo Kit 1 (sonarán distinto).
 
 ## Después
 - Traer: Forja, Batería de 16 carriles, Autómata Vocal, Aether Choir, Neuro Bloom, Theremin, Shepard-Risset.
