@@ -6,13 +6,17 @@
 3. **Mapa de acordes, segunda vuelta** (primera hecha el 28 dic): disminuidos y sus en el mapa, duración distinta por acorde, mover el oído del ecosistema por zonas de acordes.
 4. **Ecosistema, segunda vuelta** (primera hecha el 28 dic): regiones para verso y coro, volumen por cercanía, que un plugin pueda ser una especie.
 
+5. ✅ **Estudio, primera entrega** (28 dic): piano roll, proyectos, deshacer, bucle, mezcla, dos pieles y visores. Falta probarlo en un teléfono real.
+6. **Secciones**: encadenar cosechas como intro, verso y coro.
+7. **Efectos por pista y automatización**, en vivo.
+8. **Abrir proyectos `.demokit.json`** de Demo Kit 1 (sonarán distinto).
+
 ## Después
 - Traer: Forja, Batería de 16 carriles, Autómata Vocal, Aether Choir, Neuro Bloom, Theremin, Shepard-Risset.
-- Piano roll, automatización, mapa de tempo y compás, Espacio 3D, control de Xbox, MIDI, banco de sonidos, géneros.
-- Abrir proyectos `.demokit.json` de Demo Kit 1 (sonarán distinto).
+- Mapa de tempo y compás, Espacio 3D, control de Xbox, MIDI, banco de sonidos, géneros.
 - Guardar las notas calculadas en IndexedDB para que la segunda visita sea instantánea.
 
-## Decidido para el estudio (Brujo, 28 dic)
+## Decidido para el estudio (Brujo, 28 dic; ya hecho)
 - Se conservan las dos pieles de Demo Kit 1: **Cristal** (vistosa, más pesada) y **Clásica** (sobria, ligera).
 - Las dos llevan el visor de **Onda** en la cabecera y la **onda/espectro de fondo en el piano roll**.
 - Logo sin fondo dentro de la interfaz (`logo.svg`); con fondo pizarra solo en los iconos de app (`logo-fondo.svg`).
@@ -20,4 +24,5 @@
 ## Límites conocidos
 - El volumen se empareja con los valores de fábrica; un ajuste extremo sí cambia el nivel.
 - «DK 1» usa ajustes fijos, y en Cuerda suena su pluck porque no tenía una cuerda suelta.
-- Probado en Chromium de escritorio. Falta un teléfono real, Firefox y Safari.
+- Cambiar el tempo con la música sonando tarda cerca de un segundo: espera a tener listos los sonidos nuevos.
+- Probado en Chromium de escritorio, también emulando un teléfono. Falta un teléfono real, Firefox y Safari.

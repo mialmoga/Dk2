@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo Kit 2</title>
-<meta name="claude:search" content="Demo Kit 2: laboratorio de sonido en el navegador. Ocho instrumentos sintetizados tocan un arreglo de 16 compases hecho a partir de una progresión de acordes escrita, o melodías que evolucionan como criaturas en un mapa; un mapa hexagonal de notas permite trazar acordes y criar progresiones; se cambia el sabor del motor de síntesis en vivo, se mezclan las pistas, se mueven los controles y se toca con un teclado en pantalla. Piel de cristal oscura con osciloscopio. También: sintetizador, groovebox, estudio musical.">
+<meta name="claude:search" content="Demo Kit 2: laboratorio de sonido en el navegador. Ocho instrumentos sintetizados tocan un arreglo de 16 compases hecho a partir de una progresión de acordes escrita, o melodías que evolucionan como criaturas en un mapa; un mapa hexagonal de notas permite trazar acordes y criar progresiones; se cambia el sabor del motor de síntesis en vivo, se mezclan las pistas, se mueven los controles y se toca con un teclado en pantalla. El estudio abre lo cosechado en un piano roll con pistas, deshacer y proyectos guardados. Piel de cristal oscura con osciloscopio. También: sintetizador, groovebox, estudio musical.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-:root{--bg:#070913;--t:#e9ecf8;--m:#b3bedb;--a:#5fe3f2;--v:rgba(15,23,42,.72);--l:rgba(255,255,255,.12);--h:rgba(255,255,255,.06);color-scheme:dark}
+:root{--bg:#070913;--t:#e9ecf8;--m:#b3bedb;--v:rgba(15,23,42,.72);--l:rgba(255,255,255,.12);--h:rgba(255,255,255,.06);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1000px 640px at 8% -6%,color-mix(in srgb,var(--a) 24%,transparent),transparent 62%),radial-gradient(900px 620px at 100% 60%,rgba(120,80,240,.2),transparent 62%),var(--bg);background-attachment:fixed;color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
 main{max-width:1180px;margin:auto;padding:0 16px 40px}
@@ -18,7 +18,8 @@ button.on{background:color-mix(in srgb,var(--a) 26%,transparent);border-color:va
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--a);background:none}
 .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.crece{flex:1 1 200px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="src/estudio/estudio.css"></head><body>
 <style>
 header{position:sticky;top:0;z-index:5;background:rgba(7,9,19,.86);border-bottom:1px solid var(--l)}
 header>div{max-width:1180px;margin:auto;padding:8px 16px;display:flex;gap:12px;align-items:center}
@@ -30,7 +31,7 @@ header img{width:auto;height:30px}h1{font-size:19px;margin:0;flex:1;white-space:
 #sabores button{display:grid;gap:6px;padding:8px;text-align:left;font-weight:600;font-size:15px}#sabores i{display:block;height:7px;border-radius:4px;background:var(--c)}
 #sabores button.on{background:color-mix(in srgb,var(--c) 24%,transparent);border-color:var(--c)}
 </style>
-<header><div><img src="assets/logo.svg" alt=""><h1>Demo Kit 2</h1><button id="wav" hidden>WAV</button><button id="play">Tocar</button></div></header>
+<header><div><img src="assets/logo.svg" alt=""><h1>Demo Kit 2</h1><div id="vistas" role="group" aria-label="Vista"><button id="vcab" class="on" aria-pressed="true">Cabina</button><button id="vest" aria-pressed="false">Estudio</button></div><button id="piel" title="Cambiar de piel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></button><button id="play">Tocar</button></div></header>
 <main>
 <canvas id="onda" aria-hidden="true"></canvas>
 <p id="estado" role="status">Dale a Tocar y cambia de sabor mientras suena.</p>
@@ -56,7 +57,7 @@ details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min
 <details><summary>Sembrar mi melodía</summary><p style="font-size:14px">Ocho pulsos. Nacen cuatro criaturas dentro del círculo, con borde blanco, y se acomodan a la escala.</p><div class="g4" id="sem" style="margin-top:8px"></div><div class="fila" style="margin-top:8px"><button id="sembrar">Sembrar</button></div><p id="tuya" style="font-size:14px"></p></details>
 <div class="fila"><button id="gmundo">Guardar mundo</button><button id="vmundo">Volver al guardado</button></div>
 </div></div></section>
-<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="bmidi" hidden>MIDI</button><button id="borra" hidden>Borrar cosecha</button></div>
+<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="aestudio">Abrir en el estudio</button><button id="bmidi" hidden>MIDI</button><button id="wav" hidden>WAV</button><button id="borra" hidden>Borrar cosecha</button></div>
 <div id="rollo"><canvas id="notas"></canvas><div id="cabezal"></div></div><div class="fila" id="cosechas" style="margin-top:8px"></div></section>
 <style>
 #acaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#acaja{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}}
@@ -106,6 +107,16 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 <div id="confirma" hidden style="margin-top:10px"><p id="ctxt"></p><div class="fila" style="margin-top:8px"><button id="csi">Ejecutarlo</button><button id="cno">Cancelar</button></div></div></section>
 </div></div>
 </main>
+<div id="estudio" hidden>
+<div id="eonda"><canvas id="visor" aria-label="Visor de onda. Tócalo para ver el espectro"></canvas><button id="pnom" title="Abrir el panel del proyecto"></button><span id="ppos"></span></div>
+<div class="tira" id="etira"></div>
+<div class="tira" id="eherr"></div>
+<div id="erollo"><canvas id="rA"></canvas><canvas id="rB"></canvas><canvas id="rC" aria-label="Piano roll"></canvas><div id="rcab" hidden></div><div class="tira" id="ebarra" hidden></div></div>
+<canvas id="rF" hidden aria-label="Fuerza de cada nota"></canvas>
+<nav id="enav"></nav>
+<div class="hoja" id="hpistas"></div><div class="hoja" id="hsonido"></div><div class="hoja" id="hproy"></div>
+<div id="edice" role="status"></div><input type="file" id="earchivo" accept=".json,application/json" hidden>
+</div>
 <!--NUCLEO-->
 <script src="src/core/dsp.js"></script>
 <script src="src/core/flavors.js"></script>
@@ -122,4 +133,8 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 <script src="src/ui/eco-ui.js"></script>
 <script src="src/ui/acordes-ui.js"></script>
 <script src="src/ui/guitarra-ui.js"></script>
+<script src="src/estudio/proyecto.js"></script>
+<script src="src/estudio/visores.js"></script>
+<script src="src/estudio/rollo.js"></script>
+<script src="src/estudio/estudio.js"></script>
 </body></html>

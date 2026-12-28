@@ -1,0 +1,42 @@
+/* ═══ Pieles ═══  Cristal (vistosa) y Clásica (sobria y ligera). Todo usa estas variables; --s es el color del sabor. */
+:root{--s:#5fe3f2;--a:var(--s);--r:18px;--sol:#0f1630}
+:root[data-piel=clasica]{--bg:#0d0e12;--t:#e7e9ef;--m:#a0a7b8;--a:#8fa8ff;--v:#14161c;--l:#272b36;--h:#1a1d25;--r:9px;--sol:#14161c}
+:root[data-piel=clasica] body{background:#0d0e12}
+:root[data-piel=clasica] :is(button,select,input[type=text],input[type=number]){border-radius:8px}
+:root[data-piel=clasica] :is(#onda,#mundo,#panal,#rollo){border-radius:9px;background:#0a0b10}
+:root[data-piel=clasica] header{background:#101217}
+section{border-radius:var(--r)!important}
+input[type=number]{font:inherit;color:inherit;background:var(--h);border:1px solid var(--l);border-radius:12px;min-height:44px;padding:8px 10px}
+/* ═══ Cabecera ═══ */
+#vistas{display:flex;background:var(--h);border:1px solid var(--l);border-radius:12px;padding:3px;margin-right:auto}
+#vistas button{border:0;background:none;min-height:38px;padding:4px 14px;border-radius:9px;color:var(--m);font-weight:600}#vistas button.on{background:color-mix(in srgb,var(--a) 28%,transparent);color:var(--t)}
+#piel{padding:8px 11px;line-height:0}h1{flex:none!important}
+@media(max-width:640px){h1{display:none}#vistas button{padding:4px 12px}}
+@media(max-width:350px){#vistas button{padding:4px 8px}}
+/* ═══ Estudio: una sola pantalla ═══ */
+body.est{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}body.est main{display:none}body.est header>div{max-width:none}
+#estudio{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#eonda{position:relative;height:64px;flex:none;border-bottom:1px solid var(--l);background:rgba(4,6,14,.45)}#visor{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#eonda button{position:absolute;left:6px;top:-7px;min-height:44px;border:0;background:none;font-weight:650;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px #000}
+#ppos{position:absolute;right:14px;top:6px;font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 1px 6px #000}
+.tira{display:flex;gap:6px;padding:5px 8px;overflow-x:auto;flex:none;scrollbar-width:none;align-items:center;border-bottom:1px solid var(--l);background:var(--v)}.tira::-webkit-scrollbar{display:none}.tira>*{flex:none}
+.tira button{padding:6px 11px;min-width:44px}.tira select{padding:6px 4px 6px 9px;width:78px}#eherr{gap:5px}#eherr button{padding:6px 10px}.tira svg,#piel svg,#enav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.tira .raya{width:1px;height:26px;background:var(--l);margin:0 2px}
+.chip{display:flex;align-items:center;gap:8px;font-size:15px}.chip i,.pista i{width:10px;height:10px;border-radius:5px;background:var(--c);flex:none}.chip.callada{opacity:.5}
+#erollo{position:relative;flex:1;min-height:0;overflow:hidden;background:rgba(4,6,14,.35)}#erollo canvas{position:absolute;inset:0;width:100%;height:100%}#erollo #rB{pointer-events:none;inset:auto 0 0 0;height:64%}#rC{touch-action:none}
+#rcab{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#ff7ab8;pointer-events:none;box-shadow:0 0 8px rgba(255,122,184,.6)}:root[data-piel=clasica] #rcab{box-shadow:none}
+#rF{height:72px;width:100%;display:block;touch-action:none;flex:none;border-top:1px solid var(--l)}
+#ebarra{position:absolute;left:8px;right:8px;bottom:8px;border:1px solid var(--l);border-radius:14px;background:var(--sol);box-shadow:0 8px 28px rgba(0,0,0,.5);z-index:2}#ebarra b{padding:0 6px;font-size:14px;color:var(--m);font-weight:600}
+#edice{position:absolute;left:50%;top:4px;transform:translateX(-50%);max-width:min(92%,520px);width:max-content;background:var(--sol);border:1px solid var(--l);border-radius:12px;padding:8px 14px;font-size:15px;z-index:3;pointer-events:none;opacity:0;transition:opacity .2s}#edice.ve{opacity:1}
+#enav{display:grid;grid-template-columns:repeat(4,1fr);flex:none;border-top:1px solid var(--l);background:var(--v);padding-bottom:env(safe-area-inset-bottom)}#enav button{border:0;border-radius:0!important;background:none;min-height:52px;padding:5px 2px;font-size:13px;color:var(--m);display:grid;justify-items:center;gap:2px}#enav button.on{color:var(--a)}
+.hoja{display:none;overflow-y:auto;background:var(--sol);padding:12px 14px 18px;overscroll-behavior:contain}
+.hoja h2{margin-bottom:6px}.hoja h3{font-size:15px;margin:18px 0 6px;color:var(--m);font-weight:600}.hoja .c2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 18px;align-items:end}
+.hoja .pista{grid-template-columns:minmax(0,8.4em) 44px 44px minmax(0,1fr)}.hoja .pista .n{display:flex;gap:8px;align-items:center}.hoja .pista .n span{overflow:hidden;text-overflow:ellipsis}
+.hoja .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}.hoja .rejilla button{padding:8px 6px;font-size:15px}
+.lib{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px}.lib button:first-child{text-align:left}.lib small{display:block;color:var(--m);font-size:13px}
+.peligro{color:#ff9b9b}
+@media(max-width:999px){#estudio[data-hoja=pistas] #hpistas,#estudio[data-hoja=sonido] #hsonido,#estudio[data-hoja=proyecto] #hproy{display:block;position:absolute;left:0;right:0;bottom:calc(61px + env(safe-area-inset-bottom));max-height:min(62%,520px);border-radius:18px 18px 0 0;border:1px solid var(--l);z-index:4;box-shadow:0 -10px 40px rgba(0,0,0,.5)}}
+@media(max-width:999px) and (min-width:641px){#estudio[data-hoja] .hoja{left:auto;width:460px;right:10px}}
+@media(max-height:560px) and (max-width:999px){#etira{display:none}#eonda{height:52px}#estudio[data-hoja] .hoja{max-height:80%!important}}
+@media(min-width:1000px){#estudio{display:grid;grid-template:"o o o" 64px "p h s" auto "p r s" minmax(0,1fr) "p f s" auto / 316px minmax(0,1fr) 304px}#hpistas .pista{grid-template-columns:minmax(0,1fr) 44px 44px 72px}#eonda{grid-area:o;height:auto}#eherr{grid-area:h}#erollo{grid-area:r}#rF{grid-area:f}#hpistas{grid-area:p;border-right:1px solid var(--l)}#hsonido{grid-area:s;border-left:1px solid var(--l)}#hpistas,#hsonido{display:block;background:var(--v)}#etira,#enav{display:none}
+#estudio[data-hoja=proyecto] #hproy{display:block;position:absolute;left:10px;top:62px;width:440px;max-height:calc(100% - 80px);border:1px solid var(--l);border-radius:var(--r);z-index:4;box-shadow:0 14px 50px rgba(0,0,0,.6)}}

@@ -4,7 +4,7 @@
 
 Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda generación de [demo-kit](https://github.com/mialmoga/demo-kit), que se conserva intacto como referencia.
 
-**Estado:** cabina de prueba. Motor, seis sabores, nueve instrumentos, progresiones, guitarrita acompañante, ecosistema de melodías y una página para tocarlos. Todavía no hay piano roll ni proyectos guardados.
+**Estado:** dos espacios. La **Cabina**, para descubrir ideas (sabores, progresiones, guitarrita, ecosistema), y el **Estudio**, para convertirlas en rola: piano roll, mezcla y proyectos guardados. Todavía no hay secciones, efectos por pista ni automatización.
 
 ## Abrirlo
 
@@ -29,6 +29,11 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/ui/eco-ui.js` | El mapa, la partitura y las cosechas |
 | `src/ui/acordes-ui.js` | El mapa de acordes en pantalla |
 | `src/ui/guitarra-ui.js` | Estilos y patrón escrito de la guitarrita |
+| `src/estudio/proyecto.js` | El proyecto: formato, deshacer, guardado y biblioteca |
+| `src/estudio/rollo.js` | El piano roll: dibujo y gestos |
+| `src/estudio/visores.js` | La Onda y la silueta detrás de las notas, traídas de Demo Kit 1 |
+| `src/estudio/estudio.js` | Pistas, sonido, proyecto, pieles y teclado |
+| `src/estudio/estudio.css` | Las dos pieles y el acomodo en teléfono y PC |
 | `referencia/dk1.js` | Kit Ultimate, solo para el botón «DK 1» |
 
 Tres ideas sostienen el diseño:
@@ -37,6 +42,24 @@ Tres ideas sostienen el diseño:
    La memoria sigue a la música: lo que ya no está en la partitura espera unos 30 segundos y se suelta (`limpia()` en `player.js`).
 2. **La mezcla es en vivo.** Volumen, paneo, silencio, sala y bombeo son nodos de Web Audio. El WAV sale del mismo mezclador.
 3. **El sabor vive en las herramientas.** Los instrumentos no saben cuál está puesto, así que los plugins también cambian.
+
+## Estudio
+
+Se entra con el botón de arriba, o con «Abrir en el estudio» para llevarse el arreglo o una cosecha como pistas editables.
+
+| Gesto | Qué hace |
+|---|---|
+| Tocar vacío con el lápiz | Pone una nota; si arrastras hacia un lado, la alarga |
+| Tocar una nota | La elige. Ya elegida, se arrastra para moverla o desde su orilla derecha para alargarla |
+| Dos dedos | Mueven y acercan, con cualquier herramienta |
+| Tocar los números de compás | Pone el cursor; arrastrar ahí marca un bucle |
+| Tocar la Onda | Cambia entre onda y espectro |
+
+En PC: `espacio` toca, `1`–`4` cambian de herramienta, `Ctrl`+`Z`/`Y`/`A`/`C`/`X`/`V`/`D`, `Supr` y flechas; la rueda desplaza, con `Shift` va de lado y con `Ctrl` acerca.
+
+- El proyecto se guarda solo en el navegador (IndexedDB). «Descargar» da un `.dk2.json` para respaldarlo o moverlo a otro equipo.
+- Un proyecto que trae plugins pregunta antes de ejecutarlos.
+- Hay dos pieles: **Cristal** y **Clásica**, sin resplandor. Si el equipo no alcanza a dibujar mientras suena, los visores bajan su ritmo solos.
 
 ## Sabores
 

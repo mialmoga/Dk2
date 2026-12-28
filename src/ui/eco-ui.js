@@ -62,7 +62,7 @@ function pintaMundo(ms) {
 }
 const PAP = $('papeles'), vm = CAB.ve(mu), vr = CAB.ve(cn); let nc = 0, tt = 0, antes = 0, acum = 0;
 function textos() { const C = {}, V = {}; let tu = 0, tm = 0; for (const o of E.orgs) { C[o.papel] = (C[o.papel] || 0) + 1; if (o.suena) V[o.papel] = 1; if (o.papel === 'melodia') { tm++; tu += o.tuya; } } PAP.replaceChildren(...Object.entries(PAPELES).map(([k, Q]) => nuevo('span', { clase: V[k] ? 's' : '', style: '--c:' + Q.color }, nuevo('i'), Q.nombre + ' ' + (C[k] || 0)))); $('ecoinfo').textContent = 'Mundo ' + E.sem + ', generación ' + E.gen + '. Suenan las de color vivo.'; $('tuya').textContent = tu > 0 ? 'Tu melodía vive en ' + Math.round(100 * tu / tm) + ' % de las melodías.' : ''; ficha(); }
-function cuadro(ms) { requestAnimationFrame(cuadro); if (vr.si) { const c = R.toca ? R.pulso() / (P.compases * 4) : 0; $('cabezal').style.transform = 'translateX(' + (c * anchoR) + 'px)'; } if (P.modo !== 'eco' || !E) { antes = ms; return; }
+function cuadro(ms) { requestAnimationFrame(cuadro); if (vr.si) { const c = R.toca ? R.pulso() / (P.compases * 4) : 0; $('cabezal').style.transform = 'translateX(' + (c * anchoR) + 'px)'; } if (P.modo !== 'eco' || !E || CAB.vista !== 'cabina') { antes = ms; return; }
   const dt = Math.min(.1, (ms - antes) / 1000); antes = ms; if (viva && !toque) { acum += dt * porSeg(); let k = 0; while (acum >= 1 && k++ < 3) { E.generacion(); acum--; } if (acum > 3) acum = 0; if (k) refresca(true); }
   if (vm.si && (nc++ & 1 || toque)) pintaMundo(ms); if (vm.si && ms - tt > 300) { textos(); tt = ms; } }
 const rr = new ResizeObserver(pintaRollo); rr.observe(cn);
