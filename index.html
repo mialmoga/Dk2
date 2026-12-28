@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Kit 2</title>
+<meta name="claude:search" content="Demo Kit 2: laboratorio de sonido en el navegador. Ocho instrumentos sintetizados tocan un arreglo de 16 compases hecho a partir de una progresión de acordes escrita, o melodías que evolucionan como criaturas en un mapa; un mapa hexagonal de notas permite trazar acordes y criar progresiones; se cambia el sabor del motor de síntesis en vivo, se mezclan las pistas, se mueven los controles y se toca con un teclado en pantalla. Piel de cristal oscura con osciloscopio. También: sintetizador, groovebox, estudio musical.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--bg:#070913;--t:#e9ecf8;--m:#b3bedb;--a:#5fe3f2;--v:rgba(15,23,42,.72);--l:rgba(255,255,255,.12);--h:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1000px 640px at 8% -6%,color-mix(in srgb,var(--a) 24%,transparent),transparent 62%),radial-gradient(900px 620px at 100% 60%,rgba(120,80,240,.2),transparent 62%),var(--bg);background-attachment:fixed;color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1180px;margin:auto;padding:0 16px 40px}
+h2{font-size:18px;margin:0;font-weight:650}p{margin:0;color:var(--m)}
+section{background:var(--v);border:1px solid var(--l);border-radius:18px;padding:14px;margin-top:14px}
+button,select,input[type=text]{font:inherit;color:inherit;background:var(--h);border:1px solid var(--l);border-radius:12px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}select option{background:#12182b}input[type=text]{width:100%}
+button.on{background:color-mix(in srgb,var(--a) 26%,transparent);border-color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--a);background:none}
+.fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.crece{flex:1 1 200px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(7,9,19,.86);border-bottom:1px solid var(--l)}
+header>div{max-width:1180px;margin:auto;padding:8px 16px;display:flex;gap:12px;align-items:center}
+header img{width:auto;height:30px}h1{font-size:19px;margin:0;flex:1;white-space:nowrap}@media(max-width:420px){header>div{gap:9px}#wav{padding:8px 11px}}
+#play{font-weight:700;background:var(--a);color:#07101a;border:0}#play[disabled]{opacity:.65}
+#onda{display:block;width:100%;height:clamp(150px,30vh,260px);border-radius:18px;border:1px solid var(--l);background:rgba(4,6,14,.7);margin-top:14px}
+#estado{min-height:24px;margin-top:6px;font-size:14px}
+#sabores{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;margin-top:10px}
+#sabores button{display:grid;gap:6px;padding:8px;text-align:left;font-weight:600;font-size:15px}#sabores i{display:block;height:7px;border-radius:4px;background:var(--c)}
+#sabores button.on{background:color-mix(in srgb,var(--c) 24%,transparent);border-color:var(--c)}
+</style>
+<header><div><img src="assets/logo.svg" alt=""><h1>Demo Kit 2</h1><button id="wav" hidden>WAV</button><button id="play">Tocar</button></div></header>
+<main>
+<canvas id="onda" aria-hidden="true"></canvas>
+<p id="estado" role="status">Dale a Tocar y cambia de sabor mientras suena.</p>
+<section><h2>Sabor</h2><p id="desc"></p><div id="sabores"></div></section>
+<style>
+#modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#modos button{font-weight:650}
+#ecocaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#ecocaja{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}}
+#mundo{display:block;width:100%;aspect-ratio:1;touch-action:none;border-radius:16px;background:rgba(4,6,14,.72);border:1px solid var(--l)}
+#papeles{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--m)}#papeles i{display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--c);margin-right:6px}#papeles span{min-width:6.4em}#papeles .s{color:var(--t);text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+#ficha{border:1px solid var(--l);border-radius:14px;padding:10px 12px}#ficha b{display:block}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.g4 select{width:100%;padding:8px 6px}
+details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min-height:36px;font-weight:600}
+#rollo{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:rgba(4,6,14,.72);border:1px solid var(--l)}#rollo canvas{display:block;width:100%;height:132px}#cabezal{position:absolute;top:0;bottom:0;width:2px;background:var(--t);left:0}
+</style>
+<div id="modos" role="group" aria-label="Quién compone"><button id="marr">Arreglo</button><button id="meco">Ecosistema</button></div>
+<section id="eco" hidden><h2>Ecosistema</h2><p id="ecoinfo"></p>
+<div id="ecocaja"><canvas id="mundo" aria-label="Mapa del ecosistema: mueve el círculo para escuchar otra zona, toca una criatura para elegirla"></canvas>
+<div style="display:grid;gap:12px">
+<div id="papeles"></div>
+<div class="fila"><button id="vida">Pausar vida</button><button id="mcaos">Nuevo caos</button><button id="muro" aria-pressed="false">Trazar barrera</button><button id="sinmuros">Quitar barreras</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px"><label class="c">Ritmo de la vida<output id="ovel"></output><input type="range" id="vel" min="0" max="100" step="1"></label><label class="c">Tamaño del oído<output id="ooid"></output><input type="range" id="oidor" min=".1" max=".4" step=".01"></label></div>
+<div id="ficha"><b id="fnom" aria-live="off">Toca una criatura</b><p id="fnot" style="font-size:14px">Puedes alimentarla, protegerla o quitarla.</p><div class="fila" id="fbot" style="margin-top:8px" hidden><button id="come">Alimentar</button><button id="prot">Proteger</button><button id="fuera">Quitar</button></div></div>
+<details><summary>Sembrar mi melodía</summary><p style="font-size:14px">Ocho pulsos. Nacen cuatro criaturas dentro del círculo, con borde blanco, y se acomodan a la escala.</p><div class="g4" id="sem" style="margin-top:8px"></div><div class="fila" style="margin-top:8px"><button id="sembrar">Sembrar</button></div><p id="tuya" style="font-size:14px"></p></details>
+<div class="fila"><button id="gmundo">Guardar mundo</button><button id="vmundo">Volver al guardado</button></div>
+</div></div></section>
+<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="bmidi" hidden>MIDI</button><button id="borra" hidden>Borrar cosecha</button></div>
+<div id="rollo"><canvas id="notas"></canvas><div id="cabezal"></div></div><div class="fila" id="cosechas" style="margin-top:8px"></div></section>
+<style>
+#acaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#acaja{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}}
+#panal{display:block;width:100%;touch-action:manipulation;border-radius:16px;background:rgba(4,6,14,.72);border:1px solid var(--l)}
+#crias{display:grid;gap:6px}#crias div{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px}#crias button{padding:8px 10px}#crias .p{text-align:left;font-weight:600;border-left:5px solid var(--c);overflow-wrap:anywhere}
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.d3 select{width:100%;padding:8px 8px}
+</style>
+<section id="mapa"><h2>Mapa de acordes</h2><p id="ainfo">Donde se tocan tres hexágonos hay un acorde. Tócalo para oírlo.</p>
+<div id="acaja"><div style="display:grid;gap:10px"><canvas id="panal" aria-label="Mapa hexagonal de notas: toca donde se juntan tres hexágonos para oír el acorde"></canvas>
+<div class="fila"><button id="escribir" aria-pressed="false">Escribir</button><button id="quita1">Quitar último</button><button id="vacia">Vaciar</button></div></div>
+<div style="display:grid;gap:10px">
+<div class="d3"><select id="atono" aria-label="Tono"></select><select id="aesc" aria-label="Escala"></select><select id="arica" aria-label="Riqueza de los acordes"><option value="0">Tríadas</option><option value="1">Séptimas</option><option value="2">Novenas</option></select></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px"><label class="c">Aventura<output id="oav"></output><input type="range" id="aav" min="0" max="1" step=".01"></label><label class="c">Acordes<output id="ola"></output><input type="range" id="alar" min="4" max="8" step="4"></label></div>
+<div class="fila"><button id="evo">Dejar evolucionar</button><button id="acaos">Nueva camada</button></div>
+<div id="crias"></div><p id="agus" style="font-size:14px"></p></div></div></section>
+<style>
+#rejilla{display:grid;gap:0 14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#rejilla{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;color:var(--m)}label.c input{grid-column:1/-1}label.c output{color:var(--t);font-variant-numeric:tabular-nums}
+.pista{display:grid;grid-template-columns:minmax(0,7.6em) 44px 44px minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}.pista button{padding:6px}.pista .n{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 18px;margin-top:10px}
+</style>
+<div id="rejilla"><div>
+<section><h2>Acordes</h2>
+<div class="fila" style="margin-top:8px"><input type="text" id="prog" class="crece" aria-label="Progresión de acordes" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400"><button id="otra">Otra versión</button></div>
+<div class="fila" id="progs" style="margin-top:8px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:10px"><label class="c">Tempo<output id="obpm"></output><input type="range" id="bpm" min="70" max="160" step="1"></label><label class="c">Bombeo del bombo<output id="obom"></output><input type="range" id="bom" min="0" max="1" step=".01"></label></div>
+</section>
+<section><h2>Pistas</h2><div id="pistas"></div></section>
+</div><div>
+<style>
+#teclas{position:relative;height:150px;margin-top:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+#teclas div{position:absolute;top:0;border-radius:0 0 8px 8px;border:1px solid #0a0d18}#teclas .b{height:100%;background:#dfe5f5;color:#59627e;font-size:13px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}#teclas .n{height:60%;background:#151a2c;z-index:1}#teclas .p{background:var(--a)}
+#teclas.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#teclas.pads div{position:static;border-radius:12px;background:var(--h);border:1px solid var(--l);display:grid;place-items:center;font-size:14px}#teclas.pads div.p{background:var(--a);color:#07101a}
+</style>
+<section><div class="fila"><h2 id="inom" class="crece"></h2><button id="basal">Restablecer</button></div>
+<div id="controles"></div>
+<div class="fila" style="margin-top:10px"><label for="propio" style="color:var(--m);font-size:14px">Sabor de esta pista</label><select id="propio" class="crece"></select></div>
+<div class="fila" style="margin-top:12px" id="octs"><button id="obaja" aria-label="Bajar una octava">− Octava</button><button id="osube" aria-label="Subir una octava">+ Octava</button></div>
+<div id="teclas"></div></section>
+<section><h2>Plugins</h2><p style="font-size:15px">Un plugin hecho con el motor cambia de sonido con el sabor. Al cargarlo toca la melodía.</p>
+<div class="fila" style="margin-top:10px"><button id="ejemplo">Probar «Vidrio soplado»</button><button id="carga">Cargar plugin .js</button><input type="file" id="archivo" accept=".js,text/javascript" hidden></div>
+<div id="confirma" hidden style="margin-top:10px"><p id="ctxt"></p><div class="fila" style="margin-top:8px"><button id="csi">Ejecutarlo</button><button id="cno">Cancelar</button></div></div></section>
+</div></div>
+</main>
+<!--NUCLEO-->
+<script src="src/core/dsp.js"></script>
+<script src="src/core/flavors.js"></script>
+<script src="src/core/engine.js"></script>
+<script src="src/instrumentos/esenciales.js"></script>
+<script src="referencia/dk1.js"></script>
+<!--/NUCLEO-->
+<script src="src/core/music.js"></script>
+<script src="src/core/eco.js"></script>
+<script src="src/core/acordes.js"></script>
+<script src="src/ui/player.js"></script>
+<script src="src/ui/app.js"></script>
+<script src="src/ui/eco-ui.js"></script>
+<script src="src/ui/acordes-ui.js"></script>
+</body></html>

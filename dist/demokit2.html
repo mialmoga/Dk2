@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Kit 2</title>
+<meta name="claude:search" content="Demo Kit 2: laboratorio de sonido en el navegador. Ocho instrumentos sintetizados tocan un arreglo de 16 compases hecho a partir de una progresión de acordes escrita, o melodías que evolucionan como criaturas en un mapa; un mapa hexagonal de notas permite trazar acordes y criar progresiones; se cambia el sabor del motor de síntesis en vivo, se mezclan las pistas, se mueven los controles y se toca con un teclado en pantalla. Piel de cristal oscura con osciloscopio. También: sintetizador, groovebox, estudio musical.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM3IDExMyA5NDMgNzMwIj48ZyBpZD0iQ2FwYV8xIj48cGF0aCBkPSJNNzM3Ljk5MiA1OTAuMzhDNzM3Ljk5MiA1OTAuMzggOTc5Ljc2NCA4NDMuMjIzIDk3OS43NjQgODQzLjIyM0M5NzkuNzY0IDg0My4yMjMgNzkzLjgyOCA4NDIuMjE4IDc5My44MjggODQyLjIxOEM3OTMuODI4IDg0Mi4yMTggNjM1Ljk0NSA2ODYuMTk5IDYzNS45NDUgNjg2LjE5OUM2MzUuOTQ1IDY4Ni4xOTkgNTg5LjU1IDczNS45NjMgNTg5LjU1IDczNS45NjNDNTg5LjU1IDczNS45NjMgNTg5LjU1IDg0MC45MDIgNTg5LjU1IDg0MC45MDJDNTg5LjU1IDg0MC45MDIgNDYyLjU0OCA4NDAuOTAyIDQ2Mi41NDggODQwLjkwMkM0NjIuNTQ4IDg0MC45MDIgNDYyLjU0OCAyMjUuMDYzIDQ2Mi41NDggMjI1LjA2M0M0NjIuNTQ4IDIyNS4wNjMgNTg5LjU1IDExMy45ODkgNTg5LjU1IDExMy45ODlDNTg5LjU1IDExMy45ODkgNTg5LjU1IDU3Ni4zMzUgNTg5LjU1IDU3Ni4zMzVDNTg5LjU1IDU3Ni4zMzUgNzczIDM4NS44MTUgNzczIDM4NS44MTVDNzczIDM4NS44MTUgOTUyLjI3MSAzODkuMTgyIDk1Mi4yNzEgMzg5LjE4MkM5NTIuMjcxIDM4OS4xODIgNzM3Ljk5MiA1OTAuMzggNzM3Ljk5MiA1OTAuMzhaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNmN2Q4NGEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDMxLjY4NyAzMjEuMzA1QzQzMS42ODcgMzIxLjMwNSA0MzEuMTkzIDc2Ny41MTQgNDMxLjE5MyA3NjcuNTE0QzM4OS44NTIgODEyLjY5IDMyOS45NTggODQxLjA5MSAyNjMuMzIzIDg0MS4wOTFDMTM4LjU3OSA4NDEuMDkxIDM3LjQ2MSA3NDEuNTU4IDM3LjQ2MSA2MTguNzY5QzM3LjQ2MSA1MjAuNjc1IDExMi40MjMgMzY5Ljc1NyAzMzYuNTM3IDM4OC43NDRDMzY0LjI3NCAzOTEuMDk0IDQzMS42ODcgMzIxLjMwNSA0MzEuNjg3IDMyMS4zMDVaTTI2NC4wNTEgNTA4LjgzM0MzMjcuNDYxIDUwOC44MzMgMzc4Ljg2MiA1NTkuNDg5IDM3OC44NjIgNjIxLjk4QzM3OC44NjIgNjg0LjQ3MiAzMjcuNDYxIDczNS4xMjggMjY0LjA1MSA3MzUuMTI4QzIwMC42NDEgNzM1LjEyOCAxNDkuMjQgNjg0LjQ3MiAxNDkuMjQgNjIxLjk4QzE0OS4yNCA1NTkuNDg5IDIwMC42NDEgNTA4LjgzMyAyNjQuMDUxIDUwOC44MzNaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNmN2Q4NGEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
+<style>
+:root{--bg:#070913;--t:#e9ecf8;--m:#b3bedb;--a:#5fe3f2;--v:rgba(15,23,42,.72);--l:rgba(255,255,255,.12);--h:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1000px 640px at 8% -6%,color-mix(in srgb,var(--a) 24%,transparent),transparent 62%),radial-gradient(900px 620px at 100% 60%,rgba(120,80,240,.2),transparent 62%),var(--bg);background-attachment:fixed;color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1180px;margin:auto;padding:0 16px 40px}
+h2{font-size:18px;margin:0;font-weight:650}p{margin:0;color:var(--m)}
+section{background:var(--v);border:1px solid var(--l);border-radius:18px;padding:14px;margin-top:14px}
+button,select,input[type=text]{font:inherit;color:inherit;background:var(--h);border:1px solid var(--l);border-radius:12px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}select option{background:#12182b}input[type=text]{width:100%}
+button.on{background:color-mix(in srgb,var(--a) 26%,transparent);border-color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--a);background:none}
+.fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.crece{flex:1 1 200px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(7,9,19,.86);border-bottom:1px solid var(--l)}
+header>div{max-width:1180px;margin:auto;padding:8px 16px;display:flex;gap:12px;align-items:center}
+header img{width:auto;height:30px}h1{font-size:19px;margin:0;flex:1;white-space:nowrap}@media(max-width:420px){header>div{gap:9px}#wav{padding:8px 11px}}
+#play{font-weight:700;background:var(--a);color:#07101a;border:0}#play[disabled]{opacity:.65}
+#onda{display:block;width:100%;height:clamp(150px,30vh,260px);border-radius:18px;border:1px solid var(--l);background:rgba(4,6,14,.7);margin-top:14px}
+#estado{min-height:24px;margin-top:6px;font-size:14px}
+#sabores{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;margin-top:10px}
+#sabores button{display:grid;gap:6px;padding:8px;text-align:left;font-weight:600;font-size:15px}#sabores i{display:block;height:7px;border-radius:4px;background:var(--c)}
+#sabores button.on{background:color-mix(in srgb,var(--c) 24%,transparent);border-color:var(--c)}
+</style>
+<header><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM3IDExMyA5NDMgNzMwIj48ZyBpZD0iQ2FwYV8xIj48cGF0aCBkPSJNNzM3Ljk5MiA1OTAuMzhDNzM3Ljk5MiA1OTAuMzggOTc5Ljc2NCA4NDMuMjIzIDk3OS43NjQgODQzLjIyM0M5NzkuNzY0IDg0My4yMjMgNzkzLjgyOCA4NDIuMjE4IDc5My44MjggODQyLjIxOEM3OTMuODI4IDg0Mi4yMTggNjM1Ljk0NSA2ODYuMTk5IDYzNS45NDUgNjg2LjE5OUM2MzUuOTQ1IDY4Ni4xOTkgNTg5LjU1IDczNS45NjMgNTg5LjU1IDczNS45NjNDNTg5LjU1IDczNS45NjMgNTg5LjU1IDg0MC45MDIgNTg5LjU1IDg0MC45MDJDNTg5LjU1IDg0MC45MDIgNDYyLjU0OCA4NDAuOTAyIDQ2Mi41NDggODQwLjkwMkM0NjIuNTQ4IDg0MC45MDIgNDYyLjU0OCAyMjUuMDYzIDQ2Mi41NDggMjI1LjA2M0M0NjIuNTQ4IDIyNS4wNjMgNTg5LjU1IDExMy45ODkgNTg5LjU1IDExMy45ODlDNTg5LjU1IDExMy45ODkgNTg5LjU1IDU3Ni4zMzUgNTg5LjU1IDU3Ni4zMzVDNTg5LjU1IDU3Ni4zMzUgNzczIDM4NS44MTUgNzczIDM4NS44MTVDNzczIDM4NS44MTUgOTUyLjI3MSAzODkuMTgyIDk1Mi4yNzEgMzg5LjE4MkM5NTIuMjcxIDM4OS4xODIgNzM3Ljk5MiA1OTAuMzggNzM3Ljk5MiA1OTAuMzhaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNmN2Q4NGEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDMxLjY4NyAzMjEuMzA1QzQzMS42ODcgMzIxLjMwNSA0MzEuMTkzIDc2Ny41MTQgNDMxLjE5MyA3NjcuNTE0QzM4OS44NTIgODEyLjY5IDMyOS45NTggODQxLjA5MSAyNjMuMzIzIDg0MS4wOTFDMTM4LjU3OSA4NDEuMDkxIDM3LjQ2MSA3NDEuNTU4IDM3LjQ2MSA2MTguNzY5QzM3LjQ2MSA1MjAuNjc1IDExMi40MjMgMzY5Ljc1NyAzMzYuNTM3IDM4OC43NDRDMzY0LjI3NCAzOTEuMDk0IDQzMS42ODcgMzIxLjMwNSA0MzEuNjg3IDMyMS4zMDVaTTI2NC4wNTEgNTA4LjgzM0MzMjcuNDYxIDUwOC44MzMgMzc4Ljg2MiA1NTkuNDg5IDM3OC44NjIgNjIxLjk4QzM3OC44NjIgNjg0LjQ3MiAzMjcuNDYxIDczNS4xMjggMjY0LjA1MSA3MzUuMTI4QzIwMC42NDEgNzM1LjEyOCAxNDkuMjQgNjg0LjQ3MiAxNDkuMjQgNjIxLjk4QzE0OS4yNCA1NTkuNDg5IDIwMC42NDEgNTA4LjgzMyAyNjQuMDUxIDUwOC44MzNaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNmN2Q4NGEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+Cg==" alt=""><h1>Demo Kit 2</h1><button id="wav" hidden>WAV</button><button id="play">Tocar</button></div></header>
+<main>
+<canvas id="onda" aria-hidden="true"></canvas>
+<p id="estado" role="status">Dale a Tocar y cambia de sabor mientras suena.</p>
+<section><h2>Sabor</h2><p id="desc"></p><div id="sabores"></div></section>
+<style>
+#modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#modos button{font-weight:650}
+#ecocaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#ecocaja{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}}
+#mundo{display:block;width:100%;aspect-ratio:1;touch-action:none;border-radius:16px;background:rgba(4,6,14,.72);border:1px solid var(--l)}
+#papeles{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--m)}#papeles i{display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--c);margin-right:6px}#papeles span{min-width:6.4em}#papeles .s{color:var(--t);text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+#ficha{border:1px solid var(--l);border-radius:14px;padding:10px 12px}#ficha b{display:block}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.g4 select{width:100%;padding:8px 6px}
+details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min-height:36px;font-weight:600}
+#rollo{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:rgba(4,6,14,.72);border:1px solid var(--l)}#rollo canvas{display:block;width:100%;height:132px}#cabezal{position:absolute;top:0;bottom:0;width:2px;background:var(--t);left:0}
+</style>
+<div id="modos" role="group" aria-label="Quién compone"><button id="marr">Arreglo</button><button id="meco">Ecosistema</button></div>
+<section id="eco" hidden><h2>Ecosistema</h2><p id="ecoinfo"></p>
+<div id="ecocaja"><canvas id="mundo" aria-label="Mapa del ecosistema: mueve el círculo para escuchar otra zona, toca una criatura para elegirla"></canvas>
+<div style="display:grid;gap:12px">
+<div id="papeles"></div>
+<div class="fila"><button id="vida">Pausar vida</button><button id="mcaos">Nuevo caos</button><button id="muro" aria-pressed="false">Trazar barrera</button><button id="sinmuros">Quitar barreras</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px"><label class="c">Ritmo de la vida<output id="ovel"></output><input type="range" id="vel" min="0" max="100" step="1"></label><label class="c">Tamaño del oído<output id="ooid"></output><input type="range" id="oidor" min=".1" max=".4" step=".01"></label></div>
+<div id="ficha"><b id="fnom" aria-live="off">Toca una criatura</b><p id="fnot" style="font-size:14px">Puedes alimentarla, protegerla o quitarla.</p><div class="fila" id="fbot" style="margin-top:8px" hidden><button id="come">Alimentar</button><button id="prot">Proteger</button><button id="fuera">Quitar</button></div></div>
+<details><summary>Sembrar mi melodía</summary><p style="font-size:14px">Ocho pulsos. Nacen cuatro criaturas dentro del círculo, con borde blanco, y se acomodan a la escala.</p><div class="g4" id="sem" style="margin-top:8px"></div><div class="fila" style="margin-top:8px"><button id="sembrar">Sembrar</button></div><p id="tuya" style="font-size:14px"></p></details>
+<div class="fila"><button id="gmundo">Guardar mundo</button><button id="vmundo">Volver al guardado</button></div>
+</div></div></section>
+<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="bmidi" hidden>MIDI</button><button id="borra" hidden>Borrar cosecha</button></div>
+<div id="rollo"><canvas id="notas"></canvas><div id="cabezal"></div></div><div class="fila" id="cosechas" style="margin-top:8px"></div></section>
+<style>
+#acaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#acaja{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}}
+#panal{display:block;width:100%;touch-action:manipulation;border-radius:16px;background:rgba(4,6,14,.72);border:1px solid var(--l)}
+#crias{display:grid;gap:6px}#crias div{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px}#crias button{padding:8px 10px}#crias .p{text-align:left;font-weight:600;border-left:5px solid var(--c);overflow-wrap:anywhere}
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.d3 select{width:100%;padding:8px 8px}
+</style>
+<section id="mapa"><h2>Mapa de acordes</h2><p id="ainfo">Donde se tocan tres hexágonos hay un acorde. Tócalo para oírlo.</p>
+<div id="acaja"><div style="display:grid;gap:10px"><canvas id="panal" aria-label="Mapa hexagonal de notas: toca donde se juntan tres hexágonos para oír el acorde"></canvas>
+<div class="fila"><button id="escribir" aria-pressed="false">Escribir</button><button id="quita1">Quitar último</button><button id="vacia">Vaciar</button></div></div>
+<div style="display:grid;gap:10px">
+<div class="d3"><select id="atono" aria-label="Tono"></select><select id="aesc" aria-label="Escala"></select><select id="arica" aria-label="Riqueza de los acordes"><option value="0">Tríadas</option><option value="1">Séptimas</option><option value="2">Novenas</option></select></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px"><label class="c">Aventura<output id="oav"></output><input type="range" id="aav" min="0" max="1" step=".01"></label><label class="c">Acordes<output id="ola"></output><input type="range" id="alar" min="4" max="8" step="4"></label></div>
+<div class="fila"><button id="evo">Dejar evolucionar</button><button id="acaos">Nueva camada</button></div>
+<div id="crias"></div><p id="agus" style="font-size:14px"></p></div></div></section>
+<style>
+#rejilla{display:grid;gap:0 14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#rejilla{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;color:var(--m)}label.c input{grid-column:1/-1}label.c output{color:var(--t);font-variant-numeric:tabular-nums}
+.pista{display:grid;grid-template-columns:minmax(0,7.6em) 44px 44px minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}.pista button{padding:6px}.pista .n{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 18px;margin-top:10px}
+</style>
+<div id="rejilla"><div>
+<section><h2>Acordes</h2>
+<div class="fila" style="margin-top:8px"><input type="text" id="prog" class="crece" aria-label="Progresión de acordes" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400"><button id="otra">Otra versión</button></div>
+<div class="fila" id="progs" style="margin-top:8px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:10px"><label class="c">Tempo<output id="obpm"></output><input type="range" id="bpm" min="70" max="160" step="1"></label><label class="c">Bombeo del bombo<output id="obom"></output><input type="range" id="bom" min="0" max="1" step=".01"></label></div>
+</section>
+<section><h2>Pistas</h2><div id="pistas"></div></section>
+</div><div>
+<style>
+#teclas{position:relative;height:150px;margin-top:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+#teclas div{position:absolute;top:0;border-radius:0 0 8px 8px;border:1px solid #0a0d18}#teclas .b{height:100%;background:#dfe5f5;color:#59627e;font-size:13px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}#teclas .n{height:60%;background:#151a2c;z-index:1}#teclas .p{background:var(--a)}
+#teclas.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#teclas.pads div{position:static;border-radius:12px;background:var(--h);border:1px solid var(--l);display:grid;place-items:center;font-size:14px}#teclas.pads div.p{background:var(--a);color:#07101a}
+</style>
+<section><div class="fila"><h2 id="inom" class="crece"></h2><button id="basal">Restablecer</button></div>
+<div id="controles"></div>
+<div class="fila" style="margin-top:10px"><label for="propio" style="color:var(--m);font-size:14px">Sabor de esta pista</label><select id="propio" class="crece"></select></div>
+<div class="fila" style="margin-top:12px" id="octs"><button id="obaja" aria-label="Bajar una octava">− Octava</button><button id="osube" aria-label="Subir una octava">+ Octava</button></div>
+<div id="teclas"></div></section>
+<section><h2>Plugins</h2><p style="font-size:15px">Un plugin hecho con el motor cambia de sonido con el sabor. Al cargarlo toca la melodía.</p>
+<div class="fila" style="margin-top:10px"><button id="ejemplo">Probar «Vidrio soplado»</button><button id="carga">Cargar plugin .js</button><input type="file" id="archivo" accept=".js,text/javascript" hidden></div>
+<div id="confirma" hidden style="margin-top:10px"><p id="ctxt"></p><div class="fila" style="margin-top:8px"><button id="csi">Ejecutarlo</button><button id="cno">Cancelar</button></div></div></section>
+</div></div>
+</main>
+<script id="nucleo">
+// ═══ Demo Kit 2 · dsp.js ═══  La caja de herramientas que recibe cada instrumento (dk).
+// Todo trabaja sobre la nota completa: cada herramienta crea o transforma una señal {L, R}. R es null mientras la señal es mono.
+// Un control puede ser un número o una función del tiempo en segundos: cut: t => 400 + 3000*Math.exp(-t*6)
+// El SABOR (flavors.js) vive aquí adentro: osciladores, filtros, saturación, envolventes y ruido cambian de comportamiento,
+// así que cualquier plugin hecho con estas piezas cambia de sonido sin saberlo.
+const BL = 32, TAU = Math.PI * 2, SINE = new Float32Array(4097);
+for (let i = 0; i < 4097; i++) SINE[i] = Math.sin(TAU * i / 4096);
+const sin1 = p => { p -= Math.floor(p); const x = p * 4096, i = x | 0; return SINE[i] + (SINE[i + 1] - SINE[i]) * (x - i); };
+const val = (v, t) => typeof v === 'function' ? v(t) : v;
+const lim = (x, a, b) => x < a ? a : x > b ? b : x;
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const suave = x => x < -3 ? -1 : x > 3 ? 1 : x * (27 + x * x) / (27 + 9 * x * x);        // tanh barata
+const blep = (p, h) => p < h ? (p /= h, p + p - p * p - 1) : p > 1 - h ? (p = (p - 1) / h, p * p + p + p + 1) : 0;
+function semilla(s) { let a = (s >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function crearDK(sr, seg, F, seed) {
+  const n = Math.max(BL, Math.ceil(seg * sr)), rnd = semilla(seed), nueva = est => ({ L: new Float32Array(n), R: est ? new Float32Array(n) : null });
+  const canales = s => s.R ? [s.L, s.R] : [s.L], estereo = s => { if (!s.R) s.R = s.L.slice(); return s; };
+
+  // ── oscilador ── onda: 'sierra' | 'cuadrada' | 'triangulo' | 'seno'
+  // f (Hz o función) · voces · abre (cents) · ancho 0–1 · pulso (ancho de pulso) · fase · fm (señal) + fmCant (índice en vueltas)
+  function osc(o) {
+    const O = F.osc, tipo = o.onda || 'sierra', pide = o.voces || 1, V = pide > 1 ? lim(Math.round(pide + O.mas), 1, O.max) : 1;
+    const abre = (o.abre || 0) * O.abre, ancho = V > 1 ? lim((o.ancho == null ? .8 : o.ancho) * O.ancho, 0, 1) : 0, s = nueva(ancho > 0), L = s.L, R = s.R;
+    const nivel = (tipo === 'cuadrada' ? .62 : tipo === 'sierra' ? 1 : tipo === 'seno' ? .8 : 1.05) / Math.sqrt(V), chip = O.chip;
+    for (let v = 0; v < V; v++) {
+      const pos = V > 1 ? v / (V - 1) * 2 - 1 : 0, det = pos * abre * (1 + .16 * (rnd() - .5)) + (rnd() - .5) * 2 * O.jit, th = (pos * ancho * (v & 1 ? -1 : 1) + 1) * Math.PI / 4;
+      const gl = (ancho > 0 ? Math.cos(th) * 1.4142 : 1) * nivel, gr = Math.sin(th) * 1.4142 * nivel, vel = .13 + rnd() * .35, fd = rnd(), vals = O.sub > 0 && v === 0;
+      let p = o.fase == null ? rnd() : (o.fase + (V > 1 ? v * .37 : 0)) % 1, ps = 0;
+      for (let b = 0; b < n; b += BL) {
+        const t = b / sr, e = Math.min(n, b + BL), f = val(o.f, t) * Math.pow(2, (det + O.drift * sin1(t * vel + fd)) / 1200), h = Math.min(.45, f / sr);
+        if (o.fm) { const A = o.fm.L, k = val(o.fmCant == null ? 1 : o.fmCant, t); for (let i = b; i < e; i++) { p += h; if (p >= 1) p--; let x = sin1(p + k * A[i]); if (chip) x = Math.round(x * 7) / 7; L[i] += x * gl; if (R) R[i] += x * gr; } }
+        else if (chip) { const pw = val(o.pulso == null ? .5 : o.pulso, t);          // consola: 32 pasos y 16 niveles, con toda su mugre
+          for (let i = b; i < e; i++) { p += h; if (p >= 1) p--; const q = ((p * 32) | 0) / 32; let x = tipo === 'cuadrada' ? (q < pw ? 1 : -1) : tipo === 'sierra' ? 2 * q - 1 : 1 - 4 * Math.abs(q - .5); x = Math.round(x * 7.5) / 7.5; L[i] += x * gl; if (R) R[i] += x * gr; } }
+        else if (tipo === 'sierra') for (let i = b; i < e; i++) { p += h; if (p >= 1) p--; let x = 2 * p - 1; if (p < h || p > 1 - h) x -= blep(p, h); L[i] += x * gl; if (R) R[i] += x * gr; }
+        else if (tipo === 'cuadrada') { const pw = lim(val(o.pulso == null ? .5 : o.pulso, t), .05, .95); for (let i = b; i < e; i++) { p += h; if (p >= 1) p--; let q = p - pw; if (q < 0) q++; const x = (p < pw ? 1 : -1) + blep(p, h) - blep(q, h) - (2 * pw - 1); L[i] += x * gl; if (R) R[i] += x * gr; } }
+        else if (tipo === 'triangulo') for (let i = b; i < e; i++) { p += h; if (p >= 1) p--; const x = 1 - 4 * Math.abs(p - .5); L[i] += x * gl; if (R) R[i] += x * gr; }
+        else for (let i = b; i < e; i++) { p += h; if (p >= 1) p--; const x = sin1(p); L[i] += x * gl; if (R) R[i] += x * gr; }
+        if (vals && f > 100) { const hs = h * .5, g = O.sub * nivel * Math.sqrt(V); for (let i = b; i < e; i++) { ps += hs; if (ps >= 1) ps--; const x = sin1(ps) * g; L[i] += x; if (R) R[i] += x; } }
+      }
+    }
+    return s;
+  }
+
+  // ── filtro ── tipo: 'lp' | 'hp' | 'bp' · corte (Hz o función) · q · polos: 2 | 4 · fuerza (saturación de entrada, 0–1)
+  function filtro(s, o) {
+    const C = F.filtro, m = o.tipo === 'hp' ? 2 : o.tipo === 'bp' ? 1 : 0, esLp = m === 0, etapas = o.polos === 4 ? 2 : 1, q = lim((o.q || .707) * (m === 2 ? 1 : C.res), .5, 14);
+    const dr = 1 + 3 * ((o.fuerza || 0) + (esLp ? C.fuerza : 0)), sat = dr > 1.01, comp = 1 / Math.sqrt(dr), paso = C.paso;
+    for (const x of canales(s)) for (let et = 0; et < etapas; et++) {
+      const k = 1 / (etapas === 2 ? (et ? q : .6) : q); let a = 0, c = 0;
+      for (let b = 0; b < n; b += BL) {
+        let t = b / sr; if (paso) t = Math.floor(t * paso) / paso;
+        const fc = lim(val(o.corte, t) * (esLp ? C.corte : 1), 18, sr * .44), g = Math.tan(Math.PI * fc / sr), a1 = 1 / (1 + g * (g + k)), a2 = g * a1, a3 = g * a2, e = Math.min(n, b + BL);
+        if (esLp && sat) for (let i = b; i < e; i++) { const y = et ? x[i] : suave(x[i] * dr) * comp, v3 = y - c, v1 = a1 * a + a2 * v3, v2 = c + a2 * a + a3 * v3; a = suave(2 * v1 - a); c = 2 * v2 - c; x[i] = v2; }
+        else for (let i = b; i < e; i++) { const y = x[i], v3 = y - c, v1 = a1 * a + a2 * v3, v2 = c + a2 * a + a3 * v3; a = 2 * v1 - a; c = 2 * v2 - c; x[i] = m === 0 ? v2 : m === 1 ? k * v1 : y - k * v1 - v2; }
+      }
+    }
+    return s;
+  }
+
+  // ── saturación ── cant 0–1. El sabor decide la clase (o pídela: 'suave' | 'cinta' | 'pliega' | 'bits'). Promedia dos puntos por muestra para ensuciar menos.
+  const CLASES = { suave: x => suave(x), cinta: x => suave(x + .22) - .2165, pliega: x => sin1(x * .23), bits: x => Math.round(lim(x, -1, 1) * 7) / 7 };
+  function satura(s, cant, clase) {
+    const f = CLASES[clase || F.sat.clase], g = 1 + 7 * cant * F.sat.fuerza, k = 1 / Math.pow(g, .55); if (cant <= 0) return s;
+    for (const x of canales(s)) { let z = 0; for (let i = 0; i < n; i++) { const y = x[i] * g; x[i] = (f((y + z) * .5) + f(y)) * .5 * k; z = y; } } return s;
+  }
+
+  // ── envolvente ── a, d, s, r en segundos (s = nivel 0–1) · largo = cuánto dura presionada la nota
+  function env(s, o) {
+    const E = F.env, a = Math.max(.0006, (o.a == null ? .004 : o.a) * E.a), d = Math.max(.004, (o.d == null ? .2 : o.d) * E.d), S = o.s == null ? 0 : o.s, r = Math.max(.004, (o.r == null ? .1 : o.r) * E.r), G = o.largo == null ? 1e9 : Math.max(a, o.largo);
+    const kd = Math.exp(-3.2 / (d * sr)), kr = Math.exp(-4.6 / (r * sr)), nA = Math.ceil(a * sr), nG = Math.min(n, Math.round(G * sr)), L = s.L, R = s.R, cada = E.paso ? Math.round(sr / E.paso) : 0; let e = 0, y = 0;
+    for (let i = 0; i < n; i++) {
+      if (i < nA) { const u = 1 - i / nA; e = 1 - u * u; } else if (i < nG) e = S + (e - S) * kd; else e *= kr;
+      if (cada) { if (i % cada === 0) y = Math.ceil(e * 15 - .3) / 15; } else y = e;
+      L[i] *= y; if (R) R[i] *= y;
+    }
+    return s;
+  }
+
+  // ── ruido ── estereo 0–1 · color: 'blanco' | 'rosa'
+  function ruido(o) {
+    o = o || {}; const w = o.estereo || 0, s = nueva(w > 0), H = F.ruido.paso; let a = 0, b = 0, p0 = 0, p1 = 0;
+    for (let i = 0; i < n; i++) { if (!H || i % H === 0) { a = rnd() * 2 - 1; b = w > 0 ? rnd() * 2 - 1 : 0; if (H) { a = a < 0 ? -.7 : .7; b = b < 0 ? -.7 : .7; } if (o.color === 'rosa') { p0 += .06 * (a - p0); p1 += .06 * (b - p1); a = a * .16 + p0 * 3; b = b * .16 + p1 * 3; } }
+      s.L[i] = a; if (s.R) s.R[i] = a * (1 - w) + b * w; }
+    return s;
+  }
+
+  // ── cuerda pulsada (Karplus-Strong) ── f · dura (s hasta apagarse) · brillo 0–1 · pua (posición 0.05–0.5)
+  function cuerda(o) {
+    const s = nueva(false), x = s.L, f = o.f, br = lim(o.brillo == null ? .6 : o.brillo, 0, 1), b = .5 - .42 * br, T = sr / f - b, N = Math.max(2, Math.floor(T - .3)), fr = T - N, ap = (1 - fr) / (1 + fr), g = Math.pow(10, -3 / (f * (o.dura || 2)));
+    const buf = new Float32Array(N), pos = Math.max(1, Math.round(N * (o.pua || .2))), cr = []; let y = 0, k = .12 + .8 * br;
+    for (let i = 0; i < N; i++) { y += k * ((rnd() * 2 - 1) - y); cr[i] = y; } let m = 0; for (const v of cr) m += v / N;
+    for (let i = 0; i < N; i++) buf[i] = (cr[i] - m) - .85 * (cr[(i - pos + N) % N] - m);
+    let j = 0, z = 0, ax = 0, ay = 0;
+    for (let i = 0; i < n; i++) { const u = buf[j], v = g * ((1 - b) * u + b * z); z = u; const w = ap * v + ax - ap * ay; ax = v; ay = w; buf[j] = w; if (++j >= N) j = 0; x[i] = u; }
+    return s;
+  }
+
+  // ── modos ── golpe de campana, madera o vidrio: parciales [[razón, nivel, segundos], …]
+  function modos(o) {
+    const s = nueva(true), P = o.parciales, w = (o.ancho == null ? .5 : o.ancho) * F.osc.ancho;
+    P.forEach(([r, a, T], q) => { const f = o.f * Math.pow(r, 1 + F.modos), h = TAU * f / sr; if (h > 2.7) return; const d = Math.exp(-6.9 / (T * F.env.d * sr)), c = 2 * Math.cos(h) * d, d2 = d * d, th = ((q ? (q & 1 ? 1 : -1) * w : 0) + 1) * Math.PI / 4, gl = Math.cos(th) * a, gr = Math.sin(th) * a; let y1 = 0, y0 = Math.sin(h);
+      for (let i = 0; i < n; i++) { s.L[i] += y1 * gl; s.R[i] += y1 * gr; const y = c * y0 - d2 * y1; y1 = y0; y0 = y; } });
+    return s;
+  }
+
+  // ── metal ── seis cuadradas inarmónicas: platillos y hi-hats
+  function metal(o) {
+    const s = nueva(false), x = s.L, k = (o && o.f || 1); for (const f0 of [205.3, 304.4, 369.6, 522.7, 540, 800]) { const h = f0 * k * (1 + (rnd() - .5) * .006) / sr; let p = rnd(); for (let i = 0; i < n; i++) { p += h; if (p >= 1) p--; let q = p + .5; if (q >= 1) q--; x[i] += ((p < .5 ? 1 : -1) + (F.osc.chip ? 0 : blep(p, h) - blep(q, h))) * .17; } } return s;
+  }
+
+  function mezcla(a, b, g) { g = g == null ? 1 : g; if (b.R && !a.R) estereo(a); const B = b.R || b.L; for (let i = 0; i < n; i++) a.L[i] += b.L[i] * g; if (a.R) for (let i = 0; i < n; i++) a.R[i] += B[i] * g; return a; }
+  function gana(s, v) { for (const x of canales(s)) for (let b = 0; b < n; b += BL) { const g0 = val(v, b / sr), dg = (val(v, (b + BL) / sr) - g0) / BL, e = Math.min(n, b + BL); for (let i = b; i < e; i++) x[i] *= g0 + dg * (i - b); } return s; }
+  function anillo(s, f, cant) { for (const x of canales(s)) { let p = 0; for (let i = 0; i < n; i++) { p += f / sr; x[i] *= 1 - cant + cant * sin1(p); } } return s; }
+  const copia = s => ({ L: s.L.slice(), R: s.R ? s.R.slice() : null });
+  return { sr, n, sabor: F, rnd, mtof, osc, filtro, satura, env, ruido, cuerda, modos, metal, mezcla, gana, anillo, copia, estereo };
+}
+
+// ═══ Demo Kit 2 · flavors.js ═══  Los SABORES: seis maneras de comportarse del mismo motor.
+// osc:    drift y jit (cents que se mueve / que falla cada voz) · mas (voces extra) · max · abre · ancho · chip (32 pasos, 16 niveles) · sub (octava abajo)
+// filtro: corte y res (multiplican lo que pide el instrumento) · fuerza (saturación propia) · paso (veces por segundo que se mueve; 0 = continuo)
+// sat:    clase y fuerza     env: multiplicadores de a, d y r · paso (escalones por segundo)     ruido.paso: ruido de consola     modos: estira los parciales
+// vari:   cuántas tomas distintas de la misma nota se alternan     fin: bits y muestras retenidas al terminar la nota
+// pista:  color en vivo por tipo de instrumento (coro, wow, lp)     master: nivel (empareja el volumen entre sabores), ecualización, empuje, compresión y soplido     sala: la reverb
+const SABORES = {
+  cristal: { nombre: 'Cristal', color: '#5fe3f2', desc: 'Limpio, ancho y con detalle. La referencia.',
+    osc: { drift: 1.5, jit: .6, mas: 0, max: 9, abre: 1, ancho: 1, sub: 0 }, filtro: { corte: 1, res: 1, fuerza: 0, paso: 0 }, sat: { clase: 'suave', fuerza: 1 }, env: { a: 1, d: 1, r: 1, paso: 0 }, ruido: { paso: 0 }, modos: 0, vari: 3, fin: {},
+    pista: {}, master: { nivel: 1.15, graves: 1, agudos: 1.5, empuje: .15, umbral: -16, razon: 2 }, sala: { seg: 1.9, pre: .018, brillo: 9000, cola: 3800, nivel: 1 } },
+  brasa: { nombre: 'Brasa', color: '#ff9b54', desc: 'Analógico: afinación que respira, filtro que se calienta, cinta.',
+    osc: { drift: 7, jit: 3.5, mas: 0, max: 7, abre: 1.05, ancho: .8, sub: 0 }, filtro: { corte: .72, res: 1.25, fuerza: .45, paso: 0 }, sat: { clase: 'cinta', fuerza: 1.4 }, env: { a: 1.5, d: 1.1, r: 1.25, paso: 0 }, ruido: { paso: 0 }, modos: 0, vari: 4, fin: {},
+    pista: {}, master: { nivel: 0.98, graves: 2.5, agudos: -1.5, empuje: .5, umbral: -20, razon: 2.5 }, sala: { seg: 1.5, pre: .01, brillo: 4800, cola: 1900, nivel: .9 } },
+  neon: { nombre: 'Neón', color: '#ff5fc4', desc: 'Ochentero gigante: más voces, coro, brillo y sala grande.',
+    osc: { drift: 3, jit: 1, mas: 2, max: 9, abre: 1.3, ancho: 1, sub: 0 }, filtro: { corte: 1.4, res: 1.3, fuerza: .08, paso: 0 }, sat: { clase: 'suave', fuerza: 1.3 }, env: { a: .7, d: 1.15, r: 1.4, paso: 0 }, ruido: { paso: 0 }, modos: .004, vari: 3, fin: {},
+    pista: { mel: { coro: .5 }, acomp: { coro: .55 } }, master: { nivel: 1.05, graves: 1.5, agudos: 3, empuje: .3, umbral: -20, razon: 3 }, sala: { seg: 2.7, pre: .03, brillo: 11000, cola: 5200, nivel: 1.25 } },
+  cartucho: { nombre: 'Cartucho', color: '#a6e34b', desc: 'Consola vieja: ondas en escalones, ruido digital y eco en vez de sala.',
+    osc: { drift: 0, jit: 0, mas: -9, max: 2, abre: .7, ancho: .55, chip: true, sub: 0 }, filtro: { corte: 2.2, res: .75, fuerza: 0, paso: 60 }, sat: { clase: 'bits', fuerza: .7 }, env: { a: .5, d: .85, r: .5, paso: 60 }, ruido: { paso: 5 }, modos: 0, vari: 1, fin: { bits: 7, retiene: 2 },
+    pista: {}, master: { nivel: 1.41, graves: 0, agudos: 0, empuje: .1, umbral: -12, razon: 2 }, sala: { eco: .19, seg: 1, brillo: 6000, cola: 3000, nivel: .75 } },
+  casete: { nombre: 'Casete', color: '#e3c27a', desc: 'Lo-fi: cinta que ondula, agudos gastados y soplido.',
+    osc: { drift: 4, jit: 4, mas: -2, max: 5, abre: .9, ancho: .55, sub: 0 }, filtro: { corte: .62, res: .9, fuerza: .25, paso: 0 }, sat: { clase: 'cinta', fuerza: 1.1 }, env: { a: 1.8, d: .95, r: 1.1, paso: 0 }, ruido: { paso: 0 }, modos: 0, vari: 4, fin: { bits: 11 },
+    pista: { mel: { wow: 1, lp: 6500 }, acomp: { wow: 1, lp: 5200 }, bajo: { lp: 3500 }, perc: { lp: 7800 } }, master: { nivel: 1.06, graves: 2, agudos: -4, empuje: .6, umbral: -24, razon: 3.5, soplido: .0035 }, sala: { seg: .9, pre: .004, brillo: 3200, cola: 1500, nivel: .8 } },
+  abismo: { nombre: 'Abismo', color: '#9d7bff', desc: 'Oscuro y enorme: octavas abajo, ondas plegadas, metal y catedral.',
+    osc: { drift: 5, jit: 2, mas: 0, max: 7, abre: 1.5, ancho: 1, sub: .42 }, filtro: { corte: .5, res: 1.7, fuerza: .2, paso: 0 }, sat: { clase: 'pliega', fuerza: 1.2 }, env: { a: 1.3, d: 1.45, r: 2, paso: 0 }, ruido: { paso: 0 }, modos: .035, vari: 3, fin: {},
+    pista: {}, master: { nivel: 0.93, graves: 3, agudos: -1, empuje: .4, umbral: -22, razon: 3 }, sala: { seg: 5, pre: .045, brillo: 3800, cola: 1100, nivel: 1.5 } } };
+
+// Respuesta de la sala (reverb) o los ecos de cada sabor, como audio estéreo para un ConvolverNode.
+function crearSala(F, sr) {
+  const S = F.sala, rnd = semilla(77), seg = S.eco ? S.eco * 6 + .1 : S.seg + (S.pre || 0), n = Math.ceil(seg * sr), out = [new Float32Array(n), new Float32Array(n)];
+  if (S.eco) for (let k = 1; k <= 5; k++) { const o = Math.floor(k * S.eco * sr), x = out[k & 1]; for (let i = 0; i < 24; i++) x[o + i] = Math.pow(.55, k) * .5 * (1 - i / 24); }
+  else for (const x of out) {
+    const pre = Math.floor(S.pre * sr); let y = 0, z = 0, hp = 0;
+    for (let i = pre; i < n; i++) { const t = (i - pre) / sr, u = t / S.seg, fc = S.cola + (S.brillo - S.cola) * Math.exp(-t * 5 / S.seg), k = 1 - Math.exp(-TAU * fc / sr); y += k * ((rnd() * 2 - 1) - y); hp += .02 * (y - hp); z = y - hp; x[i] = z * Math.pow(10, -3 * u) * Math.min(1, t / (.004 + .012 * S.seg)) * (1 - u); }
+    for (let k = 0; k < 7; k++) { const i = pre + Math.floor((.004 + rnd() * .055) * sr); if (i < n) x[i] += (rnd() * 2 - 1) * .9 * Math.pow(.8, k); }
+  }
+  let e = 0; for (const x of out) for (let i = 0; i < n; i++) e += x[i] * x[i]; const g = S.nivel / Math.sqrt(e / 2); for (const x of out) for (let i = 0; i < n; i++) x[i] *= g; return out;
+}
+
+// ═══ Demo Kit 2 · engine.js ═══  Registro de instrumentos y render de UNA nota. Corre igual en la página y en los trabajadores.
+const INSTR = {}, ORDEN = [];
+const CATS = { perc: 'Percusión', bajo: 'Bajo', acomp: 'Acompañamiento', mel: 'Melódico' };
+function registerInstrument(d) {
+  if (!d || typeof d.play !== 'function' || !d.id) throw new Error('Un instrumento necesita id y play(dk, n, p)');
+  d.nombre = d.nombre || d.id; d.cat = CATS[d.cat] ? d.cat : 'mel'; d.params = (d.params || []).map(p => Object.assign({ min: 0, max: 1, def: .5, nombre: p.k }, p)); d.rev = (INSTR[d.id] ? INSTR[d.id].rev : 0) + 1;
+  if (!INSTR[d.id]) ORDEN.push(d.id); INSTR[d.id] = d; for (const k of CAL.keys()) if (k.startsWith(d.id + '|')) CAL.delete(k); return d;
+}
+const CAL = new Map();
+const porDefecto = I => { const o = {}; for (const p of I.params) o[p.k] = p.def; return o; };
+function hash(s) { let a = 0x811c9dc5; for (let i = 0; i < s.length; i++) { a ^= s.charCodeAt(i); a = Math.imul(a, 16777619); } return a >>> 0; }
+
+// j = {inst, p, m, largo (s), vel 0–1, toma, sabor, pulso (s), de (nota anterior ligada o null)}
+function sintetiza(j, sr) {
+  const I = INSTR[j.inst]; if (!I) throw new Error('No existe el instrumento ' + j.inst); if (j.sabor === 'dk1' && LEGADO.tiene(j.inst)) return LEGADO.render(j, sr);   // un plugin nuevo no existe en DK 1: suena en Cristal
+  const F = SABORES[j.sabor] || SABORES.cristal, p = Object.assign(porDefecto(I), j.p), cola = (typeof I.cola === 'function' ? I.cola(p, j) : I.cola || .3) * Math.max(F.env.r, F.env.d, 1);
+  const dk = crearDK(sr, Math.min(14, (I.golpe ? 0 : j.largo) + cola + .02), F, hash([j.inst, j.m, j.toma].join('|')));
+  const s = I.play(dk, { m: j.m, f: mtof(j.m), largo: j.largo, vel: j.vel == null ? 1 : j.vel, pulso: j.pulso || .5, de: j.de }, p);
+  if (!s || !s.L) throw new Error(I.nombre + ': play() debe devolver una señal');
+  const X = F.fin; for (const x of s.R ? [s.L, s.R] : [s.L]) { if (X.bits || X.retiene) { let pk = 0; for (const v of x) if (v > pk) pk = v; else if (-v > pk) pk = -v; const q = Math.pow(2, X.bits - 1) / (pk || 1), H = X.retiene || 1; let v = 0; for (let i = 0; i < x.length; i++) { if (i % H === 0) v = Math.round(x[i] * q) / q; x[i] = v; } }
+    const nf = Math.min(x.length, Math.round(.012 * sr)); for (let i = 0; i < nf; i++) x[x.length - 1 - i] *= i / nf; }
+  return s;
+}
+// Volumen parejo: cada instrumento, con sus valores de fábrica, se lleva al mismo nivel en todos los sabores. Así comparas timbre y no volumen.
+function nivelDe(inst, lane, sabor, sr) {
+  const I = INSTR[inst], k = inst + '|' + (I.golpe ? lane : 0) + '|' + sabor; if (CAL.has(k)) return CAL.get(k);
+  const s = sintetiza({ inst, p: {}, m: I.golpe ? lane : (I.ref || 60), largo: 1, vel: 1, toma: 0, sabor, pulso: .5, de: null }, sr), W = Math.round(.12 * sr), R = s.R || s.L; let mx = 0, e = 0, c = 0, h0 = 0, h1 = 0; const kk = 1 - Math.exp(-TAU * 40 / sr);
+  for (let i = 0; i < s.L.length; i++) { h0 += kk * (s.L[i] - h0); h1 += kk * (R[i] - h1); const a = s.L[i] - h0, b = R[i] - h1; e += a * a + b * b; if (++c === W) { mx = Math.max(mx, e / c / 2); e = 0; c = 0; } } if (c > W / 4) mx = Math.max(mx, e / W / 2);
+  const g = mx > 1e-10 ? .12 * (I.niveles ? I.niveles[lane] || 1 : 1) / Math.sqrt(mx) : 0; CAL.set(k, g); return g;
+}
+function renderNota(j, sr) {
+  const g = nivelDe(j.inst, j.m, j.sabor, sr), s = sintetiza(j, sr), R = s.R || s.L; let fin = s.L.length, malo = 0;
+  for (const x of s.R ? [s.L, s.R] : [s.L]) for (let i = 0; i < x.length; i++) { const v = x[i] * g; if (v !== v || v > 1e3 || v < -1e3) { x[i] = 0; malo++; } else x[i] = v; }
+  while (fin > 64 && Math.abs(s.L[fin - 1]) < 8e-5 && Math.abs(R[fin - 1]) < 8e-5) fin--;
+  return { L: s.L.slice(0, fin), R: s.R ? s.R.slice(0, fin) : null, malo };
+}
+function instalaPlugin(codigo) { let d = null; new Function('registerInstrument', codigo)(x => { d = x; return x; }); if (!d) throw new Error('El archivo no llamó a registerInstrument({ … })'); return registerInstrument(d); }
+
+// ═══ Demo Kit 2 · los ocho esenciales ═══  Están escritos con el mismo contrato que un plugin: sirven de ejemplo.
+registerInstrument({ id: 'supersaw', nombre: 'Supersaw', cat: 'acomp', ref: 60, cola: p => p.suelta + .1,
+  params: [{ k: 'brillo', nombre: 'Brillo', def: .55 }, { k: 'abre', nombre: 'Apertura', def: .5 }, { k: 'golpe', nombre: 'Golpe del filtro', def: .55 }, { k: 'cuerpo', nombre: 'Sostén', def: .5 }, { k: 'ataca', nombre: 'Ataque (s)', min: .002, max: .6, def: .006 }, { k: 'suelta', nombre: 'Soltar (s)', min: .03, max: 2, def: .35 }],
+  play(dk, n, p) {
+    const s = dk.osc({ onda: 'sierra', f: n.f, voces: 7, abre: 6 + 38 * p.abre, ancho: .9 }), c = 350 * Math.pow(26, p.brillo) * (.55 + .45 * n.vel);
+    dk.filtro(s, { tipo: 'hp', corte: Math.min(240, n.f * .7) }); dk.filtro(s, { corte: t => c * (1 + 3.2 * p.golpe * Math.exp(-t * 7)), q: .9, polos: 4 });
+    return dk.env(s, { a: p.ataca, d: .5, s: .25 + .65 * p.cuerpo, r: p.suelta, largo: n.largo }); } });
+
+registerInstrument({ id: 'pad', nombre: 'Pad', cat: 'acomp', ref: 60, cola: p => p.suelta + .1,
+  params: [{ k: 'brillo', nombre: 'Brillo', def: .4 }, { k: 'mueve', nombre: 'Movimiento', def: .5 }, { k: 'aire', nombre: 'Aire', def: .3 }, { k: 'ataca', nombre: 'Ataque (s)', min: .01, max: 3, def: .5 }, { k: 'suelta', nombre: 'Soltar (s)', min: .1, max: 4, def: 1.3 }],
+  play(dk, n, p) {
+    const fa = dk.rnd(), s = dk.osc({ onda: 'sierra', f: n.f, voces: 4, abre: 15, ancho: 1 }); dk.mezcla(s, dk.osc({ onda: 'cuadrada', f: n.f * 1.0015, voces: 2, abre: 7, ancho: .7, pulso: t => .5 + .32 * p.mueve * sin1(t * .31 + fa) }), .55); dk.mezcla(s, dk.osc({ onda: 'triangulo', f: n.f / 2 }), .35);
+    const c = 260 * Math.pow(20, p.brillo); dk.filtro(s, { corte: t => c * (1 + .75 * p.mueve * sin1(t * .17 + fa) + .5 * Math.min(1, t / 1.5)), q: .8, polos: 4 });
+    if (p.aire > 0) { const r = dk.ruido({ estereo: 1 }); dk.filtro(r, { tipo: 'bp', corte: n.f * 6, q: 1.2 }); dk.mezcla(s, r, .13 * p.aire); }
+    return dk.env(s, { a: p.ataca, d: 1, s: .85, r: p.suelta, largo: n.largo }); } });
+
+registerInstrument({ id: 'reese', nombre: 'Bajo Reese', cat: 'bajo', ref: 36, cola: .15,
+  params: [{ k: 'brillo', nombre: 'Brillo', def: .45 }, { k: 'wob', nombre: 'Wobble (por pulso)', min: 0, max: 4, paso: .25, def: 1 }, { k: 'abre', nombre: 'Gruñido', def: .5 }, { k: 'mugre', nombre: 'Saturación', def: .4 }, { k: 'sub', nombre: 'Sub', def: .6 }],
+  play(dk, n, p) {
+    const s = dk.osc({ onda: 'sierra', f: n.f, voces: 4, abre: 8 + 26 * p.abre, ancho: .75 }), hi = 260 * Math.pow(14, p.brillo), w = p.wob / n.pulso;
+    dk.filtro(s, { corte: t => 170 + hi * (w > 0 ? Math.pow(.5 - .5 * Math.cos(TAU * w * t + 1.2), 1.5) : .5), q: 1.5, polos: 4 }); dk.satura(s, p.mugre); dk.filtro(s, { tipo: 'hp', corte: 95 });
+    const b = dk.osc({ onda: 'seno', f: n.f, fase: 0 }); dk.satura(b, .12, 'suave'); dk.mezcla(s, b, 1.5 * p.sub);        // el sub va aparte, mono y limpio
+    return dk.env(s, { a: .005, d: .4, s: .9, r: .07, largo: n.largo }); } });
+
+registerInstrument({ id: 'bajo808', nombre: 'Bajo 808', cat: 'bajo', ref: 33, cola: .2,
+  params: [{ k: 'cae', nombre: 'Golpe', def: .45 }, { k: 'dura', nombre: 'Caída (s)', min: .15, max: 4, def: 1.6 }, { k: 'mugre', nombre: 'Saturación', def: .35 }, { k: 'liga', nombre: 'Deslizar (s)', min: 0, max: .5, def: .08 }],
+  play(dk, n, p) {
+    const de = n.de != null && p.liga > 0 ? n.de - n.m : 0, s = dk.osc({ onda: 'seno', fase: 0, f: t => n.f * Math.pow(2, (de * Math.exp(-4 * t / (p.liga || 1)) + (de ? 0 : 26 * p.cae * Math.exp(-t * 38))) / 12) });
+    dk.satura(s, p.mugre); dk.filtro(s, { corte: 2600, q: .7 }); if (!de) { const c = dk.ruido(); dk.filtro(c, { tipo: 'bp', corte: 1900, q: .8 }); dk.env(c, { a: .0006, d: .012 }); dk.mezcla(s, c, .5 * p.cae); }
+    dk.gana(s, t => Math.exp(-2.6 * t / p.dura)); return dk.env(s, { a: .003, d: 1, s: 1, r: .07, largo: n.largo }); } });
+
+registerInstrument({ id: 'campana', nombre: 'Campana', cat: 'mel', ref: 72, golpe: false, cola: p => p.dura,
+  params: [{ k: 'metal', nombre: 'Metal', def: .4 }, { k: 'dura', nombre: 'Duración (s)', min: .3, max: 5, def: 2.2 }, { k: 'golpe', nombre: 'Golpe', def: .5 }],
+  play(dk, n, p) {
+    const T = p.dura, m = dk.osc({ onda: 'seno', f: n.f * 3.5, fase: 0 }), s = dk.osc({ onda: 'seno', f: n.f, voces: 2, abre: 3.5, ancho: .8, fase: 0, fm: m, fmCant: t => p.metal * n.vel * (.55 * Math.exp(-t * 9) + .13 * Math.exp(-t * 1.5)) });
+    dk.env(s, { a: .001, d: T * .8 }); dk.mezcla(s, dk.modos({ f: n.f, ancho: .8, parciales: [[2.003, .3, T * .6], [2.76, .2 * p.metal, T * .35], [5.4, .16 * p.golpe, T * .16], [8.93, .1 * p.golpe * n.vel, T * .08]] })); return s; } });
+
+registerInstrument({ id: 'pluck', nombre: 'Pluck', cat: 'mel', ref: 60, cola: p => p.dura + .15,
+  params: [{ k: 'brillo', nombre: 'Brillo', def: .5 }, { k: 'dura', nombre: 'Duración (s)', min: .08, max: 1.5, def: .4 }, { k: 'reson', nombre: 'Resonancia', def: .3 }, { k: 'abre', nombre: 'Apertura', def: .35 }],
+  play(dk, n, p) {
+    const s = dk.osc({ onda: 'sierra', f: n.f, voces: 3, abre: 3 + 16 * p.abre, ancho: .8 }); dk.mezcla(s, dk.osc({ onda: 'cuadrada', f: n.f, pulso: .3 }), .45); const c = 700 * Math.pow(18, p.brillo) * (.4 + .6 * n.vel);
+    dk.filtro(s, { corte: t => n.f * 1.1 + c * Math.exp(-t * 5.5 / p.dura), q: .7 + 4 * p.reson, polos: 4 }); return dk.env(s, { a: .0015, d: p.dura, s: 0, r: .18, largo: Math.max(n.largo, p.dura * .6) }); } });
+
+registerInstrument({ id: 'cuerda', nombre: 'Cuerda', cat: 'mel', ref: 52, cola: .35,
+  params: [{ k: 'brillo', nombre: 'Brillo', def: .55 }, { k: 'dura', nombre: 'Resonancia (s)', min: .3, max: 7, def: 3.2 }, { k: 'pua', nombre: 'Posición de la púa', min: .05, max: .5, def: .19 }, { k: 'caja', nombre: 'Caja', def: .5 }, { k: 'mugre', nombre: 'Amplificador', def: 0 }],
+  play(dk, n, p) {
+    const br = p.brillo * (.6 + .4 * n.vel), k = Math.pow(110 / n.f, .35), s = dk.cuerda({ f: n.f * Math.pow(2, (dk.rnd() - .5) * dk.sabor.osc.jit / 1200), dura: p.dura * k, brillo: br, pua: p.pua * (1 + .12 * (dk.rnd() - .5)) });
+    dk.estereo(s); for (const [f, g, w] of [[104, .8, 0], [212, .7, .5], [405, .38, -.5]]) { const c = dk.copia({ L: s.L, R: null }); dk.filtro(c, { tipo: 'bp', corte: f, q: 3 }); dk.estereo(c); for (let i = 0; i < dk.n; i++) { c.L[i] *= 1 - w; c.R[i] *= 1 + w; } dk.mezcla(s, c, g * p.caja * 1.6); }
+    if (p.mugre > 0) { dk.satura(s, p.mugre * 1.4); dk.filtro(s, { corte: 4300, polos: 4 }); } else dk.filtro(s, { corte: 9500 });
+    return dk.env(s, { a: .0008, d: 1, s: 1, r: .16, largo: n.largo }); } });
+
+registerInstrument({ id: 'bateria', nombre: 'Batería', cat: 'perc', golpe: true, cola: (p, j) => [.7, .5, .45, .16, .6, 2.6, .8, .2][j.m] || .5,
+  carriles: ['Bombo', 'Caja', 'Palma', 'Hi-hat', 'Abierto', 'Crash', 'Tom', 'Rim'], niveles: [1.75, 1.25, .8, .3, .32, .42, 1.1, .5],
+  params: [{ k: 'tono', nombre: 'Tono', min: .6, max: 1.6, def: 1 }, { k: 'cuerpo', nombre: 'Cuerpo', min: .4, max: 2, def: 1 }, { k: 'pega', nombre: 'Pegada', def: .45 }, { k: 'brillo', nombre: 'Brillo', def: .5 }],
+  play(dk, n, p) {
+    const T = p.tono * (1 + (dk.rnd() - .5) * .004 * dk.sabor.osc.jit), D = p.cuerpo, br = .5 + p.brillo;
+    const rui = (tipo, corte, d, q, w) => { const r = dk.ruido({ estereo: w || 0 }); dk.filtro(r, { tipo, corte: corte * br, q: q || .8 }); return dk.env(r, { a: .0006, d }); };
+    const tambor = (f, sube, vel, d) => dk.env(dk.osc({ onda: 'seno', fase: 0, f: t => f * T * (1 + sube * Math.exp(-t * vel) + sube * 1.6 * Math.exp(-t * vel * 5)) }), { a: .0008, d: d * D });
+    if (n.m === 0) { const s = tambor(48, 1.9, 27, .42); dk.satura(s, .2 + .5 * p.pega); return dk.mezcla(s, rui('bp', 3400, .011), .55 * p.pega + .15); }
+    if (n.m === 1) { const s = tambor(186, .5, 60, .16); dk.mezcla(s, tambor(322, .3, 60, .09), .45); dk.satura(s, .3 * p.pega); dk.mezcla(s, rui('hp', 1500, .24 * D, .8, .45), .5); return dk.mezcla(s, rui('bp', 4600, .05, .8), .7 * p.pega + .2); }
+    if (n.m === 2) { const r = dk.ruido({ estereo: .5 }), h = [0, .0105, .021, .033]; dk.filtro(r, { tipo: 'bp', corte: 1350 * br, q: 1.3 }); let i = 0; for (const x of [r.L, r.R]) for (i = 0; i < dk.n; i++) { const t = i / dk.sr; let e = t > .033 ? .75 * Math.exp(-(t - .033) * 17 / D) : 0; for (const a of h) if (t >= a) e = Math.max(e, Math.exp(-(t - a) * 210)); x[i] *= e; } return r; }
+    if (n.m === 3 || n.m === 4) { const ab = n.m === 4, s = dk.metal({ f: 2.05 * T }); dk.mezcla(s, dk.ruido({ estereo: .6 }), .3); dk.filtro(s, { tipo: 'hp', corte: 6200 * br, q: .9, polos: 4 }); return dk.env(s, { a: .0006, d: (ab ? .42 : .055) * D * (.7 + .3 * n.vel) }); }
+    if (n.m === 5) { const s = dk.metal({ f: 2.6 * T }); dk.mezcla(s, dk.metal({ f: 1.73 * T }), .7); dk.mezcla(s, dk.ruido({ estereo: 1 }), .75); dk.filtro(s, { tipo: 'hp', corte: 3600 * br, q: .7 }); return dk.env(s, { a: .0015, d: 1.7 * D }); }
+    if (n.m === 6) { const s = tambor(112, .55, 22, .42); dk.satura(s, .25 * p.pega); return dk.mezcla(s, rui('bp', 1500, .05), .2); }
+    return dk.mezcla(dk.env(dk.modos({ f: 830 * T, parciales: [[1, 1, .09], [2.13, .55, .05]] }), { a: .0006, d: .08 }), rui('bp', 3900, .02), .5); } });
+
+// ═══ Referencia: Demo Kit 1 (kit Ultimate, carácter neutro) ═══  Solo para comparar de oído con el botón «DK 1»; el motor nuevo no lo usa.
+// El código del kit y del Bajo 808 es copia literal del repo mialmoga/demo-kit; abajo, los mismos ajustes de fábrica de sus instrumentos.
+const LEGADO = (() => {
+// ── DEMO KIT · ULTIMATE 1.0.0 ───────────────────────────────────────────────────
+// Kit alterno. NO reemplaza al kit por defecto: se carga a propósito (panel «Demos y plugins» → kits).
+// Es Evol 1.2.0 (osciladores PolyBLEP, filtro TPT-SVF, percusión en capas, carácter orgánico/digital)
+// MÁS lo mejor de las propuestas de Éter y de las versiones Pro, Ultra y Fidelity, rescatado como OPCIONES:
+//
+//   REGLA DE ORO: nada actúa si no lo pides. Con las opciones de siempre, este kit suena IGUAL, muestra
+//   por muestra, que Evol (y, por tanto, casi igual que el kit incluido). Los extras se encienden con opciones.
+//
+// ── Opciones nuevas de K.syn (además de las de Evol: det, atk, rel, w, dec, lp, filt, res, drive, pw, sub, noise, kt, fenv, spread, drift) ──
+//   wavetable:true, wtIndex:0|1, morph:0–1 ... tabla de ondas (0 = seno, 1 = cuadrada) mezclada con un seno 2×
+//   amFreq:Hz, amDepth:0–1 ................... modulación de amplitud (trémolo rápido)
+//   ringModFreq:Hz ........................... modulación en anillo (timbre metálico)
+//   envSens:Hz, envAtk:ms, envRel:ms ......... el filtro se abre según la fuerza de la nota (envSens = apertura máxima aprox.)
+//   comb:true, combTime:s, combFb:0–.95 ...... filtro en peine (espacio metálico)
+//   delay:true, delayBeats, delayFb, delayMix, delayTail, bpm ... ping-pong estéreo por nota; la cola suena después de la nota
+//   lfo:true | [Hz, cents] ................... deriva de afinación lenta y viva (lfo:false la apaga aunque el preset la traiga)
+//   Q ........................................ alias de res, solo con los presets «pro» y «ultra» (así lo escribían esos kits)
+// ── Opciones nuevas de K.kick ──
+//   fold:0–3 ................................. wavefolding del cuerpo (más armónicos, más pegada); 0.4 = suave
+// ── Mezcla (para demos escritas a mano: en el estudio cada pista se mezcla sola) ──
+//   demoKit.master = { limit:'maximizer', delay:{ beats:.75, fb:.35, mix:.25, bpm:140 } }   (se lee al crear el kit)
+//     limit:'maximizer' ... limitador suave continuo en vez de la saturación de siempre (tope .95)
+//     delay ............... ping-pong estéreo en el bus maestro, sincronizado a K.BPM
+// ── Siempre activo (no cambia el sonido de algo válido): blindaje contra NaN/Infinito en add, K.syn y K.mix.
+//
+// ── Presets (carácter del kit: demoKit.character, o el selector del estudio) ──
+//   organico, digital ... iguales que en Evol
+//   pro ................. sinte grueso por defecto (5 voces desafinadas, apertura estéreo .6, corte 2500 Hz, Q 1),
+//                         deriva LFO viva, bombo con wavefolding (.4) y limitador suave en la mezcla
+//   ultra ............... pro + el filtro se abre con la fuerza de cada nota (envSens 3000)
+//   Los presets cambian los valores POR DEFECTO: lo que una nota pida explícitamente (det, lp…) manda.
+//   Ojo con el nivel: con «pro» y «ultra», K.syn sin opciones suena unos 6 dB más bajo que en Evol (cinco voces promediadas); en una escena completa, unos 4 dB.
+//
+// Qué se corrigió respecto a las propuestas originales (por si las comparas):
+//   · El panorama de una sola voz ya no se va a la izquierda (en Pro/Ultra una nota sola sonaba 9.7 dB más fuerte a la izquierda).
+//   · El maximizador de Pro/Ultra/Ultimate v1 tenía un salto: pasado ±1 la salida caía a ±0.5. Aquí es continuo.
+//   · El limitador de Ultimate v1 solo actuaba en el canal izquierdo.
+//   · El delay y el seguidor de envolvente ya no van siempre encendidos.
+//   · K.syn escribe siempre en el búfer que recibe (Ultimate v3 lo ignoraba y escribía en la percusión).
+function demoKit(sr,seconds,seed0){
+  const n=Math.ceil(seconds*sr);
+  const dr=[new Float32Array(n),new Float32Array(n)], mu=[new Float32Array(n),new Float32Array(n)];
+  let seed=seed0||20261015;
+  const rnd=()=>{ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/2147483648-1; };
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  const lpc=fc=>1-Math.exp(-2*Math.PI*Math.min(fc,sr*.45)/sr);
+  // ── carácter (etapa 3) ──  demoKit.character = 'organico' | 'digital' | (nada = neutro, igual que las etapas 1–2)
+  //   organico: cada golpe y cada nota varían un poco (afinación, nivel, filtro que respira) y se saturan suave, como un equipo analógico.
+  //   digital:  todo exacto y repetible, con reducción de bits y de frecuencia de muestreo (12 bits, mantiene cada 2 muestras).
+  // El carácter se lee al crear el kit; K.syn también acepta {character} para una sola nota. En neutro no se gasta ni un número aleatorio de más.
+  const CH={organico:{drift:6,jit:4,wander:.05,vari:.07,sat:.3},digital:{drift:0,jit:0,wander:0,vari:0,bits:12,hold:2},
+    pro:{drift:0,jit:0,wander:0,vari:0,sat:0,det:[-12,-5,0,5,12],spread:.6,lp:2500,res:1,useQ:true,lfo:[.64,1.5],fold:.4,master:'maximizer'},
+    ultra:{drift:0,jit:0,wander:0,vari:0,sat:0,det:[-12,-5,0,5,12],spread:.6,lp:2500,res:1,useQ:true,lfo:[.64,1.5],fold:.4,master:'maximizer',envSens:3000}};
+  const chr=CH[demoKit.character]||null;
+  const vr=()=>chr&&chr.vari?1+chr.vari*rnd():1;                 // variación por golpe (nivel / afinación / caída)
+  const qz=ch=>{ const q=Math.pow(2,ch.bits-1), h=ch.hold; let held=0,c=0; return v=>{ if(c++%h===0) held=Math.round(v*q)/q; return held; }; };
+  function add(buf,t0,len,fn,amp,pan){
+    const s0=Math.max(0,Math.floor(t0*sr)), N=Math.min(Math.floor(len*sr),n-s0); if(N<=0) return;
+    const th=((pan||0)+1)*Math.PI/4, gl=amp*Math.cos(th)*1.414, gr=amp*Math.sin(th)*1.414, cz=chr&&chr.bits?qz(chr):null;
+    for(let i=0;i<N;i++){ let v=fn(i/sr); if(cz) v=cz(v); if(!isFinite(v)) v=0; buf[0][s0+i]+=v*gl; buf[1][s0+i]+=v*gr; }
+  }
+  // ── percusión Evol (etapa 2): capas, mismas opciones que el kit incluido ──
+  // Calibración de nivel frente al kit incluido: ganancia por golpe.
+  const LVL={kick:.82,snare:1.03,clap:2.6,hat:5.6,crash:1.1};
+  // filtro TPT-SVF suelto para percusión: (x,modo) con modo 0=LP 1=BP 2=HP
+  const svfN=(fc,Q)=>{ const g=Math.tan(Math.PI*Math.min(fc,sr*.45)/sr), k=1/Q, a1=1/(1+g*(g+k)), a2=g*a1, a3=g*a2; let c1=0,c2=0;
+    return (x,m)=>{ const v3=x-c2, v1=a1*c1+a2*v3, v2=c2+a2*c1+a3*v3; c1=2*v1-c1; c2=2*v2-c2; return m===2?x-k*v1-v2:m===1?k*v1:v2; }; };
+  const blepS=(p,h)=>{ if(p<h){ p/=h; return p+p-p*p-1; } if(p>1-h){ p=(p-1)/h; return p*p+p+p+1; } return 0; };
+  // seis cuadradas inarmónicas (el truco metálico del hi-hat clásico), sin aliasing
+  const METAL=[205.3,304.4,369.6,522.7,540,800];
+  const metal=(sc)=>{ const inc=METAL.map(f=>f*sc/sr), ph=METAL.map(()=>rnd()*.5+.5);
+    return ()=>{ let s=0; for(let k=0;k<6;k++){ let p=ph[k]+inc[k]; p-=Math.floor(p); ph[k]=p; let v=(p<.5?1:-1)+blepS(p,inc[k]); let q=p+.5; if(q>=1) q-=1; v-=blepS(q,inc[k]); s+=v; } return s/6; }; };
+  const kick=(t0,a,o)=>{ o=o||{}; a*=vr(); const pv=vr(), f1=(o.lo||46)*pv, f0=(o.hi||151)*pv, k=o.k||30, dec=(o.dec||6.5)*vr(), cl=o.click==null?.3:o.click, ck=svfN(3800,.9), fd=o.fold!=null?+o.fold:((chr&&chr.fold)||0);
+    add(dr,t0,o.len||.45,t=>{
+      const body=Math.sin(2*Math.PI*(f1*t+(f0-f1)/k*(1-Math.exp(-k*t))))*Math.exp(-t*dec)*Math.min(1,t*800);   // cuerpo: seno que cae de f0 a f1
+      const thump=Math.sin(2*Math.PI*f1*t)*Math.exp(-t*dec*.55)*Math.min(1,t*400)*.28;                         // capa grave que sostiene
+      const click=ck(rnd(),1)*Math.exp(-t*650)*cl*2.4+Math.sin(2*Math.PI*1750*t)*Math.exp(-t*850)*cl*.45;       // golpe seco
+      return (Math.tanh(1.5*(fd>0?fold(body+thump,fd):body+thump))/Math.tanh(1.5)+click)*LVL.kick; },a,0); };
+  const snare=(t0,a,o)=>{ o=o||{}; a*=vr(); const tn=(o.tone||185)*vr(), nd=o.nd||20, td=o.td||28, hp=svfN(1700,.8), bd=svfN(5200,.7); let p1=0,p2=0;
+    add(dr,t0,o.len||.25,t=>{ const x=rnd(), f=tn*(1+.3*Math.exp(-t*55)); p1+=f/sr; p2+=f*1.58/sr;
+      const body=(Math.sin(6.2831853*p1)*.62+Math.sin(6.2831853*p2)*.22)*Math.exp(-t*td);
+      const nz=(hp(x,2)*.95+bd(x,1)*.55)*Math.exp(-t*nd)*.62+x*Math.exp(-t*240)*.3;
+      return (body*.55+nz)*LVL.snare; },a,0); };
+  const clap=(t0,a)=>{ a*=vr(); const bp=svfN(1250,1.1), hi=svfN(3000,.7), at=[0,.0105,.0215,.0325].map((v,i)=>i?v+rnd()*.0012:0);
+    add(dr,t0,.3,t=>{ const x=rnd(), n=bp(x,1)*1.7+hi(x,2)*.35; let e=0;
+      for(let i=0;i<4;i++){ const d=t-at[i]; if(d>=0&&d<.02) e+=Math.exp(-d*110)*(.85+.05*i); }
+      if(t>=.0325) e+=Math.exp(-(t-.0325)*13)*.7;
+      const y=n*e*LVL.clap; return 1.5*Math.tanh(y/1.5); },a,0); };
+  const snap=(t0,a,pan)=>{ let p=0; add(dr,t0,.12,t=>{ const x=rnd(), v=x-p*.9; p=x;
+    return v*Math.exp(-t*55)*.8+Math.sin(2*Math.PI*1900*t)*Math.exp(-t*90)*.5; },a,pan||0); };
+  const hat=(t0,a,open,pan)=>{ a*=vr(); const m=metal(open?1.7:1.9), hp=svfN(7200,.7), bd=svfN(10500,.9);
+    add(dr,t0,open?.3:.07,t=>{ const x=rnd(), s=m()*.8+x*.25, y=hp(s,2)*.8+bd(s,1)*.6;
+      return y*(open?Math.exp(-t*13)*.8+Math.exp(-t*60)*.35:Math.exp(-t*75))*LVL.hat; },a,pan||0); };
+  const crash=(t0,a,len)=>{ a*=vr(); let p=0; const m=metal(2.3), hp=svfN(5500,.7); add(dr,t0,len||2.4,t=>{ const x=rnd(), v=x-p*.5; p=x;
+    return (v*.8+hp(m()*.7+x*.2,2)*.5)*Math.exp(-t*2.2)*LVL.crash; },a,0); };
+
+  // ── Extras Ultimate: todos opcionales ──
+  const fold=(x,g)=>Math.sin(x*g*1.5707963);                         // wavefolder: x → sin(x·g·π/2)
+  const wtT=[new Float32Array(256),new Float32Array(256)];            // tablas de ondas: 0 = seno, 1 = cuadrada
+  for(let i=0;i<256;i++){ wtT[0][i]=Math.sin(i/256*6.283185307179586); wtT[1][i]=i<128?1:-1; }
+  const wtSample=(ti,p,morph)=>{ const T=wtT[Math.max(0,Math.min(1,ti|0))], q=((p%1)+1)%1*256, i=Math.floor(q), fr=q-i, v=T[i]*(1-fr)+T[(i+1)%256]*fr; return v*(1-morph)+Math.sin(q/256*12.566370614359172)*morph; };
+  const combF=(time,fb)=>{ const size=Math.max(1,Math.floor(time*sr)), b=new Float32Array(size); let ptr=0; return x=>{ const o=b[ptr]; const w=x+o*fb; b[ptr]=isFinite(w)?w:0; ptr=(ptr+1)%size; return x+o*.5; }; };
+  const ppF=(bpm,beats,fb,mx)=>{ const d=Math.max(1,Math.floor(sr*(60/bpm)*beats)), size=d*2, bL=new Float32Array(size), bR=new Float32Array(size); let ptr=0;
+    return (xl,xr)=>{ const ri=(ptr-d+size)%size, ol=bL[ri], or_=bR[ri]; const wl=xl+or_*fb, wr=xr+ol*fb; bL[ptr]=isFinite(wl)?wl:0; bR[ptr]=isFinite(wr)?wr:0; ptr=(ptr+1)%size; return [xl*(1-mx)+ol*mx, xr*(1-mx)+or_*mx]; }; };
+
+  // ── sintetizador Evol: w 0=sierra 1=cuadrada 2=seno · det en cents · lp en Hz o función del tiempo ──
+  // Calibración de nivel frente al kit incluido (etapa 1): se ajusta con estas ganancias por onda.
+  const LEVEL=[1.02,1,1];
+  const TWO_PI=6.283185307179586, CENT=Math.LN2/1200;
+  // PolyBLEP: corrige el salto de una onda con aristas (p = fase 0–1, h = incremento de fase por muestra)
+  const blep=(p,h)=>{ if(p<h){ p/=h; return p+p-p*p-1; } if(p>1-h){ p=(p-1)/h; return p*p+p+p+1; } return 0; };
+  function syn(buf,t0,len,f,a,pan,o){
+    o=o||{}; const ch=o.character!==undefined?(CH[o.character]||null):chr;
+    const det=(o.det||(ch&&ch.det)||[0]).map(d=>ch&&ch.jit?d+ch.jit*rnd():d), D=det.length, w=o.w||0, atk=Math.max(.0005,o.atk||.004), rel=Math.max(.005,o.rel||.06), tot=len+rel;
+    const dlT=o.delay?(o.delayTail!=null?+o.delayTail:Math.min(2.5,(60/(o.bpm||api.BPM||120))*(o.delayBeats||.5)*5)):0;   // cola del delay: suena después de la nota
+    const s0=Math.max(0,Math.floor(t0*sr)), N=Math.min(Math.floor((tot+dlT)*sr),n-s0); if(N<=0) return;
+    const pw=Math.min(.95,Math.max(.05,o.pw==null?.5:o.pw)), sub=o.sub||0, nz=o.noise||0, dv=Math.min(1,Math.max(0,o.drive||0));
+    const filt=o.filt||'lp', fOn=filt!=='off', Q=Math.min(24,Math.max(.5,o.res||(ch&&ch.useQ&&o.Q)||(ch&&ch.res)||.7071)), k=1/Q;
+    const lpf=typeof o.lp==='function', lp0=lpf?0:(+o.lp||(ch&&ch.lp)||3000), kt=o.kt?Math.pow(f/261.63,o.kt):1;
+    const fe=o.fenv, feA=fe?+fe[0]||0:0, feD=fe?Math.max(.005,+fe[1]||.3):1;
+    const drift=(o.drift==null?(ch&&ch.drift!=null?ch.drift:3):o.drift)*CENT, spr=o.spread==null?(D>1?(ch&&ch.spread!=null?ch.spread:.45):0):o.spread;
+    // por voz: incremento de fase base, fase inicial, deriva lenta (seno de .07–.32 Hz con fase propia) y posición estéreo
+    const inc=new Float64Array(D), ph=new Float64Array(D), dph=new Float64Array(D), dst=new Float64Array(D), cur=new Float64Array(D), gl=new Float64Array(D), gr=new Float64Array(D);
+    for(let v=0;v<D;v++){
+      inc[v]=f*Math.pow(2,det[v]/1200)/sr; ph[v]=rnd()*.5+.5; dph[v]=(rnd()*.5+.5)*TWO_PI; dst[v]=TWO_PI*(.07+(rnd()*.5+.5)*.25)/sr; cur[v]=inc[v];
+      const pv=Math.max(-1,Math.min(1,(pan||0)+spr*(D>1?v/(D-1)*2-1:0))), th=(pv+1)*Math.PI/4; gl[v]=Math.cos(th)*1.414/D; gr[v]=Math.sin(th)*1.414/D;
+    }
+    const thc=((pan||0)+1)*Math.PI/4, cl=Math.cos(thc)*1.414, cr=Math.sin(thc)*1.414;   // sub y ruido van al centro de la nota
+    const wd=ch&&ch.wander||0, wph=wd?(rnd()*.5+.5)*TWO_PI:0, wr=TWO_PI*(.4+(wd?(rnd()*.5+.5):0)*.8)/sr, sat=ch&&ch.sat||0, cz=ch&&ch.bits?qz(ch):null, cz2=cz?qz(ch):null;
+    const amp=a*(ch&&ch.vari?1+ch.vari*rnd():1)*LEVEL[w>2?0:w], dk=Math.exp(-(o.dec||0)/sr), atkS=atk*sr, relS=Math.floor(rel*sr), rS=Math.max(0,Math.floor(tot*sr)-relS);
+    const eA=1/(1-Math.exp(-5)), sinc=f*.5/sr; let sph=0;
+    // estado del filtro (un SVF por canal) y coeficientes (se recalculan cada 16 muestras)
+    let a1=0,a2=0,a3=0, l1=0,l2=0,r1=0,r2=0, e=1, nzp=0;
+    // extras Ultimate (opcionales)
+    const wt=!!o.wavetable, wti=o.wtIndex||0, wmo=o.morph||0, rmF=+o.ringModFreq||0, amF=+o.amFreq||0, amD=o.amDepth==null?.5:+o.amDepth;
+    const lfoC=o.lfo===false?null:Array.isArray(o.lfo)?o.lfo:(o.lfo===true||o.lfoFreq!=null||o.lfoDepth!=null)?[o.lfoFreq!=null?+o.lfoFreq:.64,o.lfoDepth!=null?+o.lfoDepth:1.5]:((ch&&ch.lfo)||null);
+    const envS=o.envSens!=null?+o.envSens:((ch&&ch.envSens)||0), eAt=Math.exp(-1/(sr*((o.envAtk||5)/1000))), eRe=Math.exp(-1/(sr*((o.envRel||80)/1000))); let envv=0;
+    const cbOn=!!o.comb, cbL=cbOn?combF(o.combTime||.02,o.combFb==null?.35:o.combFb):null, cbR=cbOn?combF(o.combTime||.02,o.combFb==null?.35:o.combFb):null;
+    const dly=o.delay?ppF(o.bpm||api.BPM||120,o.delayBeats||.5,o.delayFb==null?.3:o.delayFb,o.delayMix==null?.25:o.delayMix):null;
+    const coef=(fc)=>{ if(!(fc>=20)) fc=20; if(fc>sr*.45) fc=sr*.45; const g=Math.tan(Math.PI*fc/sr); a1=1/(1+g*(g+k)); a2=g*a1; a3=g*a2; };
+    const out0=buf[0], out1=buf[1];
+    for(let i=0;i<N;i++){
+      if((i&15)===0){
+        const t=i/sr;
+        const lfoM=lfoC?Math.pow(2,lfoC[1]*Math.sin(6.283185307179586*lfoC[0]*t)/1200):1;
+        for(let v=0;v<D;v++) cur[v]=inc[v]*(1+drift*Math.sin(dph[v]+dst[v]*i))*lfoM;
+        if(fOn){ let fc=lpf?+o.lp(t):lp0; if(!isFinite(fc)) fc=lp0||3000; if(fe) fc*=Math.pow(2,feA*Math.exp(-t/feD)); if(envS) fc+=envv*envS; coef(fc*kt*(wd?1+wd*Math.sin(wph+wr*i):1)); }
+      }
+      let sl=0, sr_=0;
+      for(let v=0;v<D;v++){
+        let p=ph[v]+cur[v]; p-=Math.floor(p); ph[v]=p; const h=cur[v]; let s;
+        if(w===0) s=2*p-1-blep(p,h);
+        else if(w===1){ s=(p<pw?1:-1)+blep(p,h); let q=p-pw; if(q<0) q+=1; s-=blep(q,h); }
+        else s=Math.sin(TWO_PI*p);
+        if(wt) s=wtSample(wti,p,wmo);
+        if(rmF) s*=Math.sin(TWO_PI*rmF*i/sr); else if(amF) s*=1-amD+amD*Math.sin(TWO_PI*amF*i/sr);
+        sl+=s*gl[v]; sr_+=s*gr[v];
+      }
+      if(sub){ sph+=sinc; sph-=Math.floor(sph); const s=Math.sin(TWO_PI*sph)*sub; sl+=s*cl; sr_+=s*cr; }
+      if(nz){ const x=rnd(), y=x-nzp; nzp=x; sl+=y*nz*.5*cl; sr_+=y*nz*.5*cr; }
+      if(envS){ const ab=Math.abs(sl+sr_); envv=ab+(ab>envv?eAt:eRe)*(envv-ab); }
+      if(dv>0){ const gd=1+dv*5; sl=Math.tanh(sl*gd)/Math.tanh(gd*.5+.5); sr_=Math.tanh(sr_*gd)/Math.tanh(gd*.5+.5); }
+      if(fOn){
+        let v3=sl-l2, v1=a1*l1+a2*v3, v2=l2+a2*l1+a3*v3; l1=2*v1-l1; l2=2*v2-l2; sl=filt==='bp'?k*v1:filt==='hp'?sl-k*v1-v2:v2;
+        v3=sr_-r2; v1=a1*r1+a2*v3; v2=r2+a2*r1+a3*v3; r1=2*v1-r1; r2=2*v2-r2; sr_=filt==='bp'?k*v1:filt==='hp'?sr_-k*v1-v2:v2;
+      }
+      if(cbOn){ sl=cbL(sl); sr_=cbR(sr_); }
+      if(sat){ sl=Math.tanh(sl*(1+sat))/(1+sat); sr_=Math.tanh(sr_*(1+sat))/(1+sat); }
+      if(cz){ sl=cz(sl); sr_=cz2(sr_); }
+      e*=dk; const ea=i<atkS?(1-Math.exp(-5*i/atkS))*eA:1;
+      let er=1; if(i>=rS){ const x=(i-rS)/Math.max(1,relS); er=(Math.exp(-6.9*x)-.001)/.999; if(er<0) er=0; }
+      const g=amp*ea*e*er; let oL=sl*g, oR=sr_*g;
+      if(dly){ const q=dly(oL,oR); oL=q[0]; oR=q[1]; }
+      if(!isFinite(oL)) oL=0; if(!isFinite(oR)) oR=0;
+      out0[s0+i]+=oL; out1[s0+i]+=oR;
+    }
+  }
+  // campana / cajita de música: parciales inarmónicos que decaen a distinta velocidad
+  function bell(t0,m,a,pan,len){
+    const f=hz(m), L=len||1.4, P=[[1,2.5,1],[2.76,5,.35],[5.4,9,.15]];
+    add(mu,t0,L,t=>{ let s=0; for(const [r,d,g] of P) s+=Math.sin(6.2831853*f*r*t)*Math.exp(-t*d)*g; return s*Math.min(1,t*600); },a,pan);
+  }
+  // sílaba cantada tipo "chop": sierra filtrada por dos resonadores (formantes de la vocal)
+  const bp=(fc,Q)=>{ const w=2*Math.PI*fc/sr, al=Math.sin(w)/(2*Q), a0=1+al, b0=al/a0, b2=-al/a0, a1=-2*Math.cos(w)/a0, a2=(1-al)/a0;
+    let x1=0,x2=0,y1=0,y2=0; return x=>{ const y=b0*x+b2*x2-a1*y1-a2*y2; x2=x1; x1=x; y2=y1; y1=y; return y; }; };
+  const VOW={oh:[500,900],ah:[800,1200],ee:[300,2300],oo:[320,800]};
+  function chop(t0,len,m,a,pan,v){
+    const f=hz(m), F=VOW[v||'oh'], b1=bp(F[0],6), b2=bp(F[1],8); let ph=0; const L=len+.08;
+    add(mu,t0,L,t=>{ ph+=f*(1+.004*Math.sin(t*38))/sr; ph-=Math.floor(ph); const s=2*ph-1;
+      return (b1(s)*1.6+b2(s))*Math.min(1,t/.012)*Math.exp(-t*(2.2/len))*Math.min(1,(L-t)/.08); },a,pan);
+  }
+  // ── transiciones ──
+  function riser(t0,len,a){ let y=0; add(mu,t0,len,t=>{ const p=t/len, x=rnd(); y+=lpc(250+9000*p*p)*(x-y); return y*(.05+p*p*.9); },a,0); }
+  function sweep(t0,len,f0,f1,a){            // seno que sube de f0 a f1
+    const r=f1/f0, c=2*Math.PI*f0*len/Math.log(r);
+    add(mu,t0,len,t=>Math.sin(c*(Math.pow(r,t/len)-1))*(t/len)*(t/len),a,0);
+  }
+  // ── mezcla: sidechain (duckAt devuelve la ganancia de la música), saturación suave (o limitador), fundido, tope de nivel ──
+  // Con demoKit.master (o el preset pro/ultra) la saturación se cambia por un limitador suave continuo, y puede haber un delay en el bus.
+  function mix(duckAt){
+    const L=new Float32Array(n), R=new Float32Array(n), total=n/sr; let peak=0;
+    const soft=x=>x<-3?-1:x>3?1:x*(27+x*x)/(27+9*x*x);
+    const mst=demoKit.master||(chr&&chr.master==='maximizer'?{limit:'maximizer'}:null), lim=!!(mst&&mst.limit==='maximizer'), top=lim?.95:.92;
+    const maxim=x=>{ const a=x<0?-x:x; if(a<=1) return x; const y=1+.6366197723675814*Math.atan((a-1)*1.5707963267948966); return x<0?-y:y; };   // continuo y suave: sigue a x hasta 1 y se acerca a 2
+    const dly=mst&&mst.delay?ppF(mst.delay.bpm||api.BPM||140,mst.delay.beats||.75,mst.delay.fb==null?.35:mst.delay.fb,mst.delay.mix==null?.25:mst.delay.mix):null;
+    for(let i=0;i<n;i++){
+      const t=i/sr, g=duckAt(t), fade=t>total-.6?Math.max(0,(total-t)/.6):1;
+      let xl=(dr[0][i]+mu[0][i]*g)*.9, xr=(dr[1][i]+mu[1][i]*g)*.9;
+      if(dly){ const q=dly(xl,xr); xl=q[0]; xr=q[1]; }
+      L[i]=(lim?maxim(xl):soft(xl))*fade; R[i]=(lim?maxim(xr):soft(xr))*fade;
+      if(!isFinite(L[i])) L[i]=0; if(!isFinite(R[i])) R[i]=0;
+      const a=Math.max(Math.abs(L[i]),Math.abs(R[i])); if(a>peak) peak=a;
+    }
+    if(peak>top){ const k=top/peak; for(let i=0;i<n;i++){ L[i]*=k; R[i]*=k; } }
+    return {L,R,dur:total};
+  }
+  const api={n,dr,mu,rnd,hz,lpc,add,fold,kick,snare,clap,snap,hat,crash,syn,bell,chop,riser,sweep,mix};
+  return api;
+}
+// Quién soy: el estudio lo lee para anotarlo en los proyectos que se guardan con este kit.
+demoKit.info={id:'ultimate',name:'Ultimate',version:'1.0.0',stage:4,characters:['organico','digital','pro','ultra']};
+
+// ── FORMA MÉTRICA (igual que el kit incluido) ──
+demoKit.metric=function(sr,BPM,BARS,tail,seed){
+  const beat=60/BPM, bar=beat*4, K=demoKit(sr,BARS*bar+(tail==null?2.5:tail),seed);
+  const T=(b,p)=>b*bar+(p||0)*beat;
+  const duckBars=(arr,dk)=>t=>{ const b=Math.min(BARS-1,Math.floor(t/bar)); return 1-(t<BARS*bar?(arr[b]||0):0)*Math.exp(-(t%beat)/(dk||.13)); };
+  const rawMix=K.mix;
+  const mix=(d,dk)=>rawMix(typeof d==='function'?d:duckBars(d||[],dk));
+  return Object.assign(K,{BPM,BARS,beat,bar,T,duckBars,mix});
+};
+
+let B808 = null; const registerInstrument = d => { B808 = d; return d; };
+// ──🔊 Bajo 808 · plugin de instrumento para Demo Kit ──  v1.0
+// Bajo de una voz pensado para graves sostenidos y potentes: seno con golpe de tono al inicio (la «caída» del 808), sub una octava abajo,
+// armónicos por saturación (tanh, asimétrica o plegado) para que se oiga en bocinas chicas y tenga cuerpo entre 200 y 500 Hz,
+// y glide entre notas ligadas: si una nota empieza dentro de la ventana de la anterior, no hay nuevo ataque y el tono se desliza.
+// Se toca como un instrumento melódico (usa la escala y los acordes del estudio). Con glide activado la pista se vuelve monofónica.
+// Autoría: Ámbar (Claude Sonnet 5.5) con Brujo.
+registerInstrument((() => {
+  const TWO_PI = 6.283185307179586, clamp = (x, a, b) => x < a ? a : x > b ? b : x, hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const S = (sec, d) => (d.sec = sec, d);
+  const num = (k, label, min, max, step, def) => ({ k, label, min, max, step, def });
+  const choice = (k, label, opts, vals, def) => ({ k, label, type: 'choice', opts, vals, def });
+  const params = [
+    S('General', num('gain', 'Volumen', 0, 2, .01, 1)),
+    S('Tono', num('oct', 'Octava', -2, 2, 1, 0)), S('Tono', num('fino', 'Afinación (cents)', -50, 50, 1, 0)),
+    S('Golpe de tono', num('punch', 'Caída (semitonos)', 0, 24, .5, 7)), S('Golpe de tono', num('punchT', 'Duración de la caída (s)', .005, .4, .005, .05)),
+    S('Golpe de tono', num('clic', 'Clic', 0, 1, .01, .25)),
+    S('Envolvente', num('dec', 'Caída del volumen (s)', .05, 6, .01, 1.4)), S('Envolvente', num('sus', 'Sostenido', 0, 1, .01, .55)), S('Envolvente', num('rel', 'Relajación (s)', .02, 3, .01, .25)),
+    S('Glide', choice('glideMode', 'Glide', ['Apagado', 'Solo notas ligadas', 'Siempre (desde la nota anterior)'], ['off', 'ligado', 'siempre'], 'off')),
+    S('Glide', num('glide', 'Duración del glide (s)', .01, 1.5, .01, .12)), S('Glide', num('ventana', 'Ventana de unión (s)', 0, 1, .01, .12)),
+    S('Armónicos', num('drive', 'Saturación', 0, 1, .01, .45)), S('Armónicos', choice('tipo', 'Tipo de saturación', ['Suave (tanh)', 'Asimétrica (pares e impares)', 'Plegado (metálico)'], ['tanh', 'asim', 'fold'], 'tanh')),
+    S('Armónicos', num('h2', 'Segundo armónico', 0, 1, .01, 0)), S('Armónicos', num('h3', 'Tercer armónico', 0, 1, .01, 0)),
+    S('Sub', num('sub', 'Sub (una octava abajo)', 0, 1, .01, .35)),
+    S('Filtro', num('corte', 'Corte de agudos (Hz)', 150, 12000, 10, 2500))
+  ];
+  const DEF = {}; params.forEach(d => DEF[d.k] = d.def);
+  const P = o => Object.assign({}, DEF, o);
+  const presets = {
+    '808 clásico': P({}),
+    '808 largo con glide': P({ dec: 3.2, sus: .7, rel: .5, glideMode: 'ligado', glide: .18, ventana: .2, punch: 5 }),
+    '808 sucio': P({ drive: .85, tipo: 'asim', corte: 4200, punch: 12, punchT: .04, clic: .4, h2: .25 }),
+    'Sub suave': P({ drive: .08, punch: 3, punchT: .08, clic: .08, sub: .5, corte: 900, dec: 2, sus: .7 }),
+    'Bajo hip-hop corto': P({ dec: .45, sus: .15, rel: .12, punch: 9, punchT: .035, drive: .55, corte: 2000, sub: .3 }),
+    'Industrial plegado': P({ drive: .9, tipo: 'fold', h3: .35, corte: 6000, punch: 14, punchT: .03, clic: .5, dec: 1.1, sus: .6 }),
+    'Trap con deslizamiento': P({ dec: 2.4, sus: .8, rel: .4, glideMode: 'siempre', glide: .22, punch: 0, drive: .5, h2: .15 })
+  };
+  return {
+    id: 'bajo808', name: 'Bajo 808', version: '1.0', kind: 'melodic', cat: 'bajo', presetReset: true,
+    monoWhen: p => !!p && p.glideMode && p.glideMode !== 'off',
+    desc: 'Bajo de una voz para graves sostenidos: seno con caída de tono, sub una octava abajo, saturación para dar armónicos y glide entre notas ligadas. Presets: 808 clásico, largo con glide, sucio, Sub suave, hip-hop corto, Industrial plegado y Trap con deslizamiento.',
+    params, presets,
+    play(K, n) {
+      const p = n.p, sr = n.sr, g = (k, d) => p[k] == null ? d : +p[k], lk = n.link || {}, mode = p.glideMode || 'off', win = g('ventana', .12);
+      const cPrev = mode !== 'off' && lk.prevGap != null && (mode === 'siempre' ? lk.prevGap <= Math.max(win, 1.5) : lk.prevGap <= win) && lk.prevMidi != null;
+      const cNext = mode !== 'off' && lk.nextGap != null && lk.nextGap <= win;
+      const XF = .02, lead = cPrev ? Math.max(0, lk.prevGap) : 0, dec = Math.max(.05, g('dec', 1.4)), sus = clamp(g('sus', .55), 0, 1), rel = Math.max(.02, g('rel', .25));
+      const tail = cNext ? XF + .01 : Math.min(3.5, rel * 1.6 + .05), total = Math.ceil((lead + n.len + tail) * sr), acc = new Float32Array(total);
+      const midi = n.midi + 12 * Math.round(g('oct', 0)) + g('fino', 0) / 100, prevMidi = cPrev ? lk.prevMidi + 12 * Math.round(g('oct', 0)) + g('fino', 0) / 100 : midi;
+      const punch = cPrev ? 0 : g('punch', 7), punchT = Math.max(.005, g('punchT', .05)), glideT = Math.max(.01, g('glide', .12));
+      const drive = clamp(g('drive', .45), 0, 1), tipo = p.tipo || 'tanh', h2 = clamp(g('h2', 0), 0, 1), h3 = clamp(g('h3', 0), 0, 1), sub = clamp(g('sub', .35), 0, 1);
+      const clic = clamp(g('clic', .25), 0, 1), al = 1 - Math.exp(-TWO_PI * clamp(g('corte', 2500), 150, 12000) / sr), gd = 1 + drive * 8, norm = 1 / Math.tanh(gd);
+      let ph = 0, phs = 0, y1 = 0, y2 = 0, relLevel = -1;
+      for (let i = 0; i < total; i++) {
+        const t = i / sr - lead;                                           // t<0: tramo previo (nota anterior aún sonando, ya ligada)
+        let pitch = midi;
+        if (cPrev) { if (t < 0) pitch = prevMidi; else { const x = clamp(t / glideT, 0, 1); pitch = prevMidi + (midi - prevMidi) * (1 - Math.pow(1 - x, 3)); } }
+        else if (punch > 0 && t >= 0) pitch = midi + punch * Math.exp(-t / punchT);
+        const f = hz(pitch); ph += f / sr; phs += f * .5 / sr; if (ph >= 1) ph -= 1; if (phs >= 1) phs -= 1;
+        let s = Math.sin(TWO_PI * ph);
+        if (h2) s += h2 * .5 * Math.sin(TWO_PI * 2 * ph); if (h3) s += h3 * .4 * Math.sin(TWO_PI * 3 * ph);
+        if (sub) s += sub * Math.sin(TWO_PI * phs);
+        if (drive > 0) {
+          if (tipo === 'asim') { const v = s * gd * .5; s = (Math.tanh(v + .35) - Math.tanh(.35)) * norm * .9; }
+          else if (tipo === 'fold') { let v = s * (1 + drive * 3); v = ((v + 1) % 4 + 4) % 4; s = (v < 2 ? v : 4 - v) - 1; s *= .8; }
+          else s = Math.tanh(s * gd) * norm * .8;
+        }
+        y1 += al * (s - y1); y2 += al * (y1 - y2); s = y2;
+        if (clic > 0 && t >= 0 && t < .006) s += (K.rnd() * 2 - 1) * clic * .35 * (1 - t / .006);
+        let e;
+        if (t < 0) e = sus;
+        else if (t < n.len) e = cPrev ? sus : (t < .002 ? t / .002 : sus + (1 - sus) * Math.exp(-(t - .002) / (dec * .35)));
+        else { if (relLevel < 0) relLevel = cPrev ? sus : (n.len < .002 ? n.len / .002 : sus + (1 - sus) * Math.exp(-(n.len - .002) / (dec * .35)));
+          e = cNext ? relLevel * Math.max(0, 1 - (t - n.len) / XF) : relLevel * Math.exp(-(t - n.len) * 4.6 / rel); }
+        if (cPrev && t >= 0 && t < XF) e *= .5 + .5 * (t / XF);
+        acc[i] = s * e;
+      }
+      const nf = Math.min(total, Math.floor(.004 * sr)); for (let i = 0; i < nf; i++) acc[total - 1 - i] *= i / nf;
+      K.add(n.buf, n.t - lead, lead + n.len + tail, tt => acc[Math.round(tt * sr)] || 0, n.a * g('gain', 1) * .8, n.pan || 0);
+    }
+  };
+})());
+
+const p808 = {}; for (const p of B808.params) p808[p.k] = p.def;
+const sat = x => x / (1 + Math.abs(x)), sy = (o, g) => (K, n) => K.syn(K.mu, 0, n.len, n.hz, n.a * g, 0, o);
+const T = {
+  supersaw: sy({ det: [-20, -10, 0, 10, 20], atk: .004, rel: .12, w: 0, dec: 2.5, lp: t => 1500 + 5500 * Math.exp(-t * 9) }, .1),
+  pad: sy({ det: [-9, 9], atk: .5, rel: .5, w: 0, dec: 0, lp: 2600 }, .08),
+  pluck: sy({ det: [-6, 6], atk: .003, rel: .05, w: 0, dec: 6, lp: t => 900 + 4500 * Math.exp(-t * 14) }, .1),
+  cuerda: sy({ det: [-6, 6], atk: .003, rel: .05, w: 0, dec: 6, lp: t => 900 + 4500 * Math.exp(-t * 14) }, .1),   // DK 1 no tenía cuerda suelta: se compara con su pluck
+  campana: (K, n) => K.bell(0, n.midi, n.a * .1, 0, 1.4),
+  bajo808: (K, n) => B808.play(K, n),
+  reese(K, n) { const f = n.hz, sr = K.sr, inc = [-17, 0, 17].map(c => f * Math.pow(2, c / 1200) / sr), ph = inc.map(() => K.rnd() * .5 + .5), lfo = .5 / n.beat, L = n.len + .05; let y1 = 0, y2 = 0;
+    K.add(K.mu, 0, L, t => { let s = 0; for (let k = 0; k < 3; k++) { ph[k] += inc[k] * (1 + .002 * Math.sin(t * 2.1 + k)); ph[k] -= Math.floor(ph[k]); s += 2 * ph[k] - 1; } const c = K.lpc(260 + 1140 * (.5 + .5 * Math.sin(6.2831853 * lfo * t))); y1 += c * (s / 3 - y1); y2 += c * (y1 - y2); return sat(y2 * 2.2) * Math.min(1, t / .01) * Math.min(1, (L - t) / .05) * 1.2; }, n.a * .42, 0); },
+  bateria(K, n) { const a = n.a; [() => K.kick(0, a, { lo: 50, hi: 140, k: 35, dec: 8, len: .4, click: .3 }), () => K.snare(0, a * .85, { tone: 200, nd: 18, td: 26, len: .25 }), () => K.clap(0, a * .5), () => K.hat(0, a * .1, false, 0), () => K.hat(0, a * .1, true, 0), () => K.crash(0, a * .3, 2.4),
+    () => K.kick(0, a, { lo: 105, hi: 180, k: 22, dec: 7, len: .5, click: .1 }), () => K.add(K.dr, 0, .1, t => Math.sin(5529 * t) * Math.exp(-t * 70), a * .16, 0)][n.lane](); } };
+return { tiene: id => !!T[id], render(j, sr) {
+  const golpe = j.inst === 'bateria', K = demoKit(sr, (golpe ? .1 : Math.min(8, j.largo)) + (j.inst === 'campana' ? 1.5 : golpe ? 2.6 : .8), 7 + j.toma); K.sr = sr;
+  T[j.inst](K, { t: 0, len: j.largo, midi: j.m, lane: j.m, hz: 440 * Math.pow(2, (j.m - 69) / 12), a: 1, pan: 0, p: p808, buf: K.mu, sr, bpm: 60 / j.pulso, beat: j.pulso, bar: j.pulso * 4, note: { b: 0, l: 1, m: j.m, v: 1 }, link: null, chords: null });
+  const o = []; for (let c = 0; c < 2; c++) { const x = K.mu[c], d = K.dr[c]; for (let i = 0; i < x.length; i++) x[i] += d[i]; o.push(x); } return { L: o[0], R: o[1] }; } };
+})();
+
+// ═══ Demo Kit 2 · worker.js ═══  Trabajador: recibe notas y devuelve audio sin tocar la pantalla.
+if (typeof importScripts === 'function' && typeof document === 'undefined') {
+  if (typeof renderNota === 'undefined') importScripts('dsp.js', 'flavors.js', 'engine.js', '../instrumentos/esenciales.js', '../../referencia/dk1.js');
+  self.onmessage = e => { const d = e.data; try {
+    if (d.op === 'plugin') { instalaPlugin(d.codigo); self.postMessage({ id: d.id }); return; }
+    if (d.op === 'sala') { const o = crearSala(SABORES[d.sabor] || SABORES.cristal, d.sr); self.postMessage({ id: d.id, L: o[0], R: o[1] }, [o[0].buffer, o[1].buffer]); return; }
+    const t = performance.now(), o = renderNota(d.nota, d.sr); self.postMessage({ id: d.id, L: o.L, R: o.R, malo: o.malo, ms: performance.now() - t }, o.R ? [o.L.buffer, o.R.buffer] : [o.L.buffer]);
+  } catch (x) { self.postMessage({ id: d.id, error: x.message }); } };
+}
+
+</script>
+<script type="text/plain" id="plugin-ejemplo">
+// Plugin de ejemplo para Demo Kit 2. Súbelo con «Cargar plugin» y cámbiale el sabor: el código no cambia y el sonido sí.
+registerInstrument({
+  id: 'vidrio-soplado', nombre: 'Vidrio soplado', cat: 'mel', version: '1.0', ref: 67,
+  cola: p => p.suelta + .1,
+  params: [
+    { k: 'aire', nombre: 'Aire', def: .5 },
+    { k: 'vidrio', nombre: 'Vidrio', def: .5 },
+    { k: 'suelta', nombre: 'Soltar (s)', min: .1, max: 3, def: .9 }
+  ],
+  play(dk, n, p) {
+    const s = dk.osc({ onda: 'triangulo', f: t => n.f * (1 + .004 * Math.min(1, t) * Math.sin(t * 32)), voces: 3, abre: 8, ancho: .9 });
+    const soplo = dk.ruido({ estereo: 1 });
+    dk.filtro(soplo, { tipo: 'bp', corte: n.f * 2, q: 6 });
+    dk.mezcla(s, soplo, 1.6 * p.aire);
+    dk.filtro(s, { corte: t => n.f * (3 + 5 * Math.exp(-t * 4)), q: 1.4 });
+    dk.env(s, { a: .06, d: .5, s: .75, r: p.suelta, largo: n.largo });
+    const golpe = dk.modos({ f: n.f, parciales: [[2.32, .5, .5], [4.25, .35, .3], [6.63, .2, .18]] });
+    return dk.mezcla(s, golpe, p.vidrio * n.vel);
+  }
+});
+</script>
+
+<script>
+// ═══ Demo Kit 2 · music.js ═══  Acordes, conducción de voces y arreglo de prueba.
+// parseChord y voiceChord vienen de Demo Kit 1 sin cambios: ya funcionaban muy bien.
+const PC_NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], PC_FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const PC_OF={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function parseChord(sym){
+  let m=/^([A-G])([#b♯♭]?)(.*?)(?:\/([A-G])([#b♯♭]?))?$/.exec(String(sym).trim()); if(!m) return null;
+  const acc=a=>a==='#'||a==='♯'?1:a==='b'||a==='♭'?-1:0, root=((PC_OF[m[1]]+acc(m[2]))%12+12)%12, bass=m[4]?((PC_OF[m[4]]+acc(m[5]))%12+12)%12:null;
+  let rest=m[3].replace(/[()\s,]/g,''), third=4, fifth=7, seventh=null, sixth=false, ext=[], adds=[], maj=false, dim=false, power=false, alt=false;
+  const T=[ // [regex, acción]; el orden importa (los más largos primero)
+    [/^(maj|Maj|MAJ|Δ|∆|M)(?=\d)/,()=>{ maj=true; }], [/^(maj|Maj|MAJ|Δ|∆)/,()=>{}],
+    [/^(min|mi|m|-)/,()=>{ third=3; }], [/^(dim|°|o)/,()=>{ third=3; fifth=6; dim=true; }], [/^(ø|half)/,()=>{ third=3; fifth=6; seventh=10; }],
+    [/^(aug|\+)/,()=>{ fifth=8; }], [/^sus(2|4)?/,(x)=>{ third=x[1]==='2'?2:5; }], [/^add(2|4|6|9|11|13)/,(x)=>{ adds.push({2:2,4:5,6:9,9:14,11:17,13:21}[x[1]]); }],
+    [/^(b5|♭5|-5)/,()=>{ fifth=6; }], [/^(#5|♯5|\+5)/,()=>{ fifth=8; }], [/^(b9|♭9)/,()=>{ ext.push(13); }], [/^(#9|♯9)/,()=>{ ext.push(15); }],
+    [/^(#11|♯11)/,()=>{ ext.push(18); }], [/^(b13|♭13)/,()=>{ ext.push(20); }], [/^alt/,()=>{ alt=true; }],
+    [/^69/,()=>{ sixth=true; ext.push(14); }], [/^6/,()=>{ sixth=true; }],
+    [/^(13|11|9|7)/,(x)=>{ const n=+x[1]; seventh=maj?11:dim&&n===7?9:10; if(n>=9) ext.push(14); if(n===11) ext.push(17); if(n===13) ext.push(21); }],
+    [/^5/,()=>{ power=true; }] ];
+  while(rest){ let ok=false; for(const [re,fn] of T){ const x=re.exec(rest); if(x){ fn(x); rest=rest.slice(x[0].length); ok=true; break; } } if(!ok) return null; }
+  if(alt){ seventh=10; ext.push(13,15); fifth=6; }
+  const ivs=new Set([0]); if(!power) ivs.add(third); ivs.add(fifth); if(seventh!=null) ivs.add(seventh); if(sixth) ivs.add(9); for(const e of ext) ivs.add(e); for(const a of adds) ivs.add(a);
+  const arr=[...ivs].sort((a,b)=>a-b); return {sym:String(sym).trim(),root,bass,ivs:arr,pcs:[...new Set(arr.map(i=>(root+i)%12))]};
+}
+const VOICINGS=[['suave','Cerrado suave'],['fijo','Cerrado fijo'],['drop2','Abierto (drop 2)'],['drop24','Abierto (drop 2+4)'],['amplio','Amplio (orquestal)'],['alterna','Alternar cerrado/abierto']];
+// Un acorde → notas MIDI. `mode` (ver VOICINGS):
+//   suave   cerrado, con la inversión y octava más cercanas al acorde anterior (conducción de voces suave)
+//   fijo    cerrado, siempre en estado fundamental y cerca de do central: cada acorde y cada vuelta salen idénticos
+//   drop2   como «suave», pero la segunda nota desde arriba baja una octava
+//   drop24  la segunda y la cuarta desde arriba bajan una octava (con tríadas solo la segunda)
+//   amplio  notas del acorde repartidas en dos octavas (alternas suben una octava); con `noRoot` quita la fundamental, que ya toca el bajo
+//   alterna cerrado en los compases impares y drop 2 en los pares
+// Devuelve {ms, mean}: `mean` es el centro de la versión cerrada, para que la conducción de voces no se desvíe al abrir.
+function voiceChord(c,prev,mode,noRoot){
+  mode=mode||'suave'; let iv=c.ivs.slice(); if(iv.length>4){ const k=iv.findIndex(x=>x===7||x===6||x===8); if(k>0&&iv.length>4) iv.splice(k,1); } if(iv.length>5){ const k=iv.indexOf(17); if(k>0) iv.splice(k,1); }
+  const mean=v=>v.reduce((a,b)=>a+b,0)/v.length, closed=(ivs,r)=>ivs.map((x,i)=>c.root+x+(i<r?12:0)).sort((a,b)=>a-b);
+  let cl;
+  if(mode==='fijo'){ const v=closed(iv,0), sh=Math.round((prev-mean(v))/12)*12; cl=v.map(m=>m+sh); }
+  else { const cands=[]; for(let r=0;r<iv.length;r++){ const v=closed(iv,r), sh=Math.round((prev-mean(v))/12)*12; const ms=v.map(m=>m+sh); cands.push({ms,d:Math.abs(mean(ms)-prev)}); } cands.sort((a,b)=>a.d-b.d); cl=cands[0].ms; }
+  while(Math.min(...cl)<48) cl=cl.map(m=>m+12); while(Math.max(...cl)>84) cl=cl.map(m=>m-12);
+  const mc=mean(cl); let ms=cl.slice(), open=mode==='drop2'||mode==='drop24'||mode==='amplio'||(mode==='alterna'&&(c.bar||0)%2===1);
+  if(open){ const n=ms.length;
+    if(mode==='amplio'){ let pool=ms.slice(); if(noRoot){ const rp=((c.root%12)+12)%12, r=pool.filter(m=>((m%12)+12)%12!==rp); if(r.length>=2) pool=r; } ms=pool.map((m,i)=>i%2?m+12:m); }
+    else { if(n>=2) ms[n-2]-=12; if(mode==='drop24'&&n>=4) ms[n-4]-=12; }
+    ms.sort((a,b)=>a-b); while(Math.min(...ms)<40) ms=ms.map(m=>m+12); while(Math.max(...ms)>96) ms=ms.map(m=>m-12); }
+  return {ms,mean:mc};
+}
+
+const redondea = x => Math.round(x * 1e6) / 1e6;
+// «Am9 | Dm7 G7 | Cmaj7» → [{b (pulso), l, root, ivs, …}] para tantos compases de 4/4
+function progresion(texto, compases) {
+  const malos = [], T = String(texto).split('|').map(x => x.trim().split(/\s+/).filter(Boolean)).filter(x => x.length), out = []; if (!T.length) return { acordes: [], malos };
+  for (let c = 0; c < compases; c++) { const f = T[c % T.length]; f.forEach((s, i) => { const h = s === '%' ? null : parseChord(s); if (!h && s !== '%' && c < T.length) malos.push(s); const l = 4 / f.length; if (h) out.push(Object.assign({}, h, { b: c * 4 + i * l, l, bar: c })); else if (out.length) out[out.length - 1].l += l; }); }
+  return { acordes: out, malos };
+}
+// Arreglo de 16 compases con los ocho instrumentos, calculado a partir de los acordes. La misma semilla da siempre la misma versión.
+function arregla(texto, sem) {
+  const { acordes, malos } = progresion(texto, 16), r = semilla(sem * 7919 + 13), P = { supersaw: [], pad: [], reese: [], bajo808: [], campana: [], pluck: [], cuerda: [], bateria: [] };
+  const elige = a => a[Math.floor(r() * a.length)], nota = (q, b, l, m, v) => P[q].push({ b: redondea(b), l: redondea(l), m, v: v == null ? 1 : v }); if (!acordes.length) return { pistas: P, malos };
+  // motivo: un ritmo y un contorno que se repiten; el tercer compás responde al revés y el cuarto descansa
+  const ritmo = elige([[0, .75, 1.5, 2.5], [0, 1, 1.5, 2.25, 3], [.5, 1, 1.75, 2.5], [0, .5, 1.5, 2, 3]]), cont = ritmo.map(() => Math.floor(r() * 5) - 1), sube = elige([1, -1]), arp = elige([[0, 2, 1, 3, 2, 4, 3, 1], [0, 1, 2, 3, 4, 3, 2, 1], [4, 2, 3, 1, 2, 0, 1, 3]]), sinc = elige([[0, 1.5, 2.5], [0, .75, 2.5], [0, 1.5, 3]]), bombo = elige([[0, 2.5], [0, 1.75, 2.5], [0, .75, 2.5]]);
+  let prev = 62, mel = 74;
+  for (const c of acordes) {
+    const fuerte = c.bar >= 8, ritmico = c.bar >= 4, v = voiceChord(c, prev, 'suave'), ab = voiceChord(c, prev, 'amplio', true); prev = v.mean; const raiz = 28 + ((c.root - 4 + 12) % 12), fin = c.b + c.l;
+    if (!fuerte || c.bar >= 12) for (const m of ab.ms) nota('pad', c.b, c.l * .97, m, .8);
+    if (fuerte) for (const s of sinc) { const b = c.bar * 4 + s; if (b >= c.b && b < fin) for (const m of v.ms) nota('supersaw', b, Math.min(s === 0 ? 1.2 : .8, fin - b), m, s ? .85 : 1); }
+    const hu = [c.root % 12 + 40 - (c.root % 12 > 7 ? 12 : 0)], cu = [hu[0]].concat(ab.ms.map(m => m - 0)).slice(0, 5); if (!fuerte || c.bar % 4 === 3) for (let i = 0; i < c.l * 2; i++) nota('cuerda', c.b + i / 2, 1.4, cu[[0, 2, 3, 1, 4, 3, 2, 3][i % 8] % cu.length], i % 4 ? .65 : .95);
+    if (ritmico && !fuerte) { nota('bajo808', c.b, Math.min(2.2, c.l), raiz); if (c.l > 2.5) nota('bajo808', c.b + 2.5, 1.4, raiz + elige([0, 0, 12, 7]), .9); }
+    if (fuerte) { nota('reese', c.b, Math.min(1.4, c.l), raiz); if (c.l > 2) { nota('reese', c.b + 1.5, .9, raiz, .9); nota('reese', c.b + 2.5, 1.4, raiz + (c.bar % 4 === 3 ? 12 : 0)); } }
+    if (ritmico) { const e = v.ms.map(m => m + 12); for (let i = 0; i < c.l * 4; i++) if (fuerte || i % 4 !== 1) nota('pluck', c.b + i / 4, .22, e[arp[i % 8] % e.length] + (arp[i % 8] >= e.length ? 12 : 0), i % 4 ? .55 : .9); }
+    // melodía: en cada golpe del motivo, la nota del acorde más cercana a donde va el contorno
+    const q = c.bar % 4; if (q !== 3 || c.bar === 15) ritmo.forEach((t, i) => { const b = c.bar * 4 + t; if (b < c.b || b >= fin) return; const meta = 74 + (q === 2 ? -1 : 1) * sube * cont[i] * 3 + (q === 1 ? 2 : 0); let mejor = 0, d = 99; for (let m = 64; m < 89; m++) if (c.pcs.includes(m % 12)) { const x = Math.abs(m - meta) + .35 * Math.abs(m - mel); if (x < d) { d = x; mejor = m; } } mel = mejor; nota('campana', b, .5, mejor, i ? .75 : 1); });
+  }
+  for (let k = 4; k < 16; k++) { const o = k * 4, llena = k >= 8; for (const p of bombo) nota('bateria', o + p, .25, 0); nota('bateria', o + 1, .25, 1); nota('bateria', o + 3, .25, 1); if (llena) { nota('bateria', o + 1, .25, 2, .7); nota('bateria', o + 3, .25, 2, .8); }
+    for (let i = 0; i < 8; i++) nota('bateria', o + i / 2, .25, i === 7 && k % 2 ? 4 : 3, i % 2 ? .9 : .55); if (llena && k % 2) { nota('bateria', o + 3.25, .25, 3, .5); nota('bateria', o + 1.75, .25, 7, .6); } if (k % 4 === 3) { nota('bateria', o + 3.5, .25, 6, .8); nota('bateria', o + 3.75, .25, 6, .9); } if (k === 4 || k === 8 || k === 12) nota('bateria', o, .25, 5, .9); }
+  for (const k in P) P[k].sort((a, b) => a.b - b.b || a.m - b.m); return { pistas: P, malos };
+}
+</script>
+<script>
+// ═══ Demo Kit 2 · eco.js ═══  Ecosistema de melodías (sin pantalla). Nace del prototipo «Ecología de melodías» de Brujo.
+// Cada criatura es una frase corta con un papel (bajo, melodía, ritmo…). Vive si cabe en el acorde, combina con sus vecinas y deja respirar.
+// Compite solo contra las de su mismo papel: así nunca se come una familia a las demás y siempre hay capas.
+// Tiempo en «tics» (1/4 de pulso, 16 por compás). Genes: 16 alturas (−1 = silencio) sobre la base de su papel, o 16 golpes si es ritmo.
+const PAPELES = {
+  bajo:    { nombre: 'Bajo',    color: '#ff8f5c', inst: ['bajo808', 'reese'], paso: 2, base: 28, alto: 12, dens: .3,  max: 7,  cupo: 10, raiz: true, salto: 5 },
+  cama:    { nombre: 'Colchón', color: '#7f9bff', inst: ['pad', 'supersaw'],  paso: 2, base: 62, alto: 14, dens: .16, max: 16, cupo: 9, acorde: true, salto: 4 },
+  cuerda:  { nombre: 'Cuerda',  color: '#e8c06a', inst: ['cuerda'],           paso: 2, base: 45, alto: 19, dens: .62, max: 5,  cupo: 10, salto: 6, tonos: 4 },
+  pluck:   { nombre: 'Pluck',   color: '#63e0c0', inst: ['pluck'],            paso: 1, base: 67, alto: 17, dens: .55, max: 1,  cupo: 10, salto: 5, tonos: 4 },
+  melodia: { nombre: 'Melodía', color: '#f584d4', inst: ['campana'],          paso: 2, base: 69, alto: 17, dens: .4,  max: 4,  cupo: 12, salto: 4, tonos: 4 },
+  ritmo:   { nombre: 'Ritmo',   color: '#c9d2e8', inst: ['bateria'],          paso: 1, golpes: [0, 1, 2, 3, 3, 4, 6, 7], dens: .62, max: 1, cupo: 9 } };
+const GENES = 16, VECINO = .19;
+// qué tan bien suenan dos notas a la vez, por distancia en semitonos (tabla del prototipo; el unísono rinde poco para evitar clones)
+const CONSUENA = [.15, -1, -.35, .7, .8, .6, -.8, 1, .6, .7, 0, -.6];
+// dónde le queda a cada golpe dentro del compás (tic 0–15)
+const GUSTO = { 0: t => ({ 0: 1, 8: .6, 10: .55, 6: .35, 14: .2 })[t] ?? (t === 4 || t === 12 ? -.9 : -.45), 1: t => t === 4 || t === 12 ? 1 : t === 15 || t === 7 ? .05 : -.6, 2: t => t === 4 || t === 12 ? .75 : -.6, 3: t => t % 2 ? .22 : .5, 4: t => t === 14 || t === 6 ? .6 : t % 4 === 2 ? .45 : -.4, 6: t => t > 12 ? .3 : -.5, 7: t => t % 2 || t === 6 ? .38 : -.15 };
+
+// El terreno: la progresión escrita, con la escala que le toca a cada acorde
+function crearTerreno(texto) {
+  const lim16 = progresion(texto, 1).acordes.length ? String(texto).split('|').filter(x => x.trim()).length : 0; if (!lim16) return null;
+  let compases = lim16; if (compases % 2) compases *= 2; while (compases < 4) compases *= 2; compases = Math.min(16, compases);
+  const A = progresion(texto, compases).acordes; if (!A.length) return null; const MAYOR = [0, 2, 4, 5, 7, 9, 11]; let mejor = -1, ton = 0;
+  for (let r = 0; r < 12; r++) { let s = (A[0].root === r || A[0].root === (r + 9) % 12) ? .5 : 0; for (const a of A) for (const p of a.pcs) if (MAYOR.includes((p - r + 12) % 12)) s++; if (s > mejor) { mejor = s; ton = r; } }
+  const tics = compases * 16, de = new Uint8Array(tics); A.forEach((a, k) => { for (let t = Math.round(a.b * 4); t < Math.min(tics, Math.round((a.b + a.l) * 4)); t++) de[t] = k;
+    const E = new Set(MAYOR.map(x => (x + ton) % 12)); for (const p of a.pcs) if (!E.has(p)) { for (const v of [(p + 1) % 12, (p + 11) % 12]) if (!a.pcs.includes(v)) E.delete(v); E.add(p); }
+    a.cerca = new Uint8Array(128); a.tono = new Uint8Array(128); for (let m = 0; m < 128; m++) { a.tono[m] = a.pcs.includes(m % 12) ? 1 : 0; for (let d = 0; d < 12; d++) { if (E.has(((m - d) % 12 + 12) % 12)) { a.cerca[m] = m - d; break; } if (E.has((m + d) % 12)) { a.cerca[m] = m + d; break; } } } });
+  return { id: texto + '|' + compases, compases, tics, A, de, ton };
+}
+
+class Ecosistema {
+  constructor(sem, terreno) { this.terreno = terreno; this.caos(sem); }
+  r() { let t = (this.est = (this.est + 0x6D2B79F5) | 0); t = Math.imul(t ^ t >>> 15, 1 | t); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  azar(n) { return Math.floor(this.r() * n); }
+  gen1(P) { return this.r() > P.dens * 1.15 ? -1 : P.golpes ? P.golpes[this.azar(P.golpes.length)] : this.azar(P.alto + 1); }
+  cria(papel, x, y, g) { const P = PAPELES[papel]; return Object.assign({ id: ++this.ids, papel, x, y, vx: (this.r() - .5) * .012, vy: (this.r() - .5) * .012, e: 1, edad: 0, max: 40 + this.azar(70), apt: 0, arm: 0, mimo: 0, fijo: false, tuya: 0 }, g || { n: Array.from({ length: GENES }, () => this.gen1(P)), inst: P.inst[this.azar(P.inst.length)], lin: ++this.lins }); }
+  caos(sem) { this.sem = sem; this.est = Math.imul(sem, 2654435761) | 0; this.ids = 0; this.lins = 0; this.gen = 0; this.hist = []; this.orgs = []; this.muros = this.muros || []; for (const p in PAPELES) for (let i = 0; i < PAPELES[p].cupo; i++) this.orgs.push(this.cria(p, this.r(), this.r())); this.evalua(); }
+
+  // de genes a notas reales sobre el terreno: [{t, m, l}] y qué suena en cada tic
+  lee(o) {
+    const T = this.terreno; if (o.leido === T.id) return o; const P = PAPELES[o.papel], N = T.tics, ev = [], son = new Int16Array(N).fill(-1);
+    for (let t = 0; t < N; t += P.paso) { const g = o.n[(t / P.paso) % GENES]; if (g < 0) continue; if (P.golpes) { ev.push({ t, m: g, l: 1 }); son[t] = g; continue; }
+      const a = T.A[T.de[t]], b = P.raiz ? P.base + ((a.root - P.base) % 12 + 12) % 12 - (g > 7 ? 12 : 0) : P.base; let l = P.paso; while (l < P.max && t + l < N && o.n[((t + l) / P.paso) % GENES] < 0 && T.de[t + l] === T.de[t]) l += P.paso;
+      const m = a.cerca[b + g]; ev.push({ t, m, l }); for (let k = 0; k < l && t + k < N; k++) son[t + k] = m; }
+    o.ev = ev; o.son = son; o.ini = new Uint8Array(N); for (const e of ev) o.ini[e.t] = 1; o.leido = T.id; return o;
+  }
+  cruza(a, b) { const L = (p, q, c) => (q.x - p.x) * (c.y - p.y) - (q.y - p.y) * (c.x - p.x); for (const m of this.muros) for (let i = 1; i < m.length; i++) { const c = m[i - 1], d = m[i]; if (L(a, b, c) * L(a, b, d) < 0 && L(c, d, a) * L(c, d, b) < 0) return true; } return false; }
+
+  propio(o) {   // lo que depende solo de ella
+    const P = PAPELES[o.papel], T = this.terreno, n = o.n; let k = 0, rep = 0, mitad = 0; for (let i = 0; i < GENES; i++) if (n[i] >= 0) k++; if (!k) return -1.5;
+    const d = k / GENES, aire = 1 - Math.min(1.6, Math.abs(d - P.dens) / (P.dens * .55)); let s = .3 * aire;
+    for (let i = 0; i < 8; i++) { if (n[i] >= 0 || n[i + 8] >= 0) { mitad++; if (n[i] === n[i + 8]) rep++; } } rep = mitad ? rep / mitad : 0; s += .16 * (1 - Math.abs(rep - .6) / .6);      // que se recuerde, sin ser un disco rayado
+    if (P.golpes) { let g = 0; for (let i = 0; i < GENES; i++) if (n[i] >= 0) g += GUSTO[n[i]](i); return s + g / k + (n[0] === 0 ? .15 : 0); }
+    let ac = 0, w = 0, sal = 0, ns = 0, pv = null; const dist = new Set();
+    for (const e of o.ev) { const p = e.t % 16, f = p === 0 ? 1 : p === 8 ? .75 : p % 4 === 0 ? .5 : .2, ton = T.A[T.de[e.t]].tono[e.m]; ac += f * (ton ? 1 : p % 4 === 0 ? -.8 : 0); w += f; if (pv != null) { const x = Math.abs(e.m - pv); sal += x > P.salto ? Math.min(2, (x - P.salto) / 5) : 0; ns++; } pv = e.m; dist.add(e.m); }
+    s += .55 * ac / w - .22 * (ns ? sal / ns : 0); if (P.tonos && dist.size < P.tonos) s -= .14 * (P.tonos - dist.size); if (P.raiz) s += n[0] === 0 ? .4 : n[0] < 0 ? -.3 : 0; if (o.papel === 'cama') s += n[0] >= 0 ? .2 : -.2; return s;
+  }
+  par(o, b) {   // cómo se llevan dos vecinas
+    const T = this.terreno, A = PAPELES[o.papel], B = PAPELES[b.papel]; let s = 0, k = 0, junto = 0, tot = 0;
+    if (A.golpes || B.golpes) { if (A.golpes && B.golpes) { for (let t = 0; t < 16; t++) if (o.son[t] >= 0) { tot++; if (o.son[t] === b.son[t]) junto++; } return { v: tot ? .15 - .5 * junto / tot : 0, c: null }; }
+      const r = A.golpes ? o : b, m = A.golpes ? b : o; for (let t = 0; t < T.tics; t++) if (m.ini[t]) { tot++; if (r.son[t] === 0 || r.son[t] === 1) junto++; } return { v: tot ? (m.papel === 'bajo' ? .5 : .1) * junto / tot : 0, c: null }; }
+    for (let t = 0; t < T.tics; t++) { if (o.ini[t]) { tot++; if (b.ini[t]) junto++; } const x = o.son[t], y = b.son[t]; if (x < 0 || y < 0) continue; if (!o.ini[t] && !b.ini[t]) continue; const d = Math.abs(x - y); let v = CONSUENA[d % 12]; if (d < 3 && o.papel !== b.papel) v -= .3; s += v; k++; }
+    const c = k ? s / k : 0, hueco = tot ? 1 - junto / tot : 0; return { v: .6 * c * Math.min(1, k / 6) + .28 * hueco, c: k ? c : null };       // premia entrar en los huecos de la otra
+  }
+  evalua() {
+    const O = this.orgs; for (const o of O) this.lee(o); let ga = 0;
+    for (const o of O) { let s = 0, w = 0, c = 0, nc = 0, pj = null, dj = 9; for (const b of O) { if (b === o) continue; const d = Math.hypot(o.x - b.x, o.y - b.y); if (d > VECINO * 1.7 || this.cruza(o, b)) continue; if (b.papel === o.papel && d - b.e * .05 < dj) { dj = d - b.e * .05; pj = b; } if (d > VECINO) continue; const q = this.par(o, b); s += q.v; w++; if (q.c != null) { c += q.c; nc++; } }
+      o.pareja = pj; o.arm = nc ? c / nc : 0; ga += o.arm; o.apt = this.propio(o) + (w ? s / w : 0) + (o.mimo > 0 ? .5 : 0); }
+    this.arm = ga / O.length;
+  }
+  hijo(a, b) {
+    const P = PAPELES[a.papel], c = 1 + this.azar(GENES - 1), n = a.n.map((v, i) => i < c ? v : b.n[i]); let tu = a.tuya * c / GENES + b.tuya * (1 - c / GENES);
+    for (let i = 0; i < GENES; i++) if (this.r() < .045) { n[i] = this.r() < .5 && n[i] >= 0 && !P.golpes ? lim(n[i] + this.azar(7) - 3, 0, P.alto) : this.gen1(P); tu *= 1 - 1 / GENES; }
+    const q = this.r(); if (q < .05) for (let i = 0; i < 8; i++) n[i + 8] = n[i]; else if (q < .08) n.unshift(n.pop()); else if (q < .12 && !P.golpes) { const k = this.azar(5) - 2; for (let i = 0; i < GENES; i++) if (n[i] >= 0) n[i] = lim(n[i] + k, 0, P.alto); }
+    return { n, inst: this.r() < .06 ? P.inst[this.azar(P.inst.length)] : a.inst, lin: a.lin, tuya: tu };
+  }
+  junto(o, g) { const c = this.cria(o.papel, lim(o.x + (this.r() - .5) * .16, .02, .98), lim(o.y + (this.r() - .5) * .16, .02, .98), g); if (this.cruza(o, c)) { c.x = o.x; c.y = o.y; } return c; }
+  generacion() {
+    this.gen++; this.evalua(); const nuevas = [];
+    for (const p in PAPELES) {
+      const P = PAPELES[p]; let F = this.orgs.filter(o => o.papel === p); const media = F.reduce((s, o) => s + o.apt, 0) / (F.length || 1);
+      for (const o of F) { o.edad++; if (o.mimo > 0) o.mimo--; o.e = Math.min(2.2, o.e + (o.apt - media) * .42 - .006); if (o.fijo) o.e = Math.max(o.e, .9); if (o.e > 1.55) { o.e -= .75; nuevas.push(this.junto(o, this.hijo(o, o.pareja || o))); } }
+      F = F.filter(o => o.fijo || o.e > 0 && o.edad < o.max).concat(nuevas.splice(0)); const tope = Math.round(P.cupo * 1.35);
+      if (F.length > tope) F = F.sort((a, b) => (b.fijo - a.fijo) || (b.e - a.e)).slice(0, Math.max(tope, F.filter(o => o.fijo).length));
+      while (F.length < P.cupo * .85) { const a = F.length ? F.reduce((m, o) => { const q = F[this.azar(F.length)]; return q.apt > m.apt ? q : m; }, F[this.azar(F.length)]) : null; F.push(a && this.r() < .8 ? this.cria(p, this.r(), this.r(), this.hijo(a, F[this.azar(F.length)])) : this.cria(p, this.r(), this.r())); }
+      this.orgs = this.orgs.filter(o => o.papel !== p).concat(F);
+    }
+    // espacio personal: las del mismo papel se apartan un poco, así cada zona del mapa tiene de todo
+    for (const o of this.orgs) { let ax = 0, ay = 0; for (const b of this.orgs) { if (b === o || b.papel !== o.papel) continue; const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy); if (d < .26 && d > 1e-6) { ax += dx / d * (1 - d / .26); ay += dy / d * (1 - d / .26); } } ax += (o.x < .1) - (o.x > .9); ay += (o.y < .1) - (o.y > .9); o.vx = lim(o.vx * .96 + ax * .0012, -.012, .012); o.vy = lim(o.vy * .96 + ay * .0012, -.012, .012); }
+    for (const o of this.orgs) { if (o.fijo) continue; const q = { x: o.x + o.vx, y: o.y + o.vy }; if (this.cruza(o, q)) { o.vx *= -1; o.vy *= -1; } else { o.x = q.x; o.y = q.y; } if (o.x < .02 || o.x > .98) { o.vx *= -1; o.x = lim(o.x, .02, .98); } if (o.y < .02 || o.y > .98) { o.vy *= -1; o.y = lim(o.y, .02, .98); } }
+    for (const o of this.orgs) this.lee(o); this.hist.push(this.arm); if (this.hist.length > 400) this.hist = this.hist.filter((_, i) => i % 2);
+  }
+  // quién suena: por papel, la más cercana al oído; si ya sonaba y sigue dentro, se queda (para que la música no brinque)
+  oye(oido) { const v = {}; for (const o of this.orgs) { const d = Math.hypot(o.x - oido.x, o.y - oido.y); if (d > oido.r) { o.suena = false; continue; } const q = d - (o.suena ? .1 : 0) - (o.fijo ? .05 : 0); if (!v[o.papel] || q < v[o.papel].q) v[o.papel] = { o, q }; } for (const o of this.orgs) o.suena = false; const L = Object.values(v).map(x => x.o); for (const o of L) o.suena = true; return L; }
+  // criaturas → pistas de notas (pulsos), listas para tocar, cosechar o exportar
+  partitura(L) {
+    const T = this.terreno, S = {}; for (const o of L) { this.lee(o); const P = PAPELES[o.papel], A = S[o.inst] = S[o.inst] || [];
+      for (const e of o.ev) { const p = e.t % 16, v = P.golpes ? (e.m === 3 ? (p % 4 ? .55 : .8) : p % 8 === 0 || p === 4 || p === 12 ? 1 : .75) : p % 8 === 0 ? 1 : p % 4 === 0 ? .85 : .68, b = e.t / 4, l = P.golpes ? .25 : redondea(e.l / 4 * (o.papel === 'cama' ? .98 : .92));
+        A.push({ b, l, m: e.m, v }); if (P.acorde) { const a = T.A[T.de[e.t]]; let k = 0; for (let m = e.m - 3; m > e.m - 20 && k < 3; m--) if (a.tono[m]) { A.push({ b, l, m, v: v * .85 }); k++; m -= 2; } } } }
+    for (const k in S) S[k].sort((a, b) => a.b - b.b || a.m - b.m); return S;
+  }
+  cambiaTerreno(T) { this.terreno = T; this.evalua(); }
+  foto() { const c = o => { const q = Object.assign({}, o); for (const k of ['pareja', 'ev', 'son', 'ini', 'leido', 'suena']) delete q[k]; return q; }; return { v: 1, sem: this.sem, est: this.est, ids: this.ids, lins: this.lins, gen: this.gen, hist: this.hist, muros: this.muros, orgs: this.orgs.map(c) }; }
+  revela(f) { if (!f || f.v !== 1 || !Array.isArray(f.orgs) || !f.orgs.every(o => PAPELES[o.papel] && Array.isArray(o.n) && o.n.length === GENES)) throw new Error('ese mundo no se puede leer'); Object.assign(this, JSON.parse(JSON.stringify(f))); this.evalua(); }
+}
+</script>
+<script>
+// ═══ Demo Kit 2 · acordes.js ═══  Mapa hexagonal de notas y criadero de progresiones (sin pantalla).
+// En el mapa, a la derecha de cada nota está su quinta y arriba a la derecha su tercera mayor. Así todo acorde mayor o menor
+// son tres hexágonos que se tocan, y dos acordes cercanos comparten notas: por eso caminar corto suena suave.
+// (Es la red de Euler, el Tonnetz; la idea de componer sobre hexágonos llegó por el trabajo de Áureo Puerta Carreño.)
+const notaHex = (q, r) => ((q * 7 + r * 4) % 12 + 12) % 12;
+function crearPanal(cols, filas, tono) {   // la tónica queda al centro
+    // hexágonos de punta arriba; x,y en anchos de hexágono, con la fila 0 abajo
+  const rc = Math.floor(filas / 2), qc = Math.floor(cols / 2) - Math.floor(rc / 2) - 1, mueve = (tono || 0) - notaHex(qc, rc) + 12, H = [], K = new Map(); for (let r = 0; r < filas; r++) for (let c = 0; c < cols; c++) { const q = c - Math.floor(r / 2) - 1, h = { q, r, pc: (notaHex(q, r) + mueve) % 12, x: c + (r % 2) / 2, y: (filas - 1 - r) * .866 }; H.push(h); K.set(q + ',' + r, h); }
+  const T = []; for (const h of H) { const d = K.get((h.q + 1) + ',' + h.r), a = K.get(h.q + ',' + (h.r + 1)), b = K.get((h.q + 1) + ',' + (h.r - 1)); for (const [z, menor] of [[a, false], [b, true]]) if (d && z) T.push({ root: h.pc, menor, hex: [h, z, d], x: (h.x + d.x + z.x) / 3, y: (h.y + d.y + z.y) / 3 }); }
+  return { H, T, ancho: cols + .5, alto: (filas - 1) * .866 + 1.155 };
+}
+const ESCALAS = { 'Mayor': [0, 2, 4, 5, 7, 9, 11], 'Menor': [0, 2, 3, 5, 7, 8, 10], 'Dórica': [0, 2, 3, 5, 7, 9, 10], 'Frigia': [0, 1, 3, 5, 7, 8, 10], 'Lidia': [0, 2, 4, 6, 7, 9, 11], 'Mixolidia': [0, 2, 4, 5, 7, 9, 10] };
+const triada = a => [a.root, (a.root + (a.menor ? 3 : 4)) % 12, (a.root + 7) % 12];
+// se escribe con bemoles si la escala mayor que tiene las mismas notas lleva bemoles
+const esBemol = (tono, escala) => [1, 3, 5, 8, 10].includes((tono + ({ 'Menor': 3, 'Dórica': 10, 'Frigia': 8, 'Lidia': 7, 'Mixolidia': 5 }[escala] || 0)) % 12);
+function nombra(a, tono, escala, riqueza) {    // riqueza 0 tríada · 1 séptima · 2 novena (solo si cabe en la escala)
+  const S = new Set(ESCALAS[escala].map(x => (x + tono) % 12)), n = (esBemol(tono, escala) || !S.has(a.root) ? PC_FLAT : PC_NAMES)[a.root];      // lo que se sale de la escala, con bemol
+  if (!riqueza) return n + (a.menor ? 'm' : '');
+  const dom = !a.menor && !S.has((a.root + 11) % 12), nov = riqueza > 1 && S.has((a.root + 2) % 12); return n + (a.menor ? 'm' : dom ? '' : 'maj') + (nov ? '9' : '7');
+}
+// qué tan natural se siente cada salto de raíz (en semitonos hacia arriba)
+const SALTOS = [-.7, .15, .55, .5, .35, 1, -.3, .5, .55, .6, .5, .1];
+
+class Criadero {
+  constructor(o) { this.gustan = []; this.fuera = []; Object.assign(this, { tono: 9, escala: 'Menor', largo: 4, aventura: .25, sem: 1 }); this.nace(o); }
+  r() { let t = (this.est = (this.est + 0x6D2B79F5) | 0); t = Math.imul(t ^ t >>> 15, 1 | t); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  azar(n) { return Math.floor(this.r() * n); }
+  nace(o) { Object.assign(this, o); this.est = Math.imul(this.sem, 2654435761) | 0; this.gen = 0; this.abc(); this.pob = Array.from({ length: 70 }, () => Array.from({ length: this.largo }, () => this.azar(this.A.length))); this.mide(); }
+  abc() {   // el alfabeto: los 24 acordes, cada uno con cuánto se sale de la escala (0–3 notas)
+    const S = new Set(ESCALAS[this.escala].map(x => (x + this.tono) % 12)); this.A = []; for (let r = 0; r < 12; r++) for (const menor of [false, true]) { const a = { root: r, menor }; a.pcs = triada(a); a.sale = a.pcs.filter(p => !S.has(p)).length; if (this.escala === 'Menor' && r === (this.tono + 7) % 12 && !menor) a.sale = .3; this.A.push(a); }
+    const m = !['Mayor', 'Lidia', 'Mixolidia'].includes(this.escala); this.casa = this.A.findIndex(a => a.root === this.tono && a.menor === m); this.dentro = this.A.map((a, i) => a.sale < 1 ? i : -1).filter(i => i >= 0);
+  }
+  gen1() { return this.r() < .75 ? this.dentro[this.azar(this.dentro.length)] : this.azar(this.A.length); }
+  juzga(g) {
+    const n = g.length, av = this.aventura; let s = 0, fuera = 0; for (let i = 0; i < n; i++) { const a = this.A[g[i]], b = this.A[g[(i + 1) % n]], com = a.pcs.filter(p => b.pcs.includes(p)).length, d = (b.root - a.root + 12) % 12;
+      s += (1 - .55 * av) * SALTOS[d] + (.35 + .5 * av) * (com / 2) * (com === 3 ? -.5 : 1); fuera += a.sale; if (com === 0 && d !== 2 && d !== 10) s -= .35; }
+    s /= n; const f = fuera / n; s -= Math.abs(f - av * av * .75) * (1.7 - .9 * av); s += g[0] === this.casa ? .35 : 0; if (!g.includes(this.casa)) s -= .45;                    // que tenga casa
+    const u = this.A[g[n - 1]], c = (u.root - this.tono + 12) % 12; if (g[0] === this.casa && g[n - 1] !== this.casa) s += { 7: u.menor ? .12 : .3, 5: .18, 10: .2, 1: .22, 2: .1, 8: .08 }[c] || 0;   // y que den ganas de volver
+    const car = { 'Dórica': 9, 'Frigia': 1, 'Lidia': 6, 'Mixolidia': 10 }[this.escala]; if (car != null && g.some(i => this.A[i].pcs.includes((this.tono + car) % 12))) s += .28;      // que se oiga la nota que hace especial al modo
+    const dis = new Set(g).size; s -= .22 * Math.max(0, (n === 4 ? 3.6 : 5) - dis); if (n === 8) s += (g[0] === g[4] ? .1 : 0) + (g[1] === g[5] ? .1 : 0) - (g[2] === g[6] && g[3] === g[7] ? .3 : 0);      // pregunta y respuesta
+    for (const q of this.gustan) s += .3 * this.parecido(g, q) / this.gustan.length; for (const q of this.fuera) if (this.parecido(g, q) > .7) s -= .8; return s;
+  }
+  parecido(a, b) { let k = 0; const n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) if (a[i] === b[i]) k++; return k / n; }
+  mide() { this.n = this.pob.map(g => ({ g, s: this.juzga(g) })); for (const x of this.n) { let c = 0; for (const y of this.n) if (y !== x && this.parecido(x.g, y.g) >= .75) c++; x.f = x.s - .035 * c; } this.n.sort((a, b) => b.f - a.f); }        // las copias se estorban: se conserva la variedad
+  generacion() {
+    this.gen++; const V = this.n, el = () => { let m = V[this.azar(V.length)]; for (let i = 0; i < 2; i++) { const q = V[this.azar(V.length)]; if (q.f > m.f) m = q; } return m.g; }, N = V.slice(0, 8).map(x => x.g);
+    while (N.length < 70) { const a = el(), b = el(), c = 1 + this.azar(this.largo - 1), g = a.map((v, i) => i < c ? v : b[i]); for (let i = 0; i < g.length; i++) if (this.r() < .09) g[i] = this.gen1(); if (this.r() < .06) g.push(g.shift()); if (this.r() < .05) { const i = this.azar(g.length), j = this.azar(g.length); [g[i], g[j]] = [g[j], g[i]]; } N.push(g); }
+    this.pob = N; this.mide();
+  }
+  mejores(k) { const O = []; for (const x of this.n.slice().sort((a, b) => b.s - a.s)) { if (O.every(y => this.parecido(x.g, y) <= .5)) O.push(x.g); if (O.length === k) break; } return O; }
+  escribe(g, riqueza) { return g.map(i => nombra(this.A[i], this.tono, this.escala, riqueza)).join(' | '); }
+}
+</script>
+<script>
+// ═══ Demo Kit 2 · player.js ═══  Fábrica de notas (trabajadores + caché) y mezclador en vivo (Web Audio).
+// Una nota se calcula una vez y se reutiliza. Volumen, paneo, silencio, sala y color son nodos: moverlos no recalcula nada.
+class Fabrica {
+  constructor(sr) {
+    this.sr = sr; this.pend = new Map(); this.cola = []; this.libres = []; this.num = 0; this.hilos = []; this.plugins = []; this.ms = 0; this.hechas = 0;
+    const N = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1)), nuc = document.getElementById('nucleo');
+    try { for (let i = 0; i < N; i++) { const w = nuc ? new Worker(URL.createObjectURL(new Blob([nuc.textContent], { type: 'text/javascript' }))) : new Worker('src/core/worker.js'); w.onmessage = e => this.llega(w, e.data); w.onerror = e => { e.preventDefault && e.preventDefault(); this.sinHilos(); }; this.hilos.push(w); this.libres.push(w); } } catch (x) { this.sinHilos(); }
+  }
+  sinHilos() { if (this.solo) return; this.solo = true; for (const w of this.hilos) w.terminate(); this.hilos = []; this.libres = []; for (const t of this.pend.values()) this.cola.unshift(t); this.pend.clear(); this.bombea(); }   // sin trabajadores (archivo local): se calcula aquí, por turnos
+  pide(msg, prio) { return new Promise((ok, mal) => { this.cola.push({ msg, prio: prio || 0, ok, mal, n: this.num++ }); if (!this.prog) { this.prog = true; Promise.resolve().then(() => { this.prog = false; this.bombea(); }); } }); }
+  bombea() {
+    if (this.cola.length > 1) this.cola.sort((a, b) => a.prio - b.prio || a.n - b.n);
+    if (this.solo) { if (this.turno || !this.cola.length) return; this.turno = true; setTimeout(() => { const t0 = performance.now(); while (this.cola.length && performance.now() - t0 < 24) { const t = this.cola.shift(), m = t.msg; try { const a = performance.now(); if (m.op === 'sala') { const o = crearSala(SABORES[m.sabor] || SABORES.cristal, m.sr); t.ok({ L: o[0], R: o[1] }); } else { const o = renderNota(m.nota, m.sr); this.ms += performance.now() - a; this.hechas++; t.ok(o); } } catch (x) { t.mal(x); } } this.turno = false; this.bombea(); }, 0); return; }
+    while (this.libres.length && this.cola.length) { const w = this.libres.pop(), t = this.cola.shift(), id = ++this.num; t.msg.id = id; t.w = w; this.pend.set(id, t); w.postMessage(t.msg); }
+  }
+  llega(w, d) { const t = this.pend.get(d.id); if (!t) return; this.pend.delete(d.id); this.libres.push(w); if (d.ms != null) { this.ms += d.ms; this.hechas++; } d.error ? t.mal(new Error(d.error)) : t.ok(d); this.bombea(); }
+  descarta(f) { this.cola = this.cola.filter(t => { if (f(t)) { t.mal(new Error('descartada')); return false; } return true; }); }
+  plugin(codigo) { const I = instalaPlugin(codigo); for (const w of this.hilos) w.postMessage({ op: 'plugin', codigo, id: 0 }); return I; }
+}
+
+const curva = (g, N) => { const c = new Float32Array(N || 1025); for (let i = 0; i < c.length; i++) { const x = i / (c.length - 1) * 2 - 1; c[i] = g > 0 ? Math.tanh(x * (1 + 2.5 * g)) / Math.pow(1 + 2.5 * g, .6) : x; } return c; };
+const techo = (() => { const c = new Float32Array(4097); for (let i = 0; i < 4097; i++) { const x = (i / 4096 * 2 - 1) * 2, a = Math.abs(x); c[i] = Math.sign(x) * (a < .7 ? a : .7 + .27 * Math.tanh((a - .7) / .27)); } return c; })();
+
+class Grafo {   // sirve igual para el contexto en vivo y para exportar (OfflineAudioContext)
+  constructor(ctx, proy, sala) {
+    this.ctx = ctx; this.osc = []; const F = SABORES[proy.sabor] || SABORES.cristal, legado = proy.sabor === 'dk1', M = legado ? Object.assign({}, F.master, { agudos: 0, empuje: 0, nivel: 1.32 }) : F.master, g = v => { const x = ctx.createGain(); x.gain.value = v; return x; }, bq = (t, f, v) => { const b = ctx.createBiquadFilter(); b.type = t; b.frequency.value = f; if (v != null) b.gain.value = v; else b.Q.value = .6; return b; };
+    this.bus = g(1); const lo = bq('lowshelf', 110, M.graves), hi = bq('highshelf', 6000, M.agudos), sh = ctx.createWaveShaper(), co = ctx.createDynamicsCompressor(), li = ctx.createWaveShaper(); this.sal = g(1);
+    sh.curve = curva(M.empuje); sh.oversample = '2x'; co.threshold.value = M.umbral; co.ratio.value = M.razon; co.knee.value = 12; co.attack.value = .012; co.release.value = .16; li.curve = techo; li.oversample = '2x'; this.nivel = g(.7 * M.nivel); const mitad = g(.5);
+    this.bus.connect(lo).connect(hi).connect(sh).connect(co).connect(this.nivel).connect(mitad).connect(li).connect(this.sal);      // «mitad»: el techo trabaja en el rango ±2
+    this.sala = ctx.createConvolver(); this.sala.normalize = false; if (sala) { const b = ctx.createBuffer(2, sala.L.length, ctx.sampleRate); b.copyToChannel(sala.L, 0); b.copyToChannel(sala.R, 1); this.sala.buffer = b; } this.sala.connect(this.bus);
+    if (M.soplido) { const n = ctx.sampleRate * 3 | 0, b = ctx.createBuffer(2, n, ctx.sampleRate), r = semilla(5); for (let c = 0; c < 2; c++) { const x = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const w = r() * 2 - 1; y += .3 * (w - y); x[i] = y; } } const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; this.sop = g(0); s.connect(this.sop); this.sop.connect(this.bus); s.start(); this.osc.push(s); this.sopNiv = M.soplido; }
+    this.p = {}; for (const t of proy.pistas) {
+      const I = INSTR[t.inst], id = t.sabor || proy.sabor, C = (id === 'dk1' ? {} : (SABORES[id] || F).pista[I.cat]) || {}, e = g(1), pan = ctx.createStereoPanner(), vol = g(0), duck = g(1), env = g(0); let x = e;
+      if (C.lp) x = x.connect(bq('lowpass', C.lp));
+      if (C.wow) { const d = ctx.createDelay(.05); d.delayTime.value = .012; for (const [f, a] of [[.6, .0011], [5.3, .00009]]) { const o = ctx.createOscillator(), k = g(a); o.frequency.value = f; o.connect(k).connect(d.delayTime); o.start(); this.osc.push(o); } x = x.connect(d); }
+      if (C.coro) { const sale = g(1), seco = g(1 - C.coro * .35); x.connect(seco).connect(sale); const mz = ctx.createChannelMerger(2), sp = ctx.createChannelSplitter(2); x.connect(sp); [0, 1].forEach(c => { const d = ctx.createDelay(.05), o = ctx.createOscillator(), k = g(c ? -.0021 : .0021); d.delayTime.value = c ? .0085 : .0068; o.frequency.value = .55; o.connect(k).connect(d.delayTime); o.start(); this.osc.push(o); sp.connect(d, c); d.connect(mz, 0, 1 - c); }); const mo = g(C.coro); mz.connect(mo).connect(sale); x = sale; }
+      x.connect(pan).connect(vol).connect(duck).connect(this.bus); duck.connect(env).connect(this.sala); this.p[t.id] = { e, pan, vol, duck, env };
+    }
+    this.mueve(proy, true);
+  }
+  mueve(proy, ya) { const solo = proy.pistas.some(t => t.solo), t0 = this.ctx.currentTime; for (const t of proy.pistas) { const n = this.p[t.id]; if (!n) continue; const pon = (p, v) => ya ? p.value = v : p.setTargetAtTime(v, t0, .015); pon(n.vol.gain, t.mudo || solo && !t.solo ? 0 : t.vol); pon(n.pan.pan, t.pan || 0); pon(n.env.gain, t.sala || 0); } }
+  suena(id, buf, t, gana) { const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = buf; g.gain.value = gana; s.connect(g).connect(this.p[id].e); s.onended = () => { s.disconnect(); g.disconnect(); }; s.start(Math.max(t, this.ctx.currentTime)); return { s, g }; }
+  bombazo(proy, t) { for (const x of proy.pistas) { const c = INSTR[x.inst].cat, d = c === 'perc' ? 0 : c === 'bajo' ? .75 : c === 'acomp' ? .6 : .35; if (!d || !this.p[x.id]) continue; const g = this.p[x.id].duck.gain; g.setTargetAtTime(1 - d * proy.bombea, t, .006); g.setTargetAtTime(1, t + .05, .1); } }
+  muere(t) { const c = this.ctx.currentTime; this.sal.gain.setTargetAtTime(0, c, t / 4); setTimeout(() => { for (const o of this.osc) try { o.stop(); } catch (x) {} this.sal.disconnect(); this.sala.disconnect(); this.bus.disconnect(); for (const k in this.p) { const n = this.p[k]; n.duck.disconnect(); n.env.disconnect(); n.e.disconnect(); } try { this.sala.buffer = null; } catch (x) {} }, t * 1500 + 100); }
+}
+
+class Reproductor {
+  constructor() { this.cache = new Map(); this.ultima = new Map(); this.salas = new Map(); this.bytes = 0; this.vivas = new Set(); this.fijas = new Set(); this.prox = new Set(); this.toca = false; }
+  abre() { if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); this.fab = new Fabrica(this.ctx.sampleRate); setInterval(() => this.limpia(), 2500); this.vista = this.ctx.createAnalyser(); this.vista.fftSize = 2048; this.vista.connect(this.ctx.destination); } if (this.ctx.state !== 'running') this.ctx.resume(); }
+  // qué hay que calcular para que suene una nota (la fuerza va en 3 capas de timbre; el volumen exacto se aplica al tocar)
+  pedido(proy, t, n, i) {
+    const F = SABORES[t.sabor || proy.sabor], sb = t.sabor || proy.sabor, pu = 60 / proy.bpm, golpe = INSTR[t.inst].golpe, capa = n.v > .8 ? 1 : n.v > .6 ? .75 : .5, L = golpe ? 0 : Math.round(n.l * pu * 200) / 200, de = n.de == null ? null : n.de;
+    const nota = { inst: t.inst, p: t.p, m: n.m, largo: L, vel: capa, toma: i % (F ? F.vari : 3), sabor: sb, pulso: pu, de }; return { nota, k: [t.inst, INSTR[t.inst].rev, JSON.stringify(t.p), n.m, L, capa, nota.toma, sb, INSTR[t.inst].usaPulso === false ? 0 : pu, de].join('|'), base: [t.id, n.m, capa].join('|') };
+  }
+  trae(q, prio) { let c = this.cache.get(q.k); if (c) { c.uso = performance.now(); this.cache.delete(q.k); this.cache.set(q.k, c); return c.p; }
+    c = { buf: null, uso: performance.now() }; c.p = this.fab.pide({ op: 'nota', nota: q.nota, sr: this.ctx.sampleRate }, prio).then(o => { const b = this.ctx.createBuffer(o.R ? 2 : 1, o.L.length, this.ctx.sampleRate); b.copyToChannel(o.L, 0); if (o.R) b.copyToChannel(o.R, 1); c.buf = b; c.n = o.L.length * (o.R ? 8 : 4); this.bytes += c.n; this.ultima.set(q.base, b); return b; }, x => { this.cache.delete(q.k); throw x; }); c.p.catch(() => {}); this.cache.set(q.k, c); return c.p; }
+  // La memoria sigue a la música: se queda lo que está en la partitura y en el teclado; lo que dejó de usarse (criaturas extintas,
+  // sabores anteriores) espera un rato en la despensa, por si vuelve, y luego se suelta. Si hace falta otra vez, se recalcula en milisegundos.
+  limpia() {
+    const ya = performance.now(), usa = new Set(), bases = new Set(), tope = ((navigator.deviceMemory || 4) <= 4 || matchMedia('(pointer:coarse)').matches ? 24 : 64) * 1048576; for (const e of this.ev || []) { usa.add(e.k); bases.add(e.base); }
+    let sobra = 0; const V = []; for (const [k, c] of this.cache) { if (!c.buf || usa.has(k) || this.fijas.has(k) || this.prox.has(k)) continue; V.push([k, c]); sobra += c.n; }
+    for (const [k, c] of V) { const edad = ya - (c.uso || 0); if (edad < 4000) continue; if (edad > 30000 || sobra > tope) { this.cache.delete(k); this.bytes -= c.n; sobra -= c.n; } }      // van de la más vieja a la más nueva
+    for (const k of this.ultima.keys()) if (!bases.has(k)) this.ultima.delete(k);
+  }
+  sala(sb) { if (!this.salas.has(sb)) this.salas.set(sb, this.fab.pide({ op: 'sala', sabor: sb, sr: this.ctx.sampleRate }, -5)); return this.salas.get(sb); }
+  lista(proy) { const L = []; for (const t of proy.pistas) { const cu = new Map(); let pv = null; const lig = t.inst === 'bajo808'; for (const n of proy.notas[t.id] || []) { const i = cu.get(n.m) || 0; cu.set(n.m, i + 1); const de = lig && pv && pv.b + pv.l > n.b - .02 && pv.m !== n.m ? pv.m : null; L.push(Object.assign({ t, b: n.b, v: n.v, bombo: t.inst === 'bateria' && n.m === 0 }, this.pedido(proy, t, { m: n.m, l: n.l, v: n.v, de }, i))); pv = n; } } return L.sort((a, b) => a.b - b.b); }
+  async prepara(proy, desde, avisa) { const L = this.lista(proy), T = proy.compases * 4, ds = new Map(); for (const e of L) { const d = (e.b - desde + T) % T; if (!ds.has(e.k) || d < ds.get(e.k).d) ds.set(e.k, { e, d }); } this.prox = new Set(ds.keys()); let h = 0; const N = ds.size; const ps = [...ds.values()].map(({ e, d }) => this.trae(e, d).then(() => { h++; avisa && avisa(h, N); }, x => { h++; if (x.message !== 'descartada') this.fallo && this.fallo(e.t, x); })), cerca = [...ds.values()].map((v, i) => v.d < 8 ? ps[i] : null).filter(Boolean); return { L, cerca: Promise.all(cerca), todo: Promise.all(ps) }; }
+  async monta(proy) { const s = await this.sala(proy.sabor), g = new Grafo(this.ctx, proy, s); g.sal.connect(this.vista); if (this.grafo) { g.sal.gain.value = 0; g.sal.gain.setTargetAtTime(1, this.ctx.currentTime, .03); this.grafo.muere(.12); } this.grafo = g; if (g.sop) g.sop.gain.setTargetAtTime(this.toca ? g.sopNiv : 0, this.ctx.currentTime, .1); return g; }
+  // cambio completo (sabor, acordes, plugin): prepara lo nuevo mientras suena lo viejo y entonces cambia
+  async cambia(proy, avisa) { const v = this.ver = (this.ver || 0) + 1; this.fab.descarta(t => t.msg.op === 'nota'); const r = await this.prepara(proy, this.pulso(), avisa); await r.cerca; if (v !== this.ver) return false; await this.monta(proy); if (v !== this.ver) return false; this.ev = r.L; this.proy = proy; this.calla(.05); if (this.toca) this.busca(this.agendado || this.ctx.currentTime); return true; }
+  // cambio de un control: lo que falte suena con la versión anterior hasta que llegue la nueva
+  retoca(proy) { this.fab.descarta(t => t.msg.op === 'nota' && t.prio >= 0); this.prepara(proy, this.pulso()).then(r => { this.ev = r.L; }); }
+  // partitura nueva sobre la marcha (ecosistema): sigue sonando la anterior hasta tener lista la que viene
+  async renueva(proy) { const v = this.ver = (this.ver || 0) + 1; this.fab.descarta(t => t.msg.op === 'nota' && t.prio >= 0); const T = proy.compases * 4, r = await this.prepara(proy, this.pulso() % T); await r.cerca; if (v !== this.ver || !this.toca) return; const p = Math.max(0, (this.agendado - this.t0) * this.proy.bpm / 60); if (proy.compases !== this.proy.compases) this.t0 = this.agendado - (p % T) * 60 / this.proy.bpm; this.ev = r.L; this.proy = proy; this.busca(this.agendado); }
+  pulso() { if (!this.toca) return 0; const T = this.proy.compases * 4; return Math.max(0, (this.ctx.currentTime - this.t0) * this.proy.bpm / 60) % T; }
+  async inicia(proy, avisa) { this.abre(); if (!await this.cambia(proy, avisa)) return; this.toca = true; this.t0 = this.ctx.currentTime + .12; this.agendado = this.t0; this.i = 0; this.vuelta = 0; if (this.grafo.sop) this.grafo.sop.gain.setTargetAtTime(this.grafo.sopNiv, this.ctx.currentTime, .1); clearInterval(this.reloj); this.reloj = setInterval(() => this.agenda(), 30); this.agenda(); }
+  busca(t) { const T = this.proy.compases * 4, p = Math.max(0, (t - this.t0) * this.proy.bpm / 60); this.vuelta = Math.floor(p / T + 1e-9); const r = p - this.vuelta * T; this.i = this.ev.findIndex(e => e.b >= r - 1e-6); if (this.i < 0) { this.i = 0; this.vuelta++; } }
+  agenda() { if (!this.toca) return; if (!this.ev.length) { this.agendado = this.ctx.currentTime + .05; return; } const pu = 60 / this.proy.bpm, T = this.proy.compases * 4, hasta = this.ctx.currentTime + (document.hidden ? 1.4 : .32); let x = 0;
+    if (this.agendado < this.ctx.currentTime - .3) { this.agendado = this.ctx.currentTime; this.busca(this.agendado); }
+    while (x++ < 600) { const e = this.ev[this.i % this.ev.length], t = this.t0 + (this.vuelta * T + e.b) * pu; if (t >= hasta) break; const c = this.cache.get(e.k), b = c && c.buf || this.ultima.get(e.base); if (c) c.uso = performance.now(); else this.trae(e, 0); if (b && this.grafo.p[e.t.id]) { const s = this.grafo.suena(e.t.id, b, t, Math.pow(e.v, 1.3)); s.t = t; this.vivas.add(s); if (this.vivas.size > 56) { const v = this.vivas.values().next().value, c0 = this.ctx.currentTime; v.g.gain.setTargetAtTime(0, c0, .03); try { v.s.stop(c0 + .2); } catch (x) {} this.vivas.delete(v); } const fin = s.s.onended; s.s.onended = () => { fin(); this.vivas.delete(s); }; if (e.bombo) this.grafo.bombazo(this.proy, t); } if (++this.i >= this.ev.length) { this.i = 0; this.vuelta++; } } this.agendado = Math.max(this.agendado, hasta); }
+  calla(t) { const c = this.ctx.currentTime; for (const v of this.vivas) if (v.t > c) { try { v.s.stop(); } catch (x) {} } else { v.g.gain.setTargetAtTime(0, c, t / 3); try { v.s.stop(c + t * 2); } catch (x) {} } this.vivas.clear(); if (this.toca) this.agendado = c; }
+  para() { if (!this.toca) return; this.toca = false; clearInterval(this.reloj); this.calla(.06); if (this.grafo.sop) this.grafo.sop.gain.setTargetAtTime(0, this.ctx.currentTime, .05); for (const k in this.grafo.p) { const g = this.grafo.p[k].duck.gain; g.cancelScheduledValues(0); g.setTargetAtTime(1, this.ctx.currentTime, .02); } }
+  async tecla(proy, t, m, v) { this.abre(); const q = this.pedido(proy, t, { m, l: 3 * proy.bpm / 60, v: v || 1 }, this.vez = (this.vez || 0) + 1), h = { on: true }; if (!this.grafo || this.gs !== proy.sabor) { await this.monta(proy); this.gs = proy.sabor; } const b = await this.trae(q, -10), g = this.grafo; if (!h.on && !INSTR[t.inst].golpe) return h; h.x = g.suena(t.id, b, this.ctx.currentTime, 1); return h; }
+  suelta(h, t) { if (!h) return; h.on = false; if (h.x && !INSTR[t.inst].golpe) { const c = this.ctx.currentTime, r = lim((t.p.suelta || t.p.dura || .15) * .3, .04, .5); h.x.g.gain.setTargetAtTime(0, c, r); h.x.s.stop(c + r * 8); } }
+  async exporta(proy) { this.abre(); const r = await this.prepara(proy, 0); await r.todo; const sr = this.ctx.sampleRate, pu = 60 / proy.bpm, dur = proy.compases * 4 * pu + 5, c = new OfflineAudioContext(2, Math.ceil(dur * sr), sr), g = new Grafo(c, proy, await this.sala(proy.sabor)); g.sal.connect(c.destination); if (g.sop) g.sop.gain.value = g.sopNiv; for (const e of r.L) { const b = await this.trae(e, 0); g.suena(e.t.id, b, .05 + e.b * pu, Math.pow(e.v, 1.3)); if (e.bombo) g.bombazo(proy, .05 + e.b * pu); } return c.startRendering(); }
+}
+function wav(b) { const L = b.getChannelData(0), R = b.getChannelData(1), n = L.length, d = new DataView(new ArrayBuffer(44 + n * 4)), w = (o, s) => { for (let i = 0; i < s.length; i++) d.setUint8(o + i, s.charCodeAt(i)); }, r = semilla(9), q = x => Math.round(lim(x * 32767 + r() - r(), -32768, 32767)); w(0, 'RIFF'); d.setUint32(4, 36 + n * 4, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 2, true); d.setUint32(24, b.sampleRate, true); d.setUint32(28, b.sampleRate * 4, true); d.setUint16(32, 4, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, n * 4, true); for (let i = 0; i < n; i++) { d.setInt16(44 + i * 4, q(L[i]), true); d.setInt16(46 + i * 4, q(R[i]), true); } return d.buffer; }
+
+// MIDI estándar (una pista por instrumento; la batería va al canal 10): sirve para llevar una cosecha a Demo Kit 1 o a cualquier estudio
+function midi(proy) {
+  const txt = s => [...new TextEncoder().encode(s)], vlq = n => { const o = [n & 127]; while (n >>= 7) o.unshift(n & 127 | 128); return o; }, trozo = (id, d) => [...txt(id), d.length >>> 24, d.length >>> 16 & 255, d.length >>> 8 & 255, d.length & 255, ...d], GM = [36, 38, 39, 42, 46, 49, 45, 37], us = Math.round(6e7 / proy.bpm);
+  const P = [[0, 255, 81, 3, us >> 16, us >> 8 & 255, us & 255, 0, 255, 88, 4, 4, 2, 24, 8, 0, 255, 47, 0]]; let canal = 0;
+  for (const t of proy.pistas) { const N = proy.notas[t.id] || []; if (!N.length) continue; const perc = !!INSTR[t.inst].golpe, c = perc ? 9 : canal === 9 ? ++canal : canal, nom = txt(INSTR[t.inst].nombre), E = []; if (!perc) canal = Math.min(15, canal + 1); for (const n of N) { const m = perc ? GM[n.m] || 37 : n.m, a = Math.round(n.b * 480), b = Math.max(a + 1, Math.round((n.b + n.l) * 480)); E.push([a, 1, [144 | c, m, Math.max(1, Math.round(n.v * 105))]], [b, 0, [128 | c, m, 0]]); } E.sort((x, y) => x[0] - y[0] || x[1] - y[1]); let u = 0; const d = [0, 255, 3, nom.length, ...nom]; for (const [k, , x] of E) { d.push(...vlq(k - u), ...x); u = k; } d.push(0, 255, 47, 0); P.push(d); }
+  return new Uint8Array([...trozo('MThd', [0, 1, 0, P.length, 1, 224]), ...P.flatMap(d => trozo('MTrk', d))]);
+}
+</script>
+<script>
+// ═══ Demo Kit 2 · app.js ═══  La página de prueba: sabores, acordes, mezcla, controles y teclado.
+{
+const $ = i => document.getElementById(i), nuevo = (t, a, ...h) => { const e = document.createElement(t); for (const k in a || {}) k.startsWith('on') ? e.addEventListener(k.slice(2), a[k]) : k === 'texto' ? e.textContent = a[k] : k === 'clase' ? e.className = a[k] : e.setAttribute(k, a[k]); e.append(...h); return e; };
+const DK1 = { nombre: 'DK 1', color: '#8a93ad', desc: 'Referencia: el kit Ultimate de antes, a igual volumen. Los controles no lo mueven, y en vez de Cuerda suena su pluck.' }, sab = k => SABORES[k] || DK1;
+const VOL = { supersaw: .62, pad: .5, reese: .85, bajo808: 1, campana: .5, pluck: .34, cuerda: .55, bateria: .95 }, SALA = { supersaw: .22, pad: .35, campana: .4, pluck: .25, cuerda: .25, bateria: .06 }, PAN = { pluck: .22, cuerda: -.18 };
+const P = { modo: 'arreglo', sabor: 'cristal', bpm: 112, bombea: .6, compases: 16, prog: 'Am9 | Fmaj7 | C | G6', sem: 1, pistas: ORDEN.map(id => ({ id, inst: id, p: porDefecto(INSTR[id]), vol: VOL[id], sala: SALA[id] || 0, pan: PAN[id] || 0, mudo: false, solo: false, sabor: null })), notas: {} }, R = new Reproductor(), LS = 'demokit2-v1';
+let sel = P.pistas[0], oct = 60;
+try { const g = JSON.parse(localStorage.getItem(LS) || 'null'); if (g) { for (const k of ['bpm', 'bombea', 'sem']) if (Number.isFinite(g[k])) P[k] = g[k]; if (typeof g.prog === 'string') P.prog = g.prog; if (SABORES[g.sabor]) P.sabor = g.sabor; if (g.modo === 'eco') P.quiere = 'eco'; for (const t of P.pistas) { const x = g.pistas && g.pistas[t.id]; if (x) { for (const k in t.p) if (Number.isFinite(x.p[k])) t.p[k] = x.p[k]; for (const k of ['vol', 'sala', 'pan']) if (Number.isFinite(x[k])) t[k] = x[k]; if (SABORES[x.sabor]) t.sabor = x.sabor; } } } } catch (x) {}
+let tg; const guarda = () => { clearTimeout(tg); tg = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify({ sabor: P.sabor, modo: P.modo === 'eco' ? 'eco' : 'arreglo', bpm: P.bpm, bombea: P.bombea, sem: P.sem, prog: P.prog, pistas: Object.fromEntries(P.pistas.map(t => [t.id, { p: t.p, vol: t.vol, sala: t.sala, pan: t.pan, sabor: t.sabor }])) })); } catch (x) {} }, 400); };
+const dice = t => { $('estado').textContent = t; };
+R.fallo = (t, x) => dice(INSTR[t.inst].nombre + ' falló: ' + x.message);
+const CAB = window.CAB = { P, R, $, nuevo, dice, eco: null, modo: null };
+function compone() { const a = arregla(P.prog, P.sem); if (a.malos.length) dice('No entiendo «' + [...new Set(a.malos)].join('», «') + '». Prueba con algo como Am7 | Dm7 G7 | Cmaj7.'); const hay = Object.values(a.pistas).some(x => x.length); if (!hay || a.malos.length) return false; if (CAB.eco && CAB.eco.terreno() && P.modo === 'eco') return true; pon(a.pistas, 16); return true; }
+// reparte una partitura {instrumento: notas} entre las pistas
+function pon(S, compases) { P.compases = compases; for (const t of P.pistas) P.notas[t.id] = (t.deMelodia ? S.campana : S[t.id]) || []; if (CAB.eco) CAB.eco.rollo(); }
+const foto = () => Object.assign({}, P, { notas: Object.assign({}, P.notas), pistas: P.pistas });      // el reproductor conserva la partitura con la que empezó
+const avance = txt => { const t0 = performance.now(); return (h, n) => { if (h < n && performance.now() - t0 > 250) dice(txt + ' ' + Math.round(100 * h / n) + ' %'); if (h === n && n) dice(sab(P.sabor).nombre + ': ' + n + ' sonidos distintos, listos en ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s.'); }; };
+async function actualiza(txt) { guarda(); if (!R.toca) return; try { await R.cambia(foto(), avance(txt)); R.gs = P.sabor; } catch (x) { dice('Error: ' + x.message); } }
+
+function pintaSabor() { const s = sab(P.sabor); document.documentElement.style.setProperty('--a', s.color); $('desc').textContent = s.desc; [...$('sabores').children].forEach(b => { b.classList.toggle('on', b.dataset.k === P.sabor); b.setAttribute('aria-pressed', b.dataset.k === P.sabor); }); }
+for (const k of [...Object.keys(SABORES), 'dk1']) $('sabores').append(nuevo('button', { 'data-k': k, style: '--c:' + sab(k).color, onclick: () => { if (P.sabor === k) return; P.sabor = k; pintaSabor(); actualiza('Preparando ' + sab(k).nombre + '…'); precalienta(); } }, nuevo('i'), sab(k).nombre));
+
+function pintaPistas() { $('pistas').replaceChildren(...P.pistas.map(t => { const m = nuevo('button', { texto: 'M', 'aria-label': 'Silenciar ' + INSTR[t.inst].nombre, 'aria-pressed': t.mudo, clase: t.mudo ? 'on' : '', onclick: () => { t.mudo = !t.mudo; pintaPistas(); mezcla(); } }), s = nuevo('button', { texto: 'S', 'aria-label': 'Solo ' + INSTR[t.inst].nombre, 'aria-pressed': t.solo, clase: t.solo ? 'on' : '', onclick: () => { t.solo = !t.solo; pintaPistas(); mezcla(); } }), v = nuevo('input', { type: 'range', min: 0, max: 1.4, step: .01, 'aria-label': 'Volumen de ' + INSTR[t.inst].nombre, oninput: e => { t.vol = +e.target.value; mezcla(); } }); v.value = t.vol;
+  return nuevo('div', { clase: 'pista' }, nuevo('button', { clase: 'n' + (t === sel ? ' on' : ''), texto: INSTR[t.inst].nombre, onclick: () => { sel = t; pintaPistas(); pintaInst(); } }), m, s, v); })); }
+const mezcla = () => { guarda(); if (R.grafo) R.grafo.mueve(P); };
+
+let tr; const perilla = (nom, d, v, cambia) => { const o = nuevo('output', {}), f = x => d.max - d.min > 20 ? Math.round(x) : (+x).toFixed(2), i = nuevo('input', { type: 'range', min: d.min, max: d.max, step: d.paso || (d.max - d.min) / 200, oninput: e => { o.textContent = f(e.target.value); cambia(+e.target.value); } }); i.value = v; o.textContent = f(v); return nuevo('label', { clase: 'c' }, nom, o, i); };
+function pintaInst() { const I = INSTR[sel.inst]; $('inom').textContent = I.nombre;
+  $('controles').replaceChildren(...I.params.map(d => perilla(d.nombre, d, sel.p[d.k], v => { sel.p[d.k] = v; clearTimeout(tr); tr = setTimeout(() => { guarda(); if (R.toca) R.retoca(foto()); precalienta(); }, 140); })), perilla('Sala', { min: 0, max: 1 }, sel.sala, v => { sel.sala = v; mezcla(); }), perilla('Paneo', { min: -1, max: 1 }, sel.pan, v => { sel.pan = v; mezcla(); }));
+  $('propio').replaceChildren(nuevo('option', { value: '', texto: 'El mismo del proyecto' }), ...Object.keys(SABORES).map(k => nuevo('option', { value: k, texto: SABORES[k].nombre }))); $('propio').value = sel.sabor || ''; $('octs').hidden = !!I.golpe; oct = I.golpe ? oct : lim(Math.floor((I.ref || 60) / 12) * 12, 24, 84); teclado(); precalienta(); }
+$('propio').onchange = e => { sel.sabor = e.target.value || null; R.gs = null; actualiza('Preparando…'); precalienta(); };
+$('basal').onclick = () => { sel.p = porDefecto(INSTR[sel.inst]); sel.sala = SALA[sel.id] || 0; sel.pan = PAN[sel.id] || 0; pintaInst(); mezcla(); if (R.toca) R.retoca(foto()); };
+
+// teclado: un dedo por nota; al deslizar pasa a la siguiente tecla
+const dedos = new Map(), teclasPc = 'zsxdcvgbhnjmq2w3er5t6y7u';
+function teclado() { const T = $('teclas'), I = INSTR[sel.inst]; T.className = I.golpe ? 'pads' : ''; if (I.golpe) { T.replaceChildren(...I.carriles.map((n, i) => nuevo('div', { 'data-m': i, texto: n }))); return; }
+  const N = innerWidth < 700 ? 10 : 15, h = []; let b = 0; for (let m = 0; b < N; m++) { const neg = [1, 3, 6, 8, 10].includes(m % 12), w = 100 / N; h.push(nuevo('div', { clase: neg ? 'n' : 'b', 'data-m': oct + m, style: neg ? `left:${b * w - w * .31}%;width:${w * .62}%` : `left:${b * w}%;width:${w}%`, texto: m % 12 === 0 ? 'Do' + (oct / 12 - 1 + Math.floor(m / 12)) : '' })); if (!neg) b++; } T.replaceChildren(...h); }
+const marca = (m, on) => { const e = $('teclas').querySelector(`[data-m="${m}"]`); if (e) e.classList.toggle('p', on); };
+function baja(id, m) { if (!P.pistas.includes(sel)) return; const t = sel, d = { m, t }; dedos.set(id, d); marca(m, true); d.h = R.tecla(P, t, m, 1).catch(x => { dice(INSTR[t.inst].nombre + ' falló: ' + x.message); }); }
+function alza(id) { const d = dedos.get(id); if (!d) return; dedos.delete(id); marca(d.m, false); d.h.then(h => R.suelta(h, d.t)); }
+const bajoDedo = e => { const x = document.elementFromPoint(e.clientX, e.clientY); return x && x.dataset.m != null && $('teclas').contains(x) ? +x.dataset.m : null; };
+$('teclas').addEventListener('pointerdown', e => { e.preventDefault(); const m = bajoDedo(e); if (m != null) { try { e.target.releasePointerCapture(e.pointerId); } catch (x) {} baja(e.pointerId, m); } });
+addEventListener('pointermove', e => { const d = dedos.get(e.pointerId); if (!d) return; const m = bajoDedo(e); if (m != null && m !== d.m) { alza(e.pointerId); baja(e.pointerId, m); } });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => alza(e.pointerId));
+addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName) && e.target.type !== 'range') return; const i = teclasPc.indexOf(e.key.toLowerCase()), g = INSTR[sel.inst].golpe; if (i >= 0 && (!g || i < 8)) baja('k' + e.key.toLowerCase(), g ? i : oct + i - (i > 11 ? 0 : 0)); });
+addEventListener('keyup', e => alza('k' + e.key.toLowerCase()));
+for (const [b, s] of [['obaja', -12], ['osube', 12]]) $(b).onclick = () => { oct = lim(oct + s, 12, 96); teclado(); precalienta(); };
+// deja listas las teclas visibles para que respondan al toque
+let tp; function precalienta() { if (!R.ctx) return; clearTimeout(tp); tp = setTimeout(() => { const I = INSTR[sel.inst]; R.fijas = new Set(); for (const e of $('teclas').children) { const q = R.pedido(P, sel, { m: +e.dataset.m, l: 3 * P.bpm / 60, v: 1 }, 0); R.fijas.add(q.k); R.trae(q, 1e3); } if (!R.toca) R.sala(P.sabor); }, 60); }
+
+// cambia los acordes desde cualquier lado (botones, texto o mapa)
+CAB.acordes = t => { P.prog = $('prog').value = t; if (P.modo === 'cosecha') CAB.eco.modo('arreglo', true); if (compone()) { actualiza('Arreglando…'); return true; } return false; };
+const PROGS = [['Nostalgia', 'Am9 | Fmaj7 | C | G6'], ['Jazz', 'Dm9 | G13 | Cmaj9 | A7'], ['Andaluza', 'Am | G | F | E7'], ['Bossa', 'Cmaj9 | C#dim7 | Dm9 | G13'], ['Neblina', 'Cm9 | Abmaj7 | Fm9 | Gm7']];
+$('progs').append(...PROGS.map(([n, t]) => nuevo('button', { texto: n, onclick: () => { P.prog = $('prog').value = t; if (P.modo === 'cosecha') CAB.eco.modo('arreglo', true); if (compone()) actualiza('Arreglando…'); } })));
+$('prog').value = P.prog; let te; $('prog').oninput = e => { P.prog = e.target.value; clearTimeout(te); te = setTimeout(() => { if (P.modo === 'cosecha') CAB.eco.modo('arreglo', true); if (compone()) { if (!R.toca) dice('Acordes listos.'); actualiza('Arreglando…'); } }, 600); };
+$('otra').onclick = () => { if (P.modo !== 'arreglo') CAB.eco.modo('arreglo', true); P.sem = P.sem % 9999 + 1; if (compone()) { if (!R.toca) dice('Versión ' + P.sem + ' lista.'); actualiza('Versión ' + P.sem + '…'); } };
+const pbpm = () => { $('obpm').textContent = P.bpm; $('obom').textContent = Math.round(P.bombea * 100) + ' %'; }; $('bpm').value = P.bpm; $('bom').value = P.bombea; pbpm();
+$('bpm').oninput = e => { $('obpm').textContent = e.target.value; }; $('bpm').onchange = async e => { const v = +e.target.value, a = P.bpm; P.bpm = v; pbpm(); guarda(); if (R.toca) { const p = R.pulso(); await R.cambia(foto(), avance('Nuevo tempo…')); if (R.toca && R.proy.bpm === v && a !== v) { R.t0 = R.ctx.currentTime + .1 - p * 60 / v; R.agendado = R.ctx.currentTime + .1; R.busca(R.agendado); } } };
+$('bom').oninput = e => { P.bombea = +e.target.value; if (R.proy) R.proy.bombea = P.bombea; pbpm(); guarda(); };
+
+let candado; async function pantalla(on) { try { if (on) candado = await navigator.wakeLock.request('screen'); else if (candado) { await candado.release(); candado = null; } } catch (x) {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && R.toca) pantalla(true); });
+$('play').onclick = async () => { const b = $('play'); if (R.toca) { R.para(); b.textContent = 'Tocar'; pantalla(false); return; } b.disabled = true; b.textContent = 'Preparando'; try { await R.inicia(foto(), avance('Calculando sonidos…')); R.gs = P.sabor; } catch (x) { dice('No pude arrancar el audio: ' + x.message); } b.disabled = false; b.textContent = R.toca ? 'Parar' : 'Tocar'; if (R.toca) pantalla(true); precalienta(); };
+if (window.top === window) { $('wav').hidden = false; $('wav').onclick = async () => { $('wav').disabled = true; dice('Exportando…'); try { const b = await R.exporta(foto()), a = nuevo('a', { href: URL.createObjectURL(new Blob([wav(b)], { type: 'audio/wav' })), download: 'demokit2_' + P.sabor + '_v' + P.sem + '.wav' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); dice('WAV listo.'); } catch (x) { dice('No se pudo exportar: ' + x.message); } $('wav').disabled = false; }; }
+
+function mete(codigo) { try { const I = R.ctx ? R.fab.plugin(codigo) : (R.abre(), R.fab.plugin(codigo)); if (!P.pistas.find(t => t.inst === I.id)) P.pistas.push({ id: I.id, inst: I.id, p: porDefecto(I), vol: .55, sala: .35, pan: 0, mudo: false, solo: false, sabor: null, deMelodia: !I.golpe }); sel = P.pistas.find(t => t.inst === I.id); if (I.id !== 'campana') P.pistas.find(t => t.id === 'campana').mudo = true; if (P.modo === 'arreglo') compone(); else CAB.eco.refresca(true); R.gs = null; pintaPistas(); pintaInst(); dice(I.nombre + ' cargado: ahora lleva la melodía.'); if (R.toca) actualiza('Preparando ' + I.nombre + '…'); else if (R.grafo) R.monta(P); } catch (x) { dice('El plugin no cargó: ' + x.message); } }
+$('ejemplo').onclick = async () => { try { const e = document.getElementById('plugin-ejemplo'); mete(e ? e.textContent : await (await fetch('plugins/vidrio_soplado.js')).text()); } catch (x) { dice('No pude leer el ejemplo: ' + x.message); } };
+let espera; $('carga').onclick = () => $('archivo').click(); $('archivo').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; espera = await f.text(); $('ctxt').textContent = '«' + f.name + '» es código que se ejecuta en esta página. Úsalo solo si confías en quien lo hizo.'; $('confirma').hidden = false; $('csi').focus(); };
+$('csi').onclick = () => { $('confirma').hidden = true; mete(espera); }; $('cno').onclick = () => { $('confirma').hidden = true; espera = null; };
+
+// osciloscopio: la onda anclada en un cruce por cero y el espectro detrás
+const cv = $('onda'), g = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion:reduce)'); let A, S, W = 0, H = 0; const mide = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }; const ro = new ResizeObserver(mide); ro.observe(cv); mide();
+CAB.ve = e => { const o = { si: true }; const io = new IntersectionObserver(v => { o.si = v[v.length - 1].isIntersecting; }, { rootMargin: '40px' }); io.observe(e); return o; };      // lo que no se ve no se dibuja
+const vo = CAB.ve(cv); let tick = 0; function pinta() { requestAnimationFrame(pinta); if (!vo.si || tick++ % (quieto.matches ? 12 : 2)) return; const c = sab(P.sabor).color; g.clearRect(0, 0, W, H); if (R.vista) { A = A || new Float32Array(2048); S = S || new Uint8Array(1024); R.vista.getFloatTimeDomainData(A); R.vista.getByteFrequencyData(S); } const N = 64; g.fillStyle = c; g.globalAlpha = .2; for (let i = 0; i < N; i++) { const a = Math.floor(2 * Math.pow(450, i / N)), v = S ? S[a] / 255 : 0; g.fillRect(i * W / N + 1, H - v * v * H * .95, W / N - 2, v * v * H * .95); }
+  g.globalAlpha = 1; g.strokeStyle = c; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); let z = 0; if (A) while (z < 1000 && !(A[z] <= 0 && A[z + 1] > 0)) z++; const esc = P.sabor === 'cartucho'; for (let x = 0; x <= W; x += 2) { let v = A ? A[(z % 1000) + Math.floor(x / W * 1000)] : .28 * Math.sin(x / W * 19) * Math.sin(x / W * Math.PI); if (esc) v = Math.round(v * 12) / 12; const y = H / 2 - v * H * .52; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  if (R.toca) { g.globalAlpha = .8; g.fillStyle = c; g.fillRect(0, H - 4, W * R.pulso() / (P.compases * 4), 4); g.globalAlpha = 1; } }
+addEventListener('resize', () => { if (!INSTR[sel.inst].golpe) teclado(); });
+Object.assign(CAB, { foto, pon, compone, actualiza, guarda, avance, color: () => sab(P.sabor).color });
+compone(); pintaSabor(); pintaPistas(); pintaInst(); pinta(); window.__dk2 = CAB;
+}
+</script>
+<script>
+// ═══ Demo Kit 2 · eco-ui.js ═══  El mapa del ecosistema, la partitura y las cosechas.
+{
+const { P, R, $, nuevo, dice } = CAB, LSM = 'demokit2-mundo', LSC = 'demokit2-cosechas', lee = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (x) { return null; } }, escribe = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (x) { return false; } };
+let E = null, T = null, oido = { x: .5, y: .5, r: .25 }, viva = true, vel = 40, sel = null, trazando = false, trazo = null, firma = '', cosechas = (lee(LSC) || []).filter(c => c && c.S && c.compases), activa = -1, tapa = 0;
+const NOM = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'], GOL = ['Bombo', 'Caja', 'Palma', 'Hat', 'Abierto', 'Crash', 'Tom', 'Rim'];
+const porSeg = () => .2 * Math.pow(100, vel / 100);
+
+CAB.eco = {
+  terreno() { const n = crearTerreno(P.prog); if (!n) return !!T; if (!T || n.id !== T.id) { T = n; if (E) { E.cambiaTerreno(T); firma = ''; refresca(false); } } return true; },
+  modo(m, callado) { P.modo = m; $('eco').hidden = m !== 'eco'; pintaModo(); if (m === 'eco') nace(); if (callado) return; if (m === 'arreglo') { CAB.compone(); CAB.actualiza('Arreglando…'); } else if (m === 'eco') { firma = ''; refresca(false, true); } },
+  refresca(f) { if (f) firma = ''; if (P.modo === 'eco') refresca(false, true); else if (P.modo === 'cosecha' && cosechas[activa]) CAB.pon(cosechas[activa].S, cosechas[activa].compases); },
+  rollo() { pintaRollo(); } };
+function nace() { if (E) return; CAB.eco.terreno(); if (!T) return; E = new Ecosistema(1 + Math.floor(Math.random() * 9999), T); for (let i = 0; i < 120; i++) E.generacion(); }        // al abrir ya trae historia, para que lo primero que oigas esté habitado
+function pintaModo() { $('marr').classList.toggle('on', P.modo === 'arreglo'); $('meco').classList.toggle('on', P.modo === 'eco'); $('marr').setAttribute('aria-pressed', P.modo === 'arreglo'); $('meco').setAttribute('aria-pressed', P.modo === 'eco'); $('cosechar').hidden = P.modo === 'cosecha'; $('borra').hidden = P.modo !== 'cosecha'; if (P.modo !== 'cosecha') activa = -1; $('partit').textContent = P.modo === 'cosecha' ? 'Cosecha ' + cosechas[activa].n : 'Partitura'; pintaCosechas(); }
+
+// lo que se oye cambió → partitura nueva; el sonido entra en cuanto está listo
+let tm; function refresca(calmado, todo) { if (!E || P.modo !== 'eco') return; const L = E.oye(oido), f = T.id + L.map(o => o.id).sort().join(); if (f === firma && !todo) return; firma = f; CAB.pon(E.partitura(L), T.compases); if (!R.toca) return; clearTimeout(tm); tm = setTimeout(() => { if (R.toca) (todo ? R.cambia(CAB.foto(), CAB.avance('Escuchando la zona…')) : R.renueva(CAB.foto())).catch(() => {}); }, calmado ? 350 : 120); }
+
+$('marr').onclick = () => { if (P.modo !== 'arreglo') { CAB.eco.modo('arreglo'); CAB.guarda(); } }; $('meco').onclick = () => { if (P.modo !== 'eco') { CAB.eco.modo('eco'); CAB.guarda(); if (!R.toca) dice('Dale a Tocar y arrastra el círculo por el mapa.'); } };
+$('vida').onclick = () => { viva = !viva; $('vida').textContent = viva ? 'Pausar vida' : 'Seguir vida'; };
+$('mcaos').onclick = () => { E.caos(1 + Math.floor(Math.random() * 9999)); elige(null); firma = ''; refresca(false); dice('Mundo ' + E.sem + ': empieza en desorden. Dale unas generaciones.'); };
+$('muro').onclick = () => { trazando = !trazando; $('muro').classList.toggle('on', trazando); $('muro').setAttribute('aria-pressed', trazando); }; $('sinmuros').onclick = () => { E.muros = []; };
+const pinV = () => { const s = porSeg(); $('ovel').textContent = s < 1 ? s.toFixed(1) + '/s' : Math.round(s) + '/s'; $('ooid').textContent = Math.round(oido.r * 100); }; $('vel').value = vel; $('oidor').value = oido.r; pinV();
+$('vel').oninput = e => { vel = +e.target.value; pinV(); }; $('oidor').oninput = e => { oido.r = +e.target.value; pinV(); refresca(false); };
+$('gmundo').onclick = () => dice(escribe(LSM, { f: E.foto(), prog: P.prog, oido }) ? 'Mundo ' + E.sem + ' guardado en este navegador, generación ' + E.gen + '.' : 'Este navegador no me dejó guardar.');
+$('vmundo').onclick = () => { const g = lee(LSM); if (!g) { dice('Todavía no has guardado ningún mundo.'); return; } try { if (g.prog) { P.prog = $('prog').value = g.prog; } CAB.eco.terreno(); E.revela(g.f); oido = Object.assign(oido, g.oido); $('oidor').value = oido.r; pinV(); elige(null); firma = ''; refresca(false, true); dice('De vuelta en el mundo ' + E.sem + ', generación ' + E.gen + '.'); } catch (x) { dice('No pude abrir el mundo: ' + x.message); } };
+
+// una criatura elegida
+function elige(o) { sel = o; $('fbot').hidden = !o; if (!o) { $('fnom').textContent = 'Toca una criatura'; $('fnot').textContent = 'Puedes alimentarla, protegerla o quitarla.'; return; } ficha(); }
+function ficha() { if (!sel) return; if (!E.orgs.includes(sel)) { elige(null); return; } const Q = PAPELES[sel.papel]; $('fnom').textContent = Q.nombre + ' · ' + INSTR[sel.inst].nombre + (sel.suena ? ' · sonando' : ''); $('fnot').textContent = [...new Set(sel.ev.slice(0, 12).map(e => Q.golpes ? GOL[e.m] : NOM[e.m % 12]))].join(' ') + ' · edad ' + sel.edad + ', energía ' + Math.round(sel.e / 2.2 * 100) + ' %'; $('prot').textContent = sel.fijo ? 'Soltar' : 'Proteger'; }
+$('come').onclick = () => { if (!sel) return; sel.e = 2.2; sel.mimo = 25; E.orgs.push(E.junto(sel, E.hijo(sel, sel)), E.junto(sel, E.hijo(sel, sel.pareja || sel))); for (const o of E.orgs) E.lee(o); ficha(); dice('Alimentada: tuvo dos crías cerca.'); };
+$('prot').onclick = () => { if (!sel) return; sel.fijo = !sel.fijo; ficha(); }; $('fuera').onclick = () => { if (!sel) return; E.orgs = E.orgs.filter(o => o !== sel); elige(null); firma = ''; refresca(false); };
+
+for (let i = 0; i < 8; i++) { const q = nuevo('select', { id: 'paso' + i, 'aria-label': 'Pulso ' + (i + 1) }, nuevo('option', { value: -1, texto: '·' }), ...NOM.map((n, v) => nuevo('option', { value: v, texto: n }))); q.value = [0, 2, 4, -1, 7, 4, 2, -1][i]; $('sem').append(q); }
+$('sembrar').onclick = () => { const n = Array(GENES).fill(-1); [...$('sem').children].forEach((q, i) => { if (+q.value >= 0) n[i * 2] = ((+q.value - PAPELES.melodia.base) % 12 + 12) % 12; }); if (n.every(v => v < 0)) { dice('Pon al menos una nota.'); return; } const lin = ++E.lins; for (let k = 0; k < 4; k++) { const o = E.cria('melodia', lim(oido.x + (E.r() - .5) * oido.r, .02, .98), lim(oido.y + (E.r() - .5) * oido.r, .02, .98), { n: n.slice(), inst: 'campana', lin, tuya: 1 }); o.e = 1.5; if (k === 0) { o.fijo = true; o.x = oido.x; o.y = oido.y; elige(o); } E.orgs.push(E.lee(o)); } ficha(); firma = ''; refresca(false); dice('Sembrada. La del centro está protegida; las otras tres quedan a su suerte.'); };
+
+// ── cosechas ──
+const COS = $('cosechas'); function pintaCosechas() { COS.replaceChildren(...cosechas.map((c, i) => nuevo('button', { clase: i === activa ? 'on' : '', texto: 'Cosecha ' + c.n, onclick: () => { activa = i; P.modo = 'cosecha'; $('eco').hidden = true; pintaModo(); CAB.pon(c.S, c.compases); dice('Cosecha ' + c.n + ': ' + c.prog); CAB.actualiza('Preparando la cosecha…'); } }))); }
+$('cosechar').onclick = () => { const S = {}; let k = 0; for (const t of P.pistas) if ((P.notas[t.id] || []).length) { S[t.deMelodia ? 'campana' : t.id] = P.notas[t.id]; k++; } if (!k) { dice('No hay nada sonando ahí. Mueve el círculo a una zona habitada.'); return; } const n = cosechas.reduce((m, c) => Math.max(m, c.n), 0) + 1; cosechas.push({ n, S, compases: P.compases, prog: P.prog }); if (cosechas.length > 12) cosechas.shift(); const ok = escribe(LSC, cosechas); pintaCosechas(); dice('Cosecha ' + n + ' guardada: ' + k + ' pistas, ' + P.compases + ' compases.' + (ok ? '' : ' Se perderá al cerrar: el navegador no me dejó guardarla.')); };
+$('borra').onclick = () => { if (activa < 0) return; cosechas.splice(activa, 1); escribe(LSC, cosechas); CAB.eco.modo('arreglo'); };
+if (window.top === window) { $('bmidi').hidden = false; $('bmidi').onclick = () => { const a = nuevo('a', { href: URL.createObjectURL(new Blob([midi(CAB.foto())], { type: 'audio/midi' })), download: 'demokit2_' + (activa >= 0 ? 'cosecha' + cosechas[activa].n : P.modo) + '.mid' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); dice('MIDI listo.'); }; }
+
+// ── partitura ──
+const cn = $('notas'), gn = cn.getContext('2d'), COL = { campana: PAPELES.melodia.color, pluck: PAPELES.pluck.color, cuerda: PAPELES.cuerda.color, pad: PAPELES.cama.color, supersaw: '#a9b9ff', bajo808: PAPELES.bajo.color, reese: '#ffb18c', bateria: PAPELES.ritmo.color };
+const ajusta = (c, g) => { const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [w, h]; };
+let anchoR = 0; function pintaRollo() { const [w, h] = ajusta(cn, gn); if (!w) return; anchoR = w; const B = P.compases * 4, alto = 34, hp = (h - alto - 6) / 60; gn.fillStyle = 'rgba(255,255,255,.09)'; for (let c = 1; c < P.compases; c++) gn.fillRect(c / P.compases * w, 0, 1, h); for (const t of P.pistas) { gn.fillStyle = COL[t.inst] || '#fff'; gn.globalAlpha = .9; const per = INSTR[t.inst].golpe; for (const n of P.notas[t.id] || []) { const x = n.b / B * w; if (per) gn.fillRect(x, h - alto + (7 - n.m) * 4, 2, 3); else gn.fillRect(x, (86 - lim(n.m, 28, 87)) * hp + 3, Math.max(2, n.l / B * w - 1), Math.max(2, hp)); } } gn.globalAlpha = 1; }
+
+// ── mapa ──
+const mu = $('mundo'), g = mu.getContext('2d'), punto = e => { const b = mu.getBoundingClientRect(); return { x: lim((e.clientX - b.left) / b.width, 0, 1), y: lim((e.clientY - b.top) / b.height, 0, 1) }; }; let toque = null;
+mu.onpointerdown = e => { try { mu.setPointerCapture(e.pointerId); } catch (x) {} const p = punto(e); if (trazando) { trazo = [p]; return; } toque = { p, movio: false, o: { x: oido.x, y: oido.y } }; };
+mu.onpointermove = e => { const p = punto(e); if (trazo) { const q = trazo[trazo.length - 1]; if (Math.hypot(p.x - q.x, p.y - q.y) > .025) trazo.push(p); return; } if (!toque) return; if (!toque.movio && Math.hypot(p.x - toque.p.x, p.y - toque.p.y) > .025) { toque.movio = true; toque.dentro = Math.hypot(toque.p.x - oido.x, toque.p.y - oido.y) < oido.r; } if (toque.movio) { if (toque.dentro) { oido.x = lim(toque.o.x + p.x - toque.p.x, 0, 1); oido.y = lim(toque.o.y + p.y - toque.p.y, 0, 1); } else { oido.x = p.x; oido.y = p.y; } refresca(true); } };
+mu.onpointerup = mu.onpointercancel = e => { if (trazo) { if (trazo.length > 1) E.muros.push(trazo); trazo = null; return; } if (toque && !toque.movio && e.type === 'pointerup') { let m = null, d = 22 / mu.clientWidth; for (const o of E.orgs) { const x = Math.hypot(o.x - toque.p.x, o.y - toque.p.y); if (x < d) { d = x; m = o; } } if (m) elige(m); else { oido.x = toque.p.x; oido.y = toque.p.y; refresca(false); } } toque = null; };
+const CO = Array.from({ length: GENES }, (_, i) => Math.cos(i / GENES * TAU - TAU / 4)), SE = Array.from({ length: GENES }, (_, i) => Math.sin(i / GENES * TAU - TAU / 4)); const disco = (x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); };
+function pintaMundo(ms) {
+  const [S] = ajusta(mu, g), tic = R.toca && P.modo === 'eco' ? Math.floor(R.pulso() * 4) % T.tics : Math.floor(ms / 140) % T.tics; if (!S) return;
+  disco(oido.x * S, oido.y * S, oido.r * S); g.fillStyle = CAB.color(); g.globalAlpha = .1; g.fill(); g.globalAlpha = 1; g.strokeStyle = CAB.color(); g.lineWidth = 2; g.stroke();
+  g.strokeStyle = '#eef1ff'; g.lineWidth = 4; g.lineCap = g.lineJoin = 'round'; for (const m of trazo ? E.muros.concat([trazo]) : E.muros) { g.beginPath(); for (const p of m) g.lineTo(p.x * S, p.y * S); g.stroke(); }
+  for (const o of E.orgs) { const Q = PAPELES[o.papel], x = o.x * S, y = o.y * S, da = o.suena && o.ini[tic], r = 3.5 + Math.min(2, o.e) * 2.3 + (da ? 3 : 0); g.globalAlpha = o.suena ? 1 : .5; g.fillStyle = Q.color; if (Q.golpes) { g.beginPath(); g.rect(x - r * .85, y - r * .85, r * 1.7, r * 1.7); } else disco(x, y, r); g.fill();
+    if (o.fijo || o.tuya > .5 || o === sel) { g.strokeStyle = '#fff'; g.lineWidth = o === sel ? 3 : 1.5; g.stroke(); }
+    const paso = Math.floor(tic / Q.paso) % GENES; for (let i = 0; i < GENES; i++) { if (o.n[i] < 0) continue; const d = r + 3 + (Q.golpes ? 2 : o.n[i] / Q.alto * 8), X = x + CO[i] * d, Y = y + SE[i] * d; if (o.suena && i === paso) { disco(X, Y, 2.6); g.fillStyle = '#fff'; g.fill(); g.fillStyle = Q.color; } else g.fillRect(X - 1, Y - 1, 2, 2); } }
+  g.globalAlpha = 1; const ac = T.A[T.de[tic]]; g.fillStyle = '#e9ecf8'; g.font = '600 18px system-ui,sans-serif'; g.fillText(ac.sym, 12, 26);
+}
+const PAP = $('papeles'), vm = CAB.ve(mu), vr = CAB.ve(cn); let nc = 0, tt = 0, antes = 0, acum = 0;
+function textos() { const C = {}, V = {}; let tu = 0, tm = 0; for (const o of E.orgs) { C[o.papel] = (C[o.papel] || 0) + 1; if (o.suena) V[o.papel] = 1; if (o.papel === 'melodia') { tm++; tu += o.tuya; } } PAP.replaceChildren(...Object.entries(PAPELES).map(([k, Q]) => nuevo('span', { clase: V[k] ? 's' : '', style: '--c:' + Q.color }, nuevo('i'), Q.nombre + ' ' + (C[k] || 0)))); $('ecoinfo').textContent = 'Mundo ' + E.sem + ', generación ' + E.gen + '. Suenan las de color vivo.'; $('tuya').textContent = tu > 0 ? 'Tu melodía vive en ' + Math.round(100 * tu / tm) + ' % de las melodías.' : ''; ficha(); }
+function cuadro(ms) { requestAnimationFrame(cuadro); if (vr.si) { const c = R.toca ? R.pulso() / (P.compases * 4) : 0; $('cabezal').style.transform = 'translateX(' + (c * anchoR) + 'px)'; } if (P.modo !== 'eco' || !E) { antes = ms; return; }
+  const dt = Math.min(.1, (ms - antes) / 1000); antes = ms; if (viva && !toque) { acum += dt * porSeg(); let k = 0; while (acum >= 1 && k++ < 3) { E.generacion(); acum--; } if (acum > 3) acum = 0; if (k) refresca(true); }
+  if (vm.si && (nc++ & 1 || toque)) pintaMundo(ms); if (vm.si && ms - tt > 300) { textos(); tt = ms; } }
+const rr = new ResizeObserver(pintaRollo); rr.observe(cn);
+CAB.eco.terreno(); pintaModo(); if (P.quiere === 'eco') CAB.eco.modo('eco'); pintaRollo(); requestAnimationFrame(cuadro); CAB.mundo = () => E;
+}
+</script>
+<script>
+// ═══ Demo Kit 2 · acordes-ui.js ═══  Mapa hexagonal: oír, escribir y criar progresiones.
+{
+const { P, R, $, nuevo, dice } = CAB, LS = 'demokit2-acordes', COL = ['#ff8f5c', '#63e0c0', '#f584d4', '#e8c06a', '#7f9bff'], cv = $('panal'), g = cv.getContext('2d'); let PA = crearPanal(7, 5, 0);
+let escribir = false, vive = false, crias = [], flash = null, rica = 1, cfg = { tono: 9, escala: 'Menor', aventura: .25, largo: 4, sem: 1 + Math.floor(Math.random() * 9999) };
+try { const o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && ESCALAS[o.escala]) { for (const k of ['tono', 'aventura', 'largo']) if (Number.isFinite(o[k])) cfg[k] = o[k]; cfg.escala = o.escala; if ([0, 1, 2].includes(o.rica)) rica = o.rica; } else { const a = progresion(P.prog, 4).acordes[0]; if (a) { cfg.tono = a.root; cfg.escala = a.ivs.includes(3) ? 'Menor' : 'Mayor'; } } } catch (x) {}
+const N = 'Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol La♭ La Si♭ Si'.split(' '), K = new Criadero(cfg), centra = () => { PA = crearPanal(7, 5, K.tono); }, guarda = () => { try { localStorage.setItem(LS, JSON.stringify({ tono: K.tono, escala: K.escala, aventura: K.aventura, largo: K.largo, rica })); } catch (x) {} };
+$('atono').append(...N.map((n, i) => nuevo('option', { value: i, texto: n }))); $('aesc').append(...Object.keys(ESCALAS).map(k => nuevo('option', { value: k, texto: k }))); $('atono').value = K.tono; $('aesc').value = K.escala; $('arica').value = rica; $('aav').value = K.aventura; $('alar').value = K.largo;
+centra();
+const pone = () => { $('oav').textContent = Math.round(K.aventura * 100) + ' %'; $('ola').textContent = K.largo; }; pone();
+const tokens = () => P.prog.split('|').map(x => x.trim()).filter(Boolean);
+
+// oír un acorde con la cuerda, rasgueado, en el sabor puesto
+let pvM = 60; async function oye(ch) { const t = P.pistas.find(x => x.inst === 'cuerda'), v = voiceChord(ch, pvM, 'suave'); pvM = v.mean; const ms = [36 + ((ch.root - 4 + 12) % 12) + 4, ...v.ms]; for (let i = 0; i < ms.length; i++) R.tecla(P, t, ms[i], .9).then(h => setTimeout(() => R.suelta(h, t), 1300)).catch(x => dice(x.message)); }
+function crea(op, txt) { K.gustan = []; K.fuera = []; K.nace(Object.assign({ sem: 1 + Math.floor(Math.random() * 9999) }, op)); for (let i = 0; i < 60; i++) K.generacion(); muestra(); guarda(); if (txt) dice(txt); }
+
+function muestra() { crias = K.mejores(5); $('crias').replaceChildren(...crias.map((q, i) => { const t = K.escribe(q, rica), gus = K.gustan.includes(q); return nuevo('div', { style: '--c:' + COL[i] }, nuevo('button', { clase: 'p' + (t === P.prog ? ' on' : ''), texto: t, onclick: () => { para(); if (CAB.acordes(t)) { muestra(); if (!R.toca) { dice('Terreno nuevo: ' + t + '. Dale a Tocar para oírlo completo.'); recorre(q); } } } }), nuevo('button', { clase: gus ? 'on' : '', texto: '♥', 'aria-label': 'Me gusta ' + t, 'aria-pressed': gus, onclick: () => { K.gustan = gus ? K.gustan.filter(x => x !== q) : K.gustan.concat([q]).slice(-4); K.mide(); if (!gus && !vive) for (let k = 0; k < 6; k++) K.generacion(); muestra(); } }), nuevo('button', { texto: '✕', 'aria-label': 'Descartar ' + t, onclick: () => { K.fuera = K.fuera.concat([q]).slice(-12); K.gustan = K.gustan.filter(x => x !== q); K.pob = K.pob.filter(x => K.parecido(x, q) <= .7); while (K.pob.length < 70) K.pob.push(Array.from({ length: K.largo }, () => K.gen1())); K.mide(); for (let k = 0; k < 12; k++) K.generacion(); muestra(); } })); }));
+  $('agus').textContent = 'Generación ' + K.gen + '.' + (K.gustan.length ? ' Te gustan ' + K.gustan.length + ': las próximas se les parecerán.' : ' Marca con ♥ las que te latan y la evolución las seguirá.'); pinta(); }
+let tR; function recorre(q) { clearInterval(tR); let i = 0; const paso = () => { if (i >= q.length || R.toca) { clearInterval(tR); return; } const c = parseChord(nombra(K.A[q[i]], K.tono, K.escala, rica)); flash = { root: c.root, menor: c.ivs.includes(3), t: performance.now() }; oye(c); pinta(); i++; }; paso(); tR = setInterval(paso, 900); }
+let reloj; function para() { vive = false; clearInterval(reloj); $('evo').textContent = 'Dejar evolucionar'; $('evo').classList.remove('on'); }
+$('evo').onclick = () => { if (vive) { para(); return; } vive = true; $('evo').textContent = 'Pausar'; $('evo').classList.add('on'); reloj = setInterval(() => { if (document.hidden) return; K.generacion(); if (K.gen % 3 === 0) { const a = crias.map(String).join('/'), b = K.mejores(5).map(String).join('/'); if (a !== b) muestra(); else $('agus').textContent = 'Generación ' + K.gen + '. Por ahora ganan estas cinco.'; } }, 130); };
+$('acaos').onclick = () => { para(); crea({}, 'Camada nueva en ' + N[K.tono] + ' ' + K.escala.toLowerCase() + '.'); };
+$('atono').onchange = e => { K.tono = +e.target.value; centra(); crea({}); }; $('aesc').onchange = e => crea({ escala: e.target.value }); $('arica').onchange = e => { rica = +e.target.value; muestra(); guarda(); }; $('aav').oninput = e => { K.aventura = +e.target.value; pone(); }; $('aav').onchange = () => { K.mide(); for (let i = 0; i < 40; i++) K.generacion(); muestra(); guarda(); }; $('alar').oninput = e => { $('ola').textContent = e.target.value; }; $('alar').onchange = e => { crea({ largo: +e.target.value }); pone(); };
+
+$('escribir').onclick = () => { escribir = !escribir; $('escribir').classList.toggle('on', escribir); $('escribir').setAttribute('aria-pressed', escribir); $('ainfo').textContent = escribir ? 'Cada acorde que toques se agrega como un compás.' : 'Donde se tocan tres hexágonos hay un acorde. Tócalo para oírlo.'; };
+let vacio = false; $('quita1').onclick = () => { const t = tokens(); if (t.length < 2) { dice('Queda un solo acorde: usa Vaciar para empezar de cero.'); return; } CAB.acordes(t.slice(0, -1).join(' | ')); pinta(); };
+$('vacia').onclick = () => { vacio = true; if (!escribir) $('escribir').onclick(); dice('Listo, camino nuevo: toca el primer acorde. Lo anterior sigue sonando hasta entonces.'); pinta(); };
+
+// ── dibujo ──
+let L = 0, ox = 0, oy = 0, W = 0; const px = x => ox + x * L, py = y => oy + y * L;
+function mide() { W = cv.clientWidth; if (!W) return; L = (W - 16) / PA.ancho; const h = Math.round(L * PA.alto + 16), d = Math.min(2, devicePixelRatio || 1); cv.style.height = h + 'px'; cv.width = W * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); ox = 8 + L / 2; oy = 8 + L * .577; pinta(); }
+const cerca = (root, menor, de) => { let m = null, b = 1e9; for (const t of PA.T) if (t.root === root && t.menor === menor) { const c = de || { x: PA.ancho / 2 - .5, y: 1.7 }, q = Math.hypot(t.x - c.x, t.y - c.y); if (q < b) { b = q; m = t; } } return m; };
+function camino(ac) { const O = []; let de = null; for (const c of ac) { const t = cerca(c.root, c.menor, de); if (t) { O.push(t); de = t; } } return O; }
+function linea(C, col, ancho, corr) { g.strokeStyle = col; g.lineWidth = ancho; g.lineJoin = g.lineCap = 'round'; g.beginPath(); C.forEach((t, i) => i ? g.lineTo(px(t.x) + corr, py(t.y) + corr) : g.moveTo(px(t.x) + corr, py(t.y) + corr)); if (C.length > 1) g.lineTo(px(C[0].x) + corr, py(C[0].y) + corr); g.stroke(); }
+let ult = -1; const sonando = () => { if (!R.toca || !R.proy) return null; const b = R.pulso(); if (!vis || vis.k !== R.proy.prog + R.proy.compases) vis = { k: R.proy.prog + R.proy.compases, A: progresion(R.proy.prog, R.proy.compases).acordes }; return vis.A.find(a => b >= a.b && b < a.b + a.l) || null; }; let vis = null;
+function pinta() {
+  if (!W) return; g.clearRect(0, 0, W, cv.clientHeight); const S = new Set(ESCALAS[K.escala].map(x => (x + K.tono) % 12)), s = sonando(), act = s ? s.pcs : flash && performance.now() - flash.t < 1100 ? triada(flash) : [], col = CAB.color(), nom = esBemol(K.tono, K.escala) ? PC_FLAT : PC_NAMES;
+  for (const h of PA.H) { g.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; g.lineTo(px(h.x) + Math.cos(a) * L * .56, py(h.y) + Math.sin(a) * L * .56); } g.closePath(); const on = act.includes(h.pc), d = S.has(h.pc); g.globalAlpha = on ? .5 : d ? .17 : .04; g.fillStyle = on ? col : '#aebcf0'; g.fill(); g.globalAlpha = 1; g.strokeStyle = h.pc === K.tono ? '#fff' : 'rgba(255,255,255,.16)'; g.lineWidth = 1; g.stroke(); g.fillStyle = d || on ? '#eef1ff' : '#7f89a8'; g.font = (h.pc === K.tono ? '700 ' : '500 ') + Math.max(13, L * .3) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(nom[h.pc].replace('#', '♯').replace('b', '♭'), px(h.x), py(h.y)); }
+  for (const t of PA.T) { g.beginPath(); g.arc(px(t.x), py(t.y), 2.4, 0, TAU); g.fillStyle = 'rgba(255,255,255,.38)'; g.fill(); }
+  g.globalAlpha = .55; crias.forEach((q, i) => linea(camino(q.map(k => K.A[k])), COL[i], 2, (i - 2) * 2)); g.globalAlpha = 1;
+  if (!vacio) { const A = tokens().flatMap(x => x.split(/\s+/)).map(parseChord).filter(Boolean).slice(0, 16), C = camino(A.map(a => ({ root: a.root, menor: a.ivs.includes(3) }))); linea(C, '#fff', 4, 0); const pt = new Map(); C.forEach((t, i) => { const k = t.x + ',' + t.y; if (!pt.has(k)) pt.set(k, { t, n: [] }); pt.get(k).n.push(i + 1); }); for (const { t, n } of pt.values()) { const son = s && t.root === s.root && t.menor === s.ivs.includes(3), r = 10 + (n.length > 1 ? 4 : 0) + (son ? 4 : 0); g.beginPath(); g.arc(px(t.x), py(t.y), r, 0, TAU); g.fillStyle = son ? col : '#fff'; g.fill(); g.fillStyle = '#0a0f1e'; g.font = '700 13px system-ui,sans-serif'; g.fillText(n.slice(0, 2).join('·'), px(t.x), py(t.y) + .5); } }
+}
+cv.onclick = e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left - ox) / L, y = (e.clientY - b.top - oy) / L; let m = null, d = .55; for (const t of PA.T) { const q = Math.hypot(t.x - x, t.y - y); if (q < d) { d = q; m = t; } } if (!m) return; const n = nombra(m, K.tono, K.escala, rica); clearInterval(tR); flash = { root: m.root, menor: m.menor, t: performance.now() }; oye(parseChord(n)); setTimeout(pinta, 1150);
+  if (escribir) { const t = vacio ? [] : tokens(); vacio = false; if (t.length >= 16) { dice('Dieciséis compases es el tope por ahora.'); return; } t.push(n); CAB.acordes(t.join(' | ')); dice(t.join(' | ')); } else dice(n + (m.menor ? ', menor' : ', mayor') + '. Con «Escribir» lo agregas a tu progresión.'); pinta(); };
+const ro = new ResizeObserver(mide); ro.observe(cv.parentElement); let pr = P.prog, co = ''; setInterval(() => { const s = sonando(), k = s ? s.b : -1, c = CAB.color(); if (k !== ult || P.prog !== pr || c !== co) { if (P.prog !== pr) { vacio = false; [...document.querySelectorAll('#crias .p')].forEach(b => b.classList.toggle('on', b.textContent === P.prog)); } ult = k; pr = P.prog; co = c; pinta(); } }, 90);
+for (let i = 0; i < 60; i++) K.generacion(); mide(); muestra(); CAB.criadero = K;
+}
+</script>
+</body></html>
