@@ -35,7 +35,6 @@ header img{width:auto;height:30px;display:block}#logo,#logo:hover,#logo:disabled
 <main>
 <canvas id="onda" aria-hidden="true"></canvas>
 <p id="estado" role="status">Dale a Tocar y cambia de sabor mientras suena.</p>
-<section><h2>Sabor</h2><p id="desc"></p><div id="sabores"></div></section>
 <style>
 #modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#modos button{font-weight:650}
 #ecocaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#ecocaja{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}}
@@ -46,8 +45,20 @@ header img{width:auto;height:30px;display:block}#logo,#logo:hover,#logo:disabled
 details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min-height:36px;font-weight:600}
 #rollo{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:rgba(4,6,14,.72);border:1px solid var(--l)}#rollo canvas{display:block;width:100%;height:132px}#cabezal{position:absolute;top:0;bottom:0;width:2px;background:var(--t);left:0}
 </style>
+<style>
+#porden{margin-top:10px;gap:8px;justify-content:flex-end}#porden button{min-height:36px;padding:4px 12px;font-size:14px;color:var(--m)}
+.pcab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pcab h2{flex:1 1 0;min-width:min(9em,60%);order:0}.pcab>button{order:2}.pcab>.asa{order:1}@media(min-width:760px){.pcab>.asa{order:3}}
+.ptit{display:flex;align-items:center;gap:10px;width:100%;background:none!important;border:0!important;box-shadow:none!important;padding:0;font:inherit;text-align:left}.ptit svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--m);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}.pleg .ptit svg{transform:rotate(-90deg)}.ptit span{overflow:hidden;text-overflow:ellipsis}
+.asa{flex:none;width:44px;padding:0!important;background:none!important;border-color:transparent!important;box-shadow:none!important;touch-action:none;cursor:grab;display:grid;place-items:center;margin-right:-8px}.asa svg{width:18px;height:18px;fill:var(--m)}
+#paneles>section{margin-top:14px}#paneles>.pleg,#paneles.orden>section{padding-block:5px}#paneles>.pleg>:not(.pcab),#paneles.orden>section>:not(.pcab),.pleg>.pcab>button:not(.asa),#paneles.orden .pcab>button:not(.asa){display:none!important}
+@media(min-width:900px){#paneles:not(.orden){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:14px;grid-auto-rows:1px;align-items:start}#paneles:not(.orden)>section{margin-top:0}}
+#paneles.orden{user-select:none;-webkit-user-select:none}#paneles.orden>section{transition:transform .16s}#paneles.orden .ptit svg{visibility:hidden}#paneles.orden>.lleva{transition:none;position:relative;z-index:3;border-color:var(--a);background:color-mix(in srgb,var(--a) 16%,#0f172a);box-shadow:0 14px 34px rgba(0,0,0,.5)}.lleva .asa{cursor:grabbing}
+</style>
 <div id="modos" role="group" aria-label="Quién compone"><button id="marr">Arreglo</button><button id="meco">Ecosistema</button></div>
-<section id="eco" hidden><h2>Ecosistema</h2><p id="ecoinfo"></p>
+<div class="fila" id="porden"><button id="pplega">Plegar todo</button><button id="poriginal" hidden>Orden original</button></div>
+<div id="paneles">
+<section data-p="sabor"><h2>Sabor</h2><p id="desc"></p><div id="sabores"></div></section>
+<section id="eco" data-p="eco" hidden><h2>Ecosistema</h2><p id="ecoinfo"></p>
 <div id="ecocaja"><canvas id="mundo" aria-label="Mapa del ecosistema: mueve el círculo para escuchar otra zona, toca una criatura para elegirla"></canvas>
 <div style="display:grid;gap:12px">
 <div id="papeles"></div>
@@ -57,7 +68,7 @@ details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min
 <details><summary>Sembrar mi melodía</summary><p style="font-size:14px">Ocho pulsos. Nacen cuatro criaturas dentro del círculo, con borde blanco, y se acomodan a la escala.</p><div class="g4" id="sem" style="margin-top:8px"></div><div class="fila" style="margin-top:8px"><button id="sembrar">Sembrar</button></div><p id="tuya" style="font-size:14px"></p></details>
 <div class="fila"><button id="gmundo">Guardar mundo</button><button id="vmundo">Volver al guardado</button></div>
 </div></div></section>
-<section><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="aestudio">Abrir en el estudio</button><button id="aseccion">Agregar a mi rola</button><button id="bmidi" hidden>MIDI</button><button id="wav" hidden>WAV</button><button id="borra" hidden>Borrar cosecha</button></div>
+<section data-p="partitura"><div class="fila"><h2 class="crece" id="partit">Partitura</h2><button id="cosechar">Cosechar</button><button id="aestudio">Abrir en el estudio</button><button id="aseccion">Agregar a mi rola</button><button id="bmidi" hidden>MIDI</button><button id="wav" hidden>WAV</button><button id="borra" hidden>Borrar cosecha</button></div>
 <div id="rollo"><canvas id="notas"></canvas><div id="cabezal"></div></div><div class="fila" id="cosechas" style="margin-top:8px"></div></section>
 <style>
 #acaja{display:grid;gap:12px 20px;margin-top:10px}@media(min-width:760px){#acaja{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}}
@@ -65,7 +76,7 @@ details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min
 #crias{display:grid;gap:6px}#crias div{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px}#crias button{padding:8px 10px}#crias .p{text-align:left;font-weight:600;border-left:5px solid var(--c);overflow-wrap:anywhere}
 .d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.d3 select{width:100%;padding:8px 8px}
 </style>
-<section id="mapa"><h2>Mapa de acordes</h2><p id="ainfo">Donde se tocan tres hexágonos hay un acorde. Tócalo para oírlo.</p>
+<section id="mapa" data-p="mapa"><h2>Mapa de acordes</h2><p id="ainfo">Donde se tocan tres hexágonos hay un acorde. Tócalo para oírlo.</p>
 <div id="acaja"><div style="display:grid;gap:10px"><canvas id="panal" aria-label="Mapa hexagonal de notas: toca donde se juntan tres hexágonos para oír el acorde"></canvas>
 <div class="fila"><button id="escribir" aria-pressed="false">Escribir</button><button id="quita1">Quitar último</button><button id="vacia">Vaciar</button></div></div>
 <div style="display:grid;gap:10px">
@@ -73,39 +84,36 @@ details{border-top:1px solid var(--l);padding-top:8px}summary{cursor:pointer;min
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px"><label class="c">Aventura<output id="oav"></output><input type="range" id="aav" min="0" max="1" step=".01"></label><label class="c">Acordes<output id="ola"></output><input type="range" id="alar" min="4" max="8" step="4"></label></div>
 <div class="fila"><button id="evo">Dejar evolucionar</button><button id="acaos">Nueva camada</button></div>
 <div id="crias"></div><p id="agus" style="font-size:14px"></p></div></div></section>
-<section id="guit"><div class="fila"><h2 class="crece">Guitarrita</h2><button id="gon" aria-pressed="false">Acompañar</button><button id="gsolo">Oírla sola</button></div>
+<section id="guit" data-p="guitarra"><div class="fila"><h2 class="crece">Guitarrita</h2><button id="gon" aria-pressed="false">Acompañar</button><button id="gsolo">Oírla sola</button></div>
 <p id="ginfo" style="margin-top:8px">Acompaña los acordes que tengas puestos, con el estilo que elijas.</p>
 <div class="fila" id="gest" style="margin-top:10px"></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin-top:10px;align-items:end"><label class="c">Mano derecha<select id="gpat" style="grid-column:1/-1;width:100%"></select></label><label class="c">Humanización<output id="ohum"></output><input type="range" id="ghum" min="0" max="1" step=".05"></label><label class="c">Cambio de acorde<output id="oret"></output><input type="range" id="gret" min="-1" max="1" step=".05"></label></div>
 <div id="gesc" hidden style="margin-top:8px"><input type="text" id="gtxt" aria-label="Patrón escrito" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="6- 3- 2- 1- 2- 3- 2- 3-"><p id="gchk" style="font-size:14px;margin-top:4px"></p><p style="font-size:14px">Cuerdas 1 a 6 (6 es la grave). D U rasgueo, C corto, B bajo, M muteo, X golpe en la tapa. «-» mitad, «+» doble, «.» silencio, «;» otro patrón para el siguiente acorde.</p></div></section>
 <style>
-#rejilla{display:grid;gap:0 14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#rejilla{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;color:var(--m)}label.c input{grid-column:1/-1}label.c output{color:var(--t);font-variant-numeric:tabular-nums}
 .pista{display:grid;grid-template-columns:minmax(0,7.6em) 44px 44px minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}.pista button{padding:6px}.pista .n{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 #controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 18px;margin-top:10px}
 </style>
-<div id="rejilla"><div>
-<section><h2>Acordes</h2>
+<section data-p="acordes" class="medio"><h2>Acordes</h2>
 <div class="fila" style="margin-top:8px"><input type="text" id="prog" class="crece" aria-label="Progresión de acordes" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400"><button id="otra">Otra versión</button></div>
 <div class="fila" id="progs" style="margin-top:8px"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:10px"><label class="c">Tempo<output id="obpm"></output><input type="range" id="bpm" min="70" max="160" step="1"></label><label class="c">Bombeo del bombo<output id="obom"></output><input type="range" id="bom" min="0" max="1" step=".01"></label></div>
 </section>
-<section><h2>Pistas</h2><div id="pistas"></div></section>
-</div><div>
+<section data-p="pistas" class="medio"><h2>Pistas</h2><div id="pistas"></div></section>
 <style>
 #teclas{position:relative;height:150px;margin-top:12px;touch-action:none;user-select:none;-webkit-user-select:none}
 #teclas div{position:absolute;top:0;border-radius:0 0 8px 8px;border:1px solid #0a0d18}#teclas .b{height:100%;background:#dfe5f5;color:#59627e;font-size:13px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}#teclas .n{height:60%;background:#151a2c;z-index:1}#teclas .p{background:var(--a)}
 #teclas.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#teclas.pads div{position:static;border-radius:12px;background:var(--h);border:1px solid var(--l);display:grid;place-items:center;font-size:14px}#teclas.pads div.p{background:var(--a);color:#07101a}
 </style>
-<section><div class="fila"><h2 id="inom" class="crece"></h2><button id="basal">Restablecer</button></div>
+<section data-p="instrumento" class="medio"><div class="fila"><h2 id="inom" class="crece"></h2><button id="basal">Restablecer</button></div>
 <div id="controles"></div>
 <div class="fila" style="margin-top:10px"><label for="propio" style="color:var(--m);font-size:14px">Sabor de esta pista</label><select id="propio" class="crece"></select></div>
 <div class="fila" style="margin-top:12px" id="octs"><button id="obaja" aria-label="Bajar una octava">− Octava</button><button id="osube" aria-label="Subir una octava">+ Octava</button></div>
 <div id="teclas"></div></section>
-<section><h2>Plugins</h2><p style="font-size:15px">Un plugin hecho con el motor cambia de sonido con el sabor. Al cargarlo toca la melodía.</p>
+<section data-p="plugins" class="medio"><h2>Plugins</h2><p style="font-size:15px">Un plugin hecho con el motor cambia de sonido con el sabor. Al cargarlo toca la melodía.</p>
 <div class="fila" style="margin-top:10px"><button id="ejemplo">Probar «Vidrio soplado»</button><button id="carga">Cargar plugin .js</button><input type="file" id="archivo" accept=".js,text/javascript" hidden></div>
 <div id="confirma" hidden style="margin-top:10px"><p id="ctxt"></p><div class="fila" style="margin-top:8px"><button id="csi">Ejecutarlo</button><button id="cno">Cancelar</button></div></div></section>
-</div></div>
+</div>
 </main>
 <div id="estudio" hidden>
 <div id="eonda"><canvas id="visor" aria-label="Visor de onda. Tócalo para ver el espectro"></canvas><button id="pnom" title="Abrir el panel del proyecto"></button><span id="ppos"></span></div>
@@ -140,6 +148,7 @@ label.c{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;col
 <script src="src/ui/eco-ui.js"></script>
 <script src="src/ui/acordes-ui.js"></script>
 <script src="src/ui/guitarra-ui.js"></script>
+<script src="src/ui/paneles.js"></script>
 <script src="src/estudio/proyecto.js"></script>
 <script src="src/estudio/visores.js"></script>
 <script src="src/estudio/rollo.js"></script>

@@ -33,6 +33,7 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/ui/eco-ui.js` | El mapa, la partitura y las cosechas |
 | `src/ui/acordes-ui.js` | El mapa de acordes en pantalla |
 | `src/ui/guitarra-ui.js` | Estilos y patrón escrito de la guitarrita |
+| `src/ui/paneles.js` | Plegar y acomodar los paneles de la cabina |
 | `src/estudio/proyecto.js` | El proyecto: formato, deshacer, guardado y biblioteca |
 | `src/estudio/letra.js` | La letra sobre las notas y los cantantes guardados |
 | `src/estudio/curvas.js` | Los efectos en los paneles y el carril donde se dibujan las curvas |
@@ -49,6 +50,10 @@ Tres ideas sostienen el diseño:
    La memoria sigue a la música: lo que ya no está en la partitura espera unos 30 segundos y se suelta (`limpia()` en `player.js`).
 2. **La mezcla es en vivo.** Volumen, paneo, silencio, sala y bombeo son nodos de Web Audio. El WAV sale del mismo mezclador.
 3. **El sabor vive en las herramientas.** Los instrumentos no saben cuál está puesto, así que los plugins también cambian.
+
+## Cabina
+
+Toca el título de un panel para plegarlo y arrastra sus puntitos para cambiarlo de lugar (con teclado, flechas arriba y abajo). El orden y lo plegado se guardan en el navegador; «Orden original» lo regresa.
 
 ## Estudio
 
