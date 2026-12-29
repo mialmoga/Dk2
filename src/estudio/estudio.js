@@ -102,7 +102,7 @@ $('vcab').onclick = () => CAB.ver('cabina'); $('vest').onclick = () => CAB.ver('
 $('aestudio').onclick = async () => { const F = CAB.foto(), nom = P.modo === 'cosecha' ? $('partit').textContent : P.modo === 'eco' ? 'Rola de la granjita' : 'Arreglo ' + P.sem, S = EST.desdeCabina(F, nom); if (!S.pistas.length) { CAB.dice('No hay notas que llevar todavía.'); return; } if (!EST.S) EST.S = S; await CAB.ver('estudio'); abre(S, S.pistas.length + ' pistas en el estudio. Tus otros proyectos siguen guardados.'); };
 // lo que suena en la cabina, como sección nueva al final de la rola que ya llevas
 $('aseccion').onclick = async () => { const F = CAB.foto(), nom = P.modo === 'cosecha' ? $('partit').textContent : P.modo === 'eco' ? 'Granjita' : 'Arreglo'; let hay = !!EST.S; if (!hay) try { const id = localStorage.getItem('demokit2-ultimo'); hay = !!(id && await EST.BD.lee(id)); } catch (x) {} if (!hay) { $('aestudio').click(); return; } if (!Object.values(F.notas).some(N => N.length)) { CAB.dice('No hay notas que llevar todavía.'); return; } await CAB.ver('estudio'); EST.sec.deCabina(F, nom); };
-const viste = p => { document.documentElement.dataset.piel = p; $('piel').setAttribute('aria-label', p === 'clasica' ? 'Piel Clásica. Cambiar a Cristal' : 'Piel Cristal. Cambiar a Clásica'); try { localStorage.setItem('demokit2-piel', p); } catch (x) {} RO.colores(); EST.vis.mide(); }; $('piel').onclick = () => viste(document.documentElement.dataset.piel === 'clasica' ? 'cristal' : 'clasica');
+const viste = p => { document.documentElement.dataset.piel = p; $('piel').setAttribute('aria-label', p === 'clasica' ? 'Piel Clásica. Cambiar a Cristal' : 'Piel Cristal. Cambiar a Clásica'); try { localStorage.setItem('demokit2-piel', p); } catch (x) {} { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = p === 'clasica' ? '#101217' : '#070913'; } RO.colores(); EST.vis.mide(); }; $('piel').onclick = () => viste(document.documentElement.dataset.piel === 'clasica' ? 'cristal' : 'clasica');
 
 // ── atajos ──
 // un botón pulsado con ratón o dedo suelta el foco, para que la barra espaciadora siga siendo tocar y parar
@@ -114,5 +114,6 @@ addEventListener('keydown', e => { if (CAB.vista !== 'estudio' || !EST.S) return
 ANCHA.addEventListener('change', () => { if (EST.S) EST.repinta(); });
 
 // ── arranque ──
-nav(); { let p = 'cristal', v = 'cabina'; try { p = localStorage.getItem('demokit2-piel') || p; v = localStorage.getItem('demokit2-vista') || v; } catch (x) {} viste(p === 'clasica' ? p : 'cristal'); if (v === 'estudio') CAB.ver('estudio'); }
+nav(); { let p = 'cristal', v = 'cabina'; try { p = localStorage.getItem('demokit2-piel') || p; v = localStorage.getItem('demokit2-vista') || v; } catch (x) {} { const q = new URLSearchParams(location.search).get('vista'); if (q === 'estudio' || q === 'cabina') { v = q; try { history.replaceState(null, '', location.pathname); } catch (x) {} } }      // accesos directos de la app instalada
+  viste(p === 'clasica' ? p : 'cristal'); if (v === 'estudio') CAB.ver('estudio'); }
 }

@@ -11,6 +11,12 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 - `index.html` funciona en GitHub Pages o con doble clic.
 - `python3 build.py` genera `dist/demokit2.html`: todo en un archivo, sin conexión.
 
+## Instalarlo
+
+En Chrome, abre la página y elige **Instalar app** (o «Agregar a pantalla principal»). Instalada abre al instante y funciona sin conexión. Mantén presionado el icono para entrar directo al Estudio o a la Cabina.
+
+Las actualizaciones son automáticas: `sw.js` compara lo guardado con lo que hay en línea y avisa con «Hay una versión nueva». **No hay número de versión que subir.** Si agregas un archivo que no esté enlazado en `index.html`, añádelo a `EXTRA` en `sw.js` para que también funcione sin conexión.
+
 ## Cómo está armado
 
 | Archivo | Qué hace |
@@ -35,6 +41,7 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/ui/acordes-ui.js` | El mapa de acordes en pantalla |
 | `src/ui/guitarra-ui.js` | Estilos y patrón escrito de la guitarrita |
 | `src/ui/paneles.js` | Plegar y acomodar los paneles de la cabina |
+| `sw.js` · `site.webmanifest` · `src/ui/instalada.js` | La app instalada: sin conexión, iconos y aviso de versión nueva |
 | `src/estudio/proyecto.js` | El proyecto: formato, deshacer, guardado y biblioteca |
 | `src/estudio/letra.js` | La letra sobre las notas y los cantantes guardados |
 | `src/estudio/espacio.js` | La vista de la cabeza y las esferas |

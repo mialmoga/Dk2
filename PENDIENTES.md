@@ -14,6 +14,7 @@
 ### Plan del 29 dic (orden propuesto; el 9 y el 10 ya están)
 9. ✅ **Tocar y grabar en el Estudio** (29 dic): teclado acostado a toda pantalla en el teléfono, pads, metrónomo, cuenta previa, vueltas encimadas y perillas que se graban como curva. Falta: probar el retraso y el ajuste en un teléfono real, fuerza según el toque y controlador MIDI.
 10. ✅ **Espacio 3D** (29 dic): cabeza, esferas, seis movimientos, cuatro acomodos, curvas, grabar arrastres, audífonos y bocinas. Falta: oído de Brujo con audífonos, medir el gasto en un teléfono real, repartir las voces de un acorde o del coro alrededor, y usar el giroscopio para que la cabeza siga a la tuya.
+- ✅ **App instalable** (29 dic): manifiesto, uso sin conexión y aviso de versión nueva. Falta probarla en un teléfono real.
 11. **Forja, motor:** tres materiales por instrumento y una docena de fábrica, con audio comparado.
 12. **Forja, taller:** pantalla con el teclado del punto 9, guardar y exportar como plugin.
 13. **Forja, crianza y curvas** en las perillas de los instrumentos.

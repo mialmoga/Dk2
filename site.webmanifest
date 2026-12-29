@@ -1,0 +1,26 @@
+{
+  "id": "/Dk2/",
+  "name": "Demo Kit 2",
+  "short_name": "Demo Kit 2",
+  "description": "Estudio de sonido en el navegador: instrumentos sintetizados, voz que canta y rapea, piano roll, teclado, Espacio 3D y un ecosistema de melodías.",
+  "lang": "es-MX",
+  "categories": ["music", "productivity"],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#070913",
+  "background_color": "#070913",
+  "icons": [
+    { "src": "assets/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Estudio", "url": "./?vista=estudio", "icons": [{ "src": "assets/android-chrome-192x192.png", "sizes": "192x192" }] },
+    { "name": "Cabina", "url": "./?vista=cabina", "icons": [{ "src": "assets/android-chrome-192x192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "assets/capturas/espacio.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Espacio 3D: los instrumentos alrededor de la cabeza" },
+    { "src": "assets/capturas/cabina.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Cabina: sabores y arreglo" },
+    { "src": "assets/capturas/estudio.jpg", "sizes": "1360x820", "type": "image/jpeg", "form_factor": "wide", "label": "Estudio: piano roll, pistas y teclado" }
+  ]
+}
