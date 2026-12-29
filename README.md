@@ -36,6 +36,7 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/ui/paneles.js` | Plegar y acomodar los paneles de la cabina |
 | `src/estudio/proyecto.js` | El proyecto: formato, deshacer, guardado y biblioteca |
 | `src/estudio/letra.js` | La letra sobre las notas y los cantantes guardados |
+| `src/estudio/teclado.js` | Teclado, pads, metrónomo y grabación |
 | `src/estudio/curvas.js` | Los efectos en los paneles y el carril donde se dibujan las curvas |
 | `src/estudio/secciones.js` | La tira con el orden de la rola y el panel de cada sección |
 | `src/estudio/rollo.js` | El piano roll: dibujo y gestos |
@@ -97,6 +98,16 @@ El botón de la ondita, junto a cada perilla, abre su **curva**:
 - Arrastrar dibuja; tocar pone un punto; arrastrar un punto lo mueve; la goma los borra.
 - «Sube», «Baja» y «Ola» llenan la sección, o el bucle si hay uno.
 - Las curvas son de cada sección. Donde no hay curva, manda la perilla.
+
+### Teclado y grabar
+
+**Teclado** abre las teclas de la pista elegida, o pads si es batería. En un teléfono parado sale **acostado a toda pantalla sin girar la app**: voltea el teléfono y toca. En pantallas grandes es una franja bajo el piano roll.
+
+- **Arriba:** octavas, Tocar, Grabar, metrónomo, pista, Perilla y ajustes. La cinta muestra las notas de la sección; tócala para elegir desde dónde empieza.
+- **Grabar:** detenido, da un compás de cuenta y empieza; sonando, entra en ese momento. En bucle cada vuelta suma notas. Una toma completa se deshace de una vez.
+- **Ajustes:** cuenta previa, cuadrar a la rejilla, tamaño de las teclas y «Adelantar», por si lo grabado queda tarde (pasa con Bluetooth).
+- **Perillas:** mientras grabas, mover volumen, sala, paneo, un efecto o el ánimo de la voz queda como curva. En el teléfono, «Perilla» cambia la cinta por un control grande.
+- **Compu:** `Z S X D C…` y `Q 2 W 3 E…` son dos octavas, `,` y `.` cambian de octava, Intro graba.
 
 ### Voz
 

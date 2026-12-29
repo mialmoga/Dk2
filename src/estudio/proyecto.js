@@ -42,7 +42,8 @@ EST.sanea = o => {
 const foto = () => { const S = EST.S; return Object.assign(Object.create(Rola), S, { sig: S.sig.slice(), pistas: S.pistas.map(t => Object.assign({}, t, { p: Object.assign({}, t.p), fx: copiaFx(t.fx) })), maestro: Object.assign({}, S.maestro, { fx: copiaFx(S.maestro.fx) }), partes: S.partes.map(p => Object.assign({}, p, { tono: Object.assign({}, p.tono), notas: Object.assign({}, p.notas), mudas: Object.assign({}, p.mudas), curvas: Object.assign({}, p.curvas) })), orden: S.orden.slice(), plugins: Object.assign({}, S.plugins) }); };
 let tx = null, atras = [], adelante = [], marca = '', cuando = 0;
 EST.abre = () => { if (!tx) tx = foto(); };
-EST.cierra = (que, etiqueta) => { if (!tx) return; const ya = performance.now(); if (!(etiqueta && etiqueta === marca && ya - cuando < 900)) { atras.push(tx); if (atras.length > 150) atras.shift(); } marca = etiqueta || ''; cuando = ya; adelante = []; tx = null; EST.toca(que); };
+EST.toma = null;      // mientras se graba, todos los cambios son uno solo para deshacer
+EST.cierra = (que, etiqueta) => { if (!tx) return; if (EST.toma) etiqueta = EST.toma; const ya = performance.now(); if (!(etiqueta && etiqueta === marca && (EST.toma || ya - cuando < 900))) { atras.push(tx); if (atras.length > 150) atras.shift(); } marca = etiqueta || ''; cuando = ya; adelante = []; tx = null; EST.toca(que); };
 EST.aborta = () => { if (!tx) return; EST.S = tx; tx = null; EST.sel = new Set(); EST.pinta(); };
 EST.cambia = (que, fn, etiqueta) => { EST.abre(); fn(EST.S); EST.cierra(que, etiqueta); };
 const vuelve = (de, a) => { if (tx) EST.aborta(); if (!de.length) return false; a.push(foto()); const V = EST.S, N = EST.S = de.pop(); EST.sel = new Set(); marca = ''; N.rola = V.rola; if (N.parte.id !== V.parte.id) { EST.cursor = 0; EST.bucle = null; EST.rollo.V.x = 0; } if (!EST.pista()) EST.pistaId = N.pistas.length ? N.pistas[0].id : null; EST.toca('todo'); EST.repinta(); EST.rollo.mide(); return true; };
