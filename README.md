@@ -28,6 +28,7 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/core/voz.js` | Autómata Vocal: letras, sílabas, garganta, boca y nariz |
 | `src/instrumentos/voz.js` | La voz como instrumento y sus cantantes |
 | `src/core/efectos.js` | Los efectos en vivo y su carácter según el sabor |
+| `src/core/espacio.js` | Espacio 3D: posiciones, movimientos y cómo se oye desde ahí |
 | `src/ui/player.js` | Caché de notas y mezclador en vivo |
 | `src/ui/app.js` | La página de prueba |
 | `src/ui/eco-ui.js` | El mapa, la partitura y las cosechas |
@@ -36,6 +37,7 @@ Motor de síntesis en JavaScript puro, sin samples ni librerías. Es la segunda 
 | `src/ui/paneles.js` | Plegar y acomodar los paneles de la cabina |
 | `src/estudio/proyecto.js` | El proyecto: formato, deshacer, guardado y biblioteca |
 | `src/estudio/letra.js` | La letra sobre las notas y los cantantes guardados |
+| `src/estudio/espacio.js` | La vista de la cabeza y las esferas |
 | `src/estudio/teclado.js` | Teclado, pads, metrónomo y grabación |
 | `src/estudio/curvas.js` | Los efectos en los paneles y el carril donde se dibujan las curvas |
 | `src/estudio/secciones.js` | La tira con el orden de la rola y el panel de cada sección |
@@ -108,6 +110,19 @@ El botón de la ondita, junto a cada perilla, abre su **curva**:
 - **Ajustes:** cuenta previa, cuadrar a la rejilla, tamaño de las teclas y «Adelantar», por si lo grabado queda tarde (pasa con Bluetooth).
 - **Perillas:** mientras grabas, mover volumen, sala, paneo, un efecto o el ánimo de la voz queda como curva. En el teléfono, «Perilla» cambia la cinta por un control grande.
 - **Compu:** `Z S X D C…` y `Q 2 W 3 E…` son dos octavas, `,` y `.` cambian de octava, Intro graba.
+
+### Espacio 3D
+
+**Espacio** muestra una cabeza y cada pista como una esfera a su alrededor. Al encenderlo, el lugar de la esfera sustituye al paneo; apagado, todo suena como siempre.
+
+- **Mover:** arrastra una esfera. El fondo gira la cámara y con dos dedos te acercas. En las vistas «Frente» y «Lado» el arrastre también cambia la altura.
+- **Movimientos:** quieta, órbita, péndulo, ocho (cruza la cabeza), paseo, o un camino dibujado con el dedo. Van al tempo: eliges cuántos compases dura la vuelta.
+- **Acomodos:** Escenario, Círculo, Carrusel y Frente reparten todas las pistas.
+- **Curvas y Grabar:** dirección, distancia, altura y tamaño aceptan curvas. «Grabar» guarda por dónde arrastras la esfera mientras suena.
+- **Audífonos o Bocinas:** decide cómo se prepara el sonido, también en el WAV. Para bocinas queda de lado a lado y la distancia.
+- **Ligero:** un solo punto por pista, para equipos lentos.
+
+La cabeza es la que trae el navegador (HRTF), así que puede sonar un poco distinta en otro. Los graves (menos de 150 Hz) se quedan al centro. A un metro el sonido no cambia de volumen; más lejos baja, se opaca y gana sala. Hay más detalle en los comentarios de `src/core/espacio.js`.
 
 ### Voz
 

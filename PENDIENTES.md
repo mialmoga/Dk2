@@ -11,15 +11,9 @@
 7. ✅ **Efectos y curvas** (28 dic): cinco efectos por pista y en la rola completa, curvas por sección, entrada y salida suave. Falta: curvas para las perillas propias de cada instrumento y grabar el movimiento de una perilla mientras suena.
 8. ✅ **Voz, primera entrega** (28 dic): Autómata Vocal nuevo con letra sobre las notas, cantantes, armonías, élfico, modos Hablar y Rapear, ánimo con curvas y ADN por nombre. Falta: claridad al rapear y en voces muy agudas, y una melodía sugerida para la letra.
 
-### Plan del 29 dic (orden propuesto; el 9 ya está)
+### Plan del 29 dic (orden propuesto; el 9 y el 10 ya están)
 9. ✅ **Tocar y grabar en el Estudio** (29 dic): teclado acostado a toda pantalla en el teléfono, pads, metrónomo, cuenta previa, vueltas encimadas y perillas que se graban como curva. Falta: probar el retraso y el ajuste en un teléfono real, fuerza según el toque y controlador MIDI.
-10. **Espacio 3D.** Cada pista es una esfera alrededor de una cabeza; se arrastra, y su movimiento va al tempo y acepta curvas por sección. Cuidar:
-    - Apagado por defecto: ningún proyecto existente cambia. Encendido, la posición sustituye al paneo.
-    - Cabeza: la que trae el navegador (PannerNode HRTF; en Chrome, un compuesto de varias personas). Otro navegador puede traer otra, y el WAV sale con la de quien exporta.
-    - Costo medido aquí: 10 pistas quietas 3 % de un núcleo, 10 girando 11 %. En teléfono será más: poner tope y modo ligero.
-    - Graves al centro; distancia = menos volumen, menos agudos y más sala; los instrumentos anchos usan dos puntos.
-    - Versión para bocinas (paneo normal calculado de la posición), en vivo y al exportar.
-    - Una curva de ángulo cruza por el lado corto. Repartir las voces de un acorde o del coro, en una segunda vuelta.
+10. ✅ **Espacio 3D** (29 dic): cabeza, esferas, seis movimientos, cuatro acomodos, curvas, grabar arrastres, audífonos y bocinas. Falta: oído de Brujo con audífonos, medir el gasto en un teléfono real, repartir las voces de un acorde o del coro alrededor, y usar el giroscopio para que la cabeza siga a la tuya.
 11. **Forja, motor:** tres materiales por instrumento y una docena de fábrica, con audio comparado.
 12. **Forja, taller:** pantalla con el teclado del punto 9, guardar y exportar como plugin.
 13. **Forja, crianza y curvas** en las perillas de los instrumentos.
